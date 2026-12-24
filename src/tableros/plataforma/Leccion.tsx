@@ -1,5 +1,6 @@
 "use client";
 
+import { ENLACES, enlace } from "@/config/enlaces";
 import { Inicial } from "@/ui2027/portal/Sesion";
 import { medio } from "@/config/medios";
 import "./Leccion.css";
@@ -62,7 +63,7 @@ export default function Leccion() {
                   Nuestro equipo se encarga de tu escuela, tu I-20 y tus documentos, y practica la entrevista contigo. Los $47 que ya pagaste se descuentan del plan.
                 </span>
               </span>
-              <a href={"#plan-esencial"} style={{ fontFamily: "Inter, Helvetica, sans-serif", fontSize: "15px", fontWeight: "600", color: "#FBF6F4", background: "#4A111D", borderRadius: "999px", padding: "13px 22px", textAlign: "center", whiteSpace: "nowrap" }}>
+              <a href={ENLACES.planEsencial} style={{ fontFamily: "Inter, Helvetica, sans-serif", fontSize: "15px", fontWeight: "600", color: "#FBF6F4", background: "#4A111D", borderRadius: "999px", padding: "13px 22px", textAlign: "center", whiteSpace: "nowrap" }}>
                 Ver plan Esencial →
               </a>
             </aside>
@@ -155,7 +156,7 @@ export default function Leccion() {
                       Escuela de inglés aliada
                     </span>
                   </span>
-                  <a href={"#"} style={{ alignSelf: "flex-start", fontFamily: "Inter, Helvetica, sans-serif", fontSize: "14px", fontWeight: "600", color: "#4A111D", background: "#F8CCD7", borderRadius: "999px", padding: "10px 16px", display: "inline-flex", alignItems: "center", gap: "8px" }}>
+                  <a href={enlace(ENLACES.aplicarMila, "#aplicar-mila")} style={{ alignSelf: "flex-start", fontFamily: "Inter, Helvetica, sans-serif", fontSize: "14px", fontWeight: "600", color: "#4A111D", background: "#F8CCD7", borderRadius: "999px", padding: "10px 16px", display: "inline-flex", alignItems: "center", gap: "8px" }}>
                     {"Ir a aplicar "}
                     <svg viewBox="0 0 24 24" aria-hidden="true" style={{ width: "14px", height: "14px" }} fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
                       <path d="M7 17L17 7M9 7h8v8" />
@@ -171,7 +172,7 @@ export default function Leccion() {
                       Escuela de inglés aliada
                     </span>
                   </span>
-                  <a href={"#"} style={{ alignSelf: "flex-start", fontFamily: "Inter, Helvetica, sans-serif", fontSize: "14px", fontWeight: "600", color: "#4A111D", background: "#F8CCD7", borderRadius: "999px", padding: "10px 16px", display: "inline-flex", alignItems: "center", gap: "8px" }}>
+                  <a href={enlace(ENLACES.aplicarLumos, "#aplicar-lumos")} style={{ alignSelf: "flex-start", fontFamily: "Inter, Helvetica, sans-serif", fontSize: "14px", fontWeight: "600", color: "#4A111D", background: "#F8CCD7", borderRadius: "999px", padding: "10px 16px", display: "inline-flex", alignItems: "center", gap: "8px" }}>
                     {"Ir a aplicar "}
                     <svg viewBox="0 0 24 24" aria-hidden="true" style={{ width: "14px", height: "14px" }} fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
                       <path d="M7 17L17 7M9 7h8v8" />
@@ -187,7 +188,7 @@ export default function Leccion() {
                       Escuela de inglés aliada
                     </span>
                   </span>
-                  <a href={"#"} style={{ alignSelf: "flex-start", fontFamily: "Inter, Helvetica, sans-serif", fontSize: "14px", fontWeight: "600", color: "#4A111D", background: "#F8CCD7", borderRadius: "999px", padding: "10px 16px", display: "inline-flex", alignItems: "center", gap: "8px" }}>
+                  <a href={enlace(ENLACES.aplicarUceda, "#aplicar-uceda")} style={{ alignSelf: "flex-start", fontFamily: "Inter, Helvetica, sans-serif", fontSize: "14px", fontWeight: "600", color: "#4A111D", background: "#F8CCD7", borderRadius: "999px", padding: "10px 16px", display: "inline-flex", alignItems: "center", gap: "8px" }}>
                     {"Ir a aplicar "}
                     <svg viewBox="0 0 24 24" aria-hidden="true" style={{ width: "14px", height: "14px" }} fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
                       <path d="M7 17L17 7M9 7h8v8" />
@@ -203,7 +204,7 @@ export default function Leccion() {
                       Escuela de inglés aliada
                     </span>
                   </span>
-                  <a href={"#"} style={{ alignSelf: "flex-start", fontFamily: "Inter, Helvetica, sans-serif", fontSize: "14px", fontWeight: "600", color: "#4A111D", background: "#F8CCD7", borderRadius: "999px", padding: "10px 16px", display: "inline-flex", alignItems: "center", gap: "8px" }}>
+                  <a href={enlace(ENLACES.aplicarTalk, "#aplicar-talk")} style={{ alignSelf: "flex-start", fontFamily: "Inter, Helvetica, sans-serif", fontSize: "14px", fontWeight: "600", color: "#4A111D", background: "#F8CCD7", borderRadius: "999px", padding: "10px 16px", display: "inline-flex", alignItems: "center", gap: "8px" }}>
                     {"Ir a aplicar "}
                     <svg viewBox="0 0 24 24" aria-hidden="true" style={{ width: "14px", height: "14px" }} fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
                       <path d="M7 17L17 7M9 7h8v8" />

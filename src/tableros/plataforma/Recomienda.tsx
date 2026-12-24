@@ -2,9 +2,11 @@
 
 import { Nombre, Inicial } from "@/ui2027/portal/Sesion";
 import { rutaVisible } from "@/config/interruptores";
+import { dinero, useRecomienda } from "@/ui2027/portal/recomienda";
 import "./Recomienda.css";
 
 export default function Recomienda() {
+  const r = useRecomienda();
   return (
     <div className="dc-Recomienda">
       <div style={{ minHeight: "100vh", display: "flex", flexWrap: "wrap", background: "#FBF6F4", fontFamily: "Jost, Helvetica, sans-serif", color: "#2A1418" }}>
@@ -139,25 +141,25 @@ export default function Recomienda() {
             </span>
             <div style={{ display: "flex", flexWrap: "wrap", gap: "10px" }}>
               <span style={{ flex: "1 1 260px", display: "flex", alignItems: "center", background: "#FBF6F4", color: "#2A1418", borderRadius: "14px", padding: "0 18px", minHeight: "52px", fontFamily: "Inter, Helvetica, sans-serif", fontSize: "17px", fontWeight: "600", boxSizing: "border-box" }}>
-                udreamms.com/?ref=ROOSEVELT
+                {r.enlaceVisible}
               </span>
-              <a href={"#"} style={{ flex: "none", display: "inline-flex", alignItems: "center", justifyContent: "center", gap: "8px", background: "#F8CCD7", color: "#4A111D", fontFamily: "Inter, Helvetica, sans-serif", fontSize: "15px", fontWeight: "600", borderRadius: "14px", padding: "0 22px", minHeight: "52px" }}>
+              <a href="#" onClick={(e) => { e.preventDefault(); r.copiar(); }} style={{ flex: "none", display: "inline-flex", alignItems: "center", justifyContent: "center", gap: "8px", background: "#F8CCD7", color: "#4A111D", fontFamily: "Inter, Helvetica, sans-serif", fontSize: "15px", fontWeight: "600", borderRadius: "14px", padding: "0 22px", minHeight: "52px" }}>
                 <svg viewBox="0 0 24 24" aria-hidden="true" style={{ width: "18px", height: "18px", flex: "none" }} fill="none" stroke="#4A111D" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                   <rect x="8" y="8" width="12" height="12" rx="2" />
                   <path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3" />
                 </svg>
-                Copiar enlace
+                {r.copiado ? "¡Copiado!" : "Copiar enlace"}
               </a>
             </div>
             <div style={{ display: "flex", flexWrap: "wrap", gap: "10px" }}>
-              <a href={"#"} style={{ flex: "1 1 140px", display: "inline-flex", alignItems: "center", justifyContent: "center", gap: "8px", border: "1px solid rgba(251,246,244,0.4)", color: "#FBF6F4", fontFamily: "Inter, Helvetica, sans-serif", fontSize: "15px", fontWeight: "600", borderRadius: "999px", padding: "12px 18px" }}>
+              <a href={r.whatsapp} target="_blank" rel="noopener noreferrer" style={{ flex: "1 1 140px", display: "inline-flex", alignItems: "center", justifyContent: "center", gap: "8px", border: "1px solid rgba(251,246,244,0.4)", color: "#FBF6F4", fontFamily: "Inter, Helvetica, sans-serif", fontSize: "15px", fontWeight: "600", borderRadius: "999px", padding: "12px 18px" }}>
                 <svg viewBox="0 0 24 24" aria-hidden="true" style={{ width: "18px", height: "18px", flex: "none" }} fill="none" stroke="#FBF6F4" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                   <path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z" />
                   <path d="M9 9.5c.3 2 2.5 4.2 4.5 4.5l1-1.2 1.8.8c-.3 1.3-1.3 1.9-2.6 1.6-2.7-.6-5-2.9-5.6-5.6-.3-1.3.3-2.3 1.6-2.6l.8 1.8z" />
                 </svg>
                 Enviar por WhatsApp
               </a>
-              <a href={"#"} style={{ flex: "1 1 140px", display: "inline-flex", alignItems: "center", justifyContent: "center", gap: "8px", border: "1px solid rgba(251,246,244,0.4)", color: "#FBF6F4", fontFamily: "Inter, Helvetica, sans-serif", fontSize: "15px", fontWeight: "600", borderRadius: "999px", padding: "12px 18px" }}>
+              <a href="#" onClick={r.instagram} style={{ flex: "1 1 140px", display: "inline-flex", alignItems: "center", justifyContent: "center", gap: "8px", border: "1px solid rgba(251,246,244,0.4)", color: "#FBF6F4", fontFamily: "Inter, Helvetica, sans-serif", fontSize: "15px", fontWeight: "600", borderRadius: "999px", padding: "12px 18px" }}>
                 <svg viewBox="0 0 24 24" aria-hidden="true" style={{ width: "18px", height: "18px", flex: "none" }} fill="none" stroke="#FBF6F4" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                   <rect x="4" y="4" width="16" height="16" rx="5" />
                   <circle cx="12" cy="12" r="3.5" />
@@ -171,7 +173,7 @@ export default function Recomienda() {
                 MENSAJE LISTO PARA ENVIAR
               </span>
               <span style={{ fontFamily: "Inter, Helvetica, sans-serif", fontSize: "14px", lineHeight: "1.55", color: "#F6E6E3" }}>
-                “Estoy usando Udreamms para mi visa de estudiante. Con mi enlace tienes descuento: $10 en el programa Hazlo tú o $50 en los planes Esencial y Llegada: udreamms.com/?ref=ROOSEVELT”
+                {`“${r.mensaje}”`}
               </span>
             </div>
           </section>
@@ -234,12 +236,12 @@ export default function Recomienda() {
                   </span>
                 </span>
                 <span style={{ display: "flex", gap: "8px" }}>
-                  <span style={{ flex: "1", height: "8px", borderRadius: "8px", background: "#4A111D" }}></span>
-                  <span style={{ flex: "1", height: "8px", borderRadius: "8px", background: "#E9CFD3" }}></span>
-                  <span style={{ flex: "1", height: "8px", borderRadius: "8px", background: "#E9CFD3" }}></span>
+                  {[0, 1, 2].map((i) => (
+                    <span key={i} style={{ flex: "1", height: "8px", borderRadius: "8px", background: i < r.resumen.hazloTu ? "#4A111D" : "#E9CFD3" }}></span>
+                  ))}
                 </span>
                 <span style={{ fontFamily: "Inter, Helvetica, sans-serif", fontSize: "14px", color: "#5A4448" }}>
-                  Llevas 1 de 3. Te faltan 2 amigos.
+                  {r.resumen.hazloTu >= 3 ? "¡Listo! Ya se abrió Vida en Estados Unidos." : `Llevas ${r.resumen.hazloTu} de 3. Te faltan ${3 - r.resumen.hazloTu} ${3 - r.resumen.hazloTu === 1 ? "amigo" : "amigos"}.`}
                 </span>
               </div>
             </div>
@@ -291,7 +293,7 @@ export default function Recomienda() {
             <div style={{ display: "flex", flexWrap: "wrap", gap: "12px" }}>
               <div style={{ flex: "1 1 140px", boxSizing: "border-box", background: "#FFFFFF", border: "1px solid #EBD9D6", borderRadius: "18px", padding: "18px", display: "flex", flexDirection: "column", gap: "4px" }}>
                 <span style={{ fontSize: "34px", fontWeight: "500", color: "#4A111D", lineHeight: "1" }}>
-                  7
+                  {r.resumen.invitados}
                 </span>
                 <span style={{ fontFamily: "Inter, Helvetica, sans-serif", fontSize: "14px", color: "#5A4448" }}>
                   Invitados
@@ -299,7 +301,7 @@ export default function Recomienda() {
               </div>
               <div style={{ flex: "1 1 140px", boxSizing: "border-box", background: "#FFFFFF", border: "1px solid #EBD9D6", borderRadius: "18px", padding: "18px", display: "flex", flexDirection: "column", gap: "4px" }}>
                 <span style={{ fontSize: "34px", fontWeight: "500", color: "#4A111D", lineHeight: "1" }}>
-                  3
+                  {r.resumen.enProceso}
                 </span>
                 <span style={{ fontFamily: "Inter, Helvetica, sans-serif", fontSize: "14px", color: "#5A4448" }}>
                   En proceso
@@ -307,7 +309,7 @@ export default function Recomienda() {
               </div>
               <div style={{ flex: "1 1 140px", boxSizing: "border-box", background: "#FFFFFF", border: "1px solid #EBD9D6", borderRadius: "18px", padding: "18px", display: "flex", flexDirection: "column", gap: "4px" }}>
                 <span style={{ fontSize: "34px", fontWeight: "500", color: "#4A111D", lineHeight: "1" }}>
-                  2
+                  {r.resumen.compraron}
                 </span>
                 <span style={{ fontFamily: "Inter, Helvetica, sans-serif", fontSize: "14px", color: "#5A4448" }}>
                   Compraron
@@ -315,7 +317,7 @@ export default function Recomienda() {
               </div>
               <div style={{ flex: "1 1 140px", boxSizing: "border-box", background: "#FFFFFF", border: "1px solid #EBD9D6", borderRadius: "18px", padding: "18px", display: "flex", flexDirection: "column", gap: "4px" }}>
                 <span style={{ fontSize: "34px", fontWeight: "500", color: "#99182A", lineHeight: "1" }}>
-                  $60
+                  {dinero(r.resumen.ganado)}
                 </span>
                 <span style={{ fontFamily: "Inter, Helvetica, sans-serif", fontSize: "14px", color: "#5A4448" }}>
                   Ganado
@@ -341,118 +343,23 @@ export default function Recomienda() {
                   </tr>
                 </thead>
                 <tbody>
-                  <tr style={{ borderTop: "1px solid #EBD9D6" }}>
+                  {r.amigos.map((a, i) => (                  <tr key={i} style={{ borderTop: "1px solid #EBD9D6" }}>
                     <td style={{ padding: "14px 20px", fontSize: "16px", fontWeight: "500" }}>
-                      Mateo V.
+                      {a.nombre}
                     </td>
                     <td style={{ padding: "14px 20px", fontFamily: "Inter, Helvetica, sans-serif", fontSize: "14px", color: "#5A4448" }}>
-                      Programa Hazlo tú
+                      {a.donde}
                     </td>
                     <td style={{ padding: "14px 20px" }}>
-                      <span style={{ fontFamily: "Inter, Helvetica, sans-serif", fontSize: "12px", fontWeight: "600", background: "#E7F1EA", color: "#2E6B45", borderRadius: "999px", padding: "4px 10px" }}>
-                        Compró
+                      <span style={{ fontFamily: "Inter, Helvetica, sans-serif", fontSize: "12px", fontWeight: "600", background: a.estado === "Compró" ? "#E7F1EA" : "#FFF4DF", color: a.estado === "Compró" ? "#2E6B45" : "#8A5A00", borderRadius: "999px", padding: "4px 10px" }}>
+                        {a.estado}
                       </span>
                     </td>
                     <td style={{ padding: "14px 20px", fontFamily: "Inter, Helvetica, sans-serif", fontSize: "15px", fontWeight: "600", color: "#4A111D", textAlign: "right" }}>
-                      $10
+                      {dinero(a.ganas)}
                     </td>
                   </tr>
-                  <tr style={{ borderTop: "1px solid #EBD9D6" }}>
-                    <td style={{ padding: "14px 20px", fontSize: "16px", fontWeight: "500" }}>
-                      Andrés M.
-                    </td>
-                    <td style={{ padding: "14px 20px", fontFamily: "Inter, Helvetica, sans-serif", fontSize: "14px", color: "#5A4448" }}>
-                      Plan Esencial
-                    </td>
-                    <td style={{ padding: "14px 20px" }}>
-                      <span style={{ fontFamily: "Inter, Helvetica, sans-serif", fontSize: "12px", fontWeight: "600", background: "#E7F1EA", color: "#2E6B45", borderRadius: "999px", padding: "4px 10px" }}>
-                        Compró
-                      </span>
-                    </td>
-                    <td style={{ padding: "14px 20px", fontFamily: "Inter, Helvetica, sans-serif", fontSize: "15px", fontWeight: "600", color: "#4A111D", textAlign: "right" }}>
-                      $50
-                    </td>
-                  </tr>
-                  <tr style={{ borderTop: "1px solid #EBD9D6" }}>
-                    <td style={{ padding: "14px 20px", fontSize: "16px", fontWeight: "500" }}>
-                      Valeria P.
-                    </td>
-                    <td style={{ padding: "14px 20px", fontFamily: "Inter, Helvetica, sans-serif", fontSize: "14px", color: "#5A4448" }}>
-                      Agendó su asesoría gratis
-                    </td>
-                    <td style={{ padding: "14px 20px" }}>
-                      <span style={{ fontFamily: "Inter, Helvetica, sans-serif", fontSize: "12px", fontWeight: "600", background: "#FFF4DF", color: "#8A5A00", borderRadius: "999px", padding: "4px 10px" }}>
-                        En proceso
-                      </span>
-                    </td>
-                    <td style={{ padding: "14px 20px", fontFamily: "Inter, Helvetica, sans-serif", fontSize: "15px", fontWeight: "600", color: "#4A111D", textAlign: "right" }}>
-                      —
-                    </td>
-                  </tr>
-                  <tr style={{ borderTop: "1px solid #EBD9D6" }}>
-                    <td style={{ padding: "14px 20px", fontSize: "16px", fontWeight: "500" }}>
-                      Jorge L.
-                    </td>
-                    <td style={{ padding: "14px 20px", fontFamily: "Inter, Helvetica, sans-serif", fontSize: "14px", color: "#5A4448" }}>
-                      Creó su cuenta
-                    </td>
-                    <td style={{ padding: "14px 20px" }}>
-                      <span style={{ fontFamily: "Inter, Helvetica, sans-serif", fontSize: "12px", fontWeight: "600", background: "#FFF4DF", color: "#8A5A00", borderRadius: "999px", padding: "4px 10px" }}>
-                        En proceso
-                      </span>
-                    </td>
-                    <td style={{ padding: "14px 20px", fontFamily: "Inter, Helvetica, sans-serif", fontSize: "15px", fontWeight: "600", color: "#4A111D", textAlign: "right" }}>
-                      —
-                    </td>
-                  </tr>
-                  <tr style={{ borderTop: "1px solid #EBD9D6" }}>
-                    <td style={{ padding: "14px 20px", fontSize: "16px", fontWeight: "500" }}>
-                      Daniela S.
-                    </td>
-                    <td style={{ padding: "14px 20px", fontFamily: "Inter, Helvetica, sans-serif", fontSize: "14px", color: "#5A4448" }}>
-                      Programa Hazlo tú
-                    </td>
-                    <td style={{ padding: "14px 20px" }}>
-                      <span style={{ fontFamily: "Inter, Helvetica, sans-serif", fontSize: "12px", fontWeight: "600", background: "#FFF4DF", color: "#8A5A00", borderRadius: "999px", padding: "4px 10px" }}>
-                        En proceso
-                      </span>
-                    </td>
-                    <td style={{ padding: "14px 20px", fontFamily: "Inter, Helvetica, sans-serif", fontSize: "15px", fontWeight: "600", color: "#4A111D", textAlign: "right" }}>
-                      —
-                    </td>
-                  </tr>
-                  <tr style={{ borderTop: "1px solid #EBD9D6" }}>
-                    <td style={{ padding: "14px 20px", fontSize: "16px", fontWeight: "500" }}>
-                      Luis G.
-                    </td>
-                    <td style={{ padding: "14px 20px", fontFamily: "Inter, Helvetica, sans-serif", fontSize: "14px", color: "#5A4448" }}>
-                      Abrió tu enlace
-                    </td>
-                    <td style={{ padding: "14px 20px" }}>
-                      <span style={{ fontFamily: "Inter, Helvetica, sans-serif", fontSize: "12px", fontWeight: "600", background: "#F6E6E3", color: "#5A4448", borderRadius: "999px", padding: "4px 10px" }}>
-                        Invitado
-                      </span>
-                    </td>
-                    <td style={{ padding: "14px 20px", fontFamily: "Inter, Helvetica, sans-serif", fontSize: "15px", fontWeight: "600", color: "#4A111D", textAlign: "right" }}>
-                      —
-                    </td>
-                  </tr>
-                  <tr style={{ borderTop: "1px solid #EBD9D6" }}>
-                    <td style={{ padding: "14px 20px", fontSize: "16px", fontWeight: "500" }}>
-                      Sofía T.
-                    </td>
-                    <td style={{ padding: "14px 20px", fontFamily: "Inter, Helvetica, sans-serif", fontSize: "14px", color: "#5A4448" }}>
-                      Abrió tu enlace
-                    </td>
-                    <td style={{ padding: "14px 20px" }}>
-                      <span style={{ fontFamily: "Inter, Helvetica, sans-serif", fontSize: "12px", fontWeight: "600", background: "#F6E6E3", color: "#5A4448", borderRadius: "999px", padding: "4px 10px" }}>
-                        Invitado
-                      </span>
-                    </td>
-                    <td style={{ padding: "14px 20px", fontFamily: "Inter, Helvetica, sans-serif", fontSize: "15px", fontWeight: "600", color: "#4A111D", textAlign: "right" }}>
-                      —
-                    </td>
-                  </tr>
+                  ))}
                 </tbody>
               </table>
             </div>
@@ -517,15 +424,12 @@ export default function Recomienda() {
                   DISPONIBLE PARA COBRAR
                 </span>
                 <span style={{ fontSize: "44px", fontWeight: "500", lineHeight: "1" }}>
-                  $10
-                </span>
-                <span style={{ fontFamily: "Inter, Helvetica, sans-serif", fontSize: "14px", color: "#E9CFD3" }}>
-                  $50 más se libera el 23 de diciembre.
+                  {`$${r.resumen.disponible}`}
                 </span>
                 <label style={{ display: "flex", flexDirection: "column", gap: "6px", fontFamily: "Inter, Helvetica, sans-serif", fontSize: "13px", fontWeight: "600", color: "#F6E6E3", marginTop: "6px" }}>
                   Recibir mi pago por
-                  <select style={{ fontFamily: "Inter, Helvetica, sans-serif", fontSize: "15px", color: "#2A1418", background: "#FBF6F4", border: "none", borderRadius: "12px", padding: "12px 14px" }}>
-                    <option>
+                  <select value={r.metodo} onChange={(e) => r.setMetodo(e.target.value)} style={{ fontFamily: "Inter, Helvetica, sans-serif", fontSize: "15px", color: "#2A1418", background: "#FBF6F4", border: "none", borderRadius: "12px", padding: "12px 14px" }}>
+                    <option value="">
                       Elige un método
                     </option>
                     <option>
@@ -536,7 +440,7 @@ export default function Recomienda() {
                     </option>
                   </select>
                 </label>
-                <a href={"#"} style={{ textAlign: "center", background: "#F8CCD7", color: "#4A111D", fontFamily: "Inter, Helvetica, sans-serif", fontSize: "15px", fontWeight: "600", borderRadius: "999px", padding: "13px 20px", marginTop: "4px" }}>
+                <a href={r.enlacePago} onClick={r.pedirPago} target="_blank" rel="noopener noreferrer" style={{ textAlign: "center", background: "#F8CCD7", color: "#4A111D", fontFamily: "Inter, Helvetica, sans-serif", fontSize: "15px", fontWeight: "600", borderRadius: "999px", padding: "13px 20px", marginTop: "4px" }}>
                   Solicitar mi pago
                 </a>
               </div>

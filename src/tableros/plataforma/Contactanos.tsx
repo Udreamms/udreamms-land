@@ -1,5 +1,6 @@
 "use client";
 
+import { ENLACES } from "@/config/enlaces";
 import { Nombre, Inicial } from "@/ui2027/portal/Sesion";
 import { rutaVisible } from "@/config/interruptores";
 import "./Contactanos.css";
@@ -167,7 +168,7 @@ export default function Contactanos() {
                 Habla con nuestro equipo cara a cara, por videollamada y en español. Elige el día y la hora que te acomoden.
               </p>
               {" "}
-              <a href={"#agendar-videollamada"} target="_blank" rel="noopener" style={{ marginTop: "auto", alignSelf: "flex-start", fontFamily: "Inter, Helvetica, sans-serif", fontSize: "16px", fontWeight: "600", color: "#4A111D", background: "#F8CCD7", borderRadius: "999px", padding: "14px 24px" }}>
+              <a href={ENLACES.agendarVideollamada} target="_blank" rel="noopener" style={{ marginTop: "auto", alignSelf: "flex-start", fontFamily: "Inter, Helvetica, sans-serif", fontSize: "16px", fontWeight: "600", color: "#4A111D", background: "#F8CCD7", borderRadius: "999px", padding: "14px 24px" }}>
                 Agendar videollamada
               </a>
               {" "}

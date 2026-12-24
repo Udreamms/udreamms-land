@@ -4,6 +4,7 @@ import "./base2027.css";
 import GoogleAnalytics from "@/components/analytics/GoogleAnalytics";
 import OrganizationJsonLd from "@/components/seo/OrganizationJsonLd";
 import MetaPixel from "@/ui2027/MetaPixel";
+import Origen from "@/ui2027/Origen";
 import { rootMetadata } from "@/lib/seo";
 
 /*
@@ -38,6 +39,7 @@ export default function Layout2027({ children }: { children: React.ReactNode }) 
       </head>
       <body>
         <GoogleAnalytics />
+        <Origen />
         <OrganizationJsonLd />
         {children}
       </body>

@@ -23,6 +23,14 @@ export const ENLACES = {
   stripeEsencial: process.env.NEXT_PUBLIC_STRIPE_ESENCIAL || "",
   stripeLlegada: process.env.NEXT_PUBLIC_STRIPE_LLEGADA || "",
 
+  /** "Ir a aplicar" de la clase 2 (escuelas aliadas). Pendientes. */
+  aplicarMila: process.env.NEXT_PUBLIC_ENLACE_APLICAR_MILA || "",
+  aplicarLumos: process.env.NEXT_PUBLIC_ENLACE_APLICAR_LUMOS || "",
+  aplicarUceda: process.env.NEXT_PUBLIC_ENLACE_APLICAR_UCEDA || "",
+  aplicarTalk: process.env.NEXT_PUBLIC_ENLACE_APLICAR_TALK || "",
+  /** "Sí, quiero mi revisión" de la clase 8 (revisión después de una negación, $29). Pendiente. */
+  revisionNegacion: process.env.NEXT_PUBLIC_ENLACE_REVISION_NEGACION || "",
+
   /** Contacto. */
   whatsapp: "https://wa.me/13854162224",
   correo: "mailto:services@udreamms.com",

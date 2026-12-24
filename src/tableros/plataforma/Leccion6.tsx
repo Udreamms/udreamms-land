@@ -1,5 +1,6 @@
 "use client";
 
+import { ENLACES, enlace } from "@/config/enlaces";
 import { Inicial } from "@/ui2027/portal/Sesion";
 import { medio } from "@/config/medios";
 import "./Leccion6.css";
@@ -123,7 +124,7 @@ export default function Leccion6() {
                       Simulación 1 a 1 con un agente oficial · 20 a 30 minutos
                     </span>
                   </span>
-                  <a href={"#"} style={{ alignSelf: "flex-start", fontFamily: "Inter, Helvetica, sans-serif", fontSize: "14px", fontWeight: "600", color: "#4A111D", background: "#F8CCD7", borderRadius: "999px", padding: "10px 16px", display: "inline-flex", alignItems: "center", gap: "8px" }}>
+                  <a href={enlace(ENLACES.stripeSimulaciones, "#simulaciones")} style={{ alignSelf: "flex-start", fontFamily: "Inter, Helvetica, sans-serif", fontSize: "14px", fontWeight: "600", color: "#4A111D", background: "#F8CCD7", borderRadius: "999px", padding: "10px 16px", display: "inline-flex", alignItems: "center", gap: "8px" }}>
                     Agendar por $7 →
                   </a>
                 </div>

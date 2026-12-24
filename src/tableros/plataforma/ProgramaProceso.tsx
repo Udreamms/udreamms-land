@@ -1,5 +1,6 @@
 "use client";
 
+import { ENLACES, enlace } from "@/config/enlaces";
 import { Nombre, Inicial } from "@/ui2027/portal/Sesion";
 import { medio } from "@/config/medios";
 import { DCLogic, useDC } from "@/ui2027/dc";
@@ -435,7 +436,7 @@ export default function ProgramaProceso() {
                   Practica 1 a 1, por videollamada y en español. Llegas a tu cita sabiendo qué esperar.
                 </p>
                 {" "}
-                <a href={"#"} style={{ alignSelf: "flex-start", background: "#4A111D", color: "#FBF6F4", fontFamily: "Inter, Helvetica, sans-serif", fontWeight: "600", fontSize: "15px", padding: "13px 22px", borderRadius: "999px" }}>
+                <a href={enlace(ENLACES.stripeSimulaciones, "#simulaciones")} style={{ alignSelf: "flex-start", background: "#4A111D", color: "#FBF6F4", fontFamily: "Inter, Helvetica, sans-serif", fontWeight: "600", fontSize: "15px", padding: "13px 22px", borderRadius: "999px" }}>
                   Agendar por $7
                 </a>
                 {" "}

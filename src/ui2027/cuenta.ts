@@ -45,7 +45,9 @@ async function sincronizarPerfil(user: User) {
     lastLogin: serverTimestamp(),
   };
   if (!snap.exists()) {
-    await setDoc(ref, { ...datos, role: "client", createdAt: serverTimestamp() });
+    const { codigoReferido } = await import("./embudo");
+    const referidoPor = codigoReferido();
+    await setDoc(ref, { ...datos, role: "client", createdAt: serverTimestamp(), ...(referidoPor ? { referredBy: referidoPor } : {}) });
   } else {
     await updateDoc(ref, datos);
   }

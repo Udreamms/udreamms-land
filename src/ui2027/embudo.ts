@@ -25,8 +25,24 @@ export function guardarOrigen() {
     if (v) datos[k] = v;
   }
   if (document.referrer && !document.referrer.startsWith(window.location.origin)) datos.referrer = document.referrer;
+  // El código de quien recomienda (?ref=) se recuerda 60 días en este navegador.
+  if (datos.ref && /^[A-Za-z0-9_-]{2,40}$/.test(datos.ref)) {
+    localStorage.setItem(CLAVE_REF, JSON.stringify({ codigo: datos.ref.toUpperCase(), hasta: Date.now() + 60 * 864e5 }));
+  }
   if (Object.keys(datos).length && !sessionStorage.getItem(CLAVE_UTM)) {
     sessionStorage.setItem(CLAVE_UTM, JSON.stringify(datos));
+  }
+}
+
+const CLAVE_REF = "udreamms_ref";
+
+/** Código de quien recomendó a esta persona, si llegó con ?ref= en los últimos 60 días. */
+export function codigoReferido(): string {
+  try {
+    const r = JSON.parse(localStorage.getItem(CLAVE_REF) || "null");
+    return r && r.hasta > Date.now() ? String(r.codigo) : "";
+  } catch {
+    return "";
   }
 }
 

@@ -1,5 +1,6 @@
 "use client";
 
+import { ENLACES, enlace } from "@/config/enlaces";
 import { medio } from "@/config/medios";
 import "./LeccionCelular.css";
 
@@ -48,7 +49,7 @@ export default function LeccionCelular() {
                 </span>
               </span>
             </span>
-            <a href={"#plan-esencial"} style={{ display: "block", fontFamily: "Inter, Helvetica, sans-serif", fontSize: "15px", fontWeight: "600", color: "#FBF6F4", background: "#4A111D", borderRadius: "999px", padding: "13px 22px", textAlign: "center", whiteSpace: "nowrap" }}>
+            <a href={ENLACES.planEsencial} style={{ display: "block", fontFamily: "Inter, Helvetica, sans-serif", fontSize: "15px", fontWeight: "600", color: "#FBF6F4", background: "#4A111D", borderRadius: "999px", padding: "13px 22px", textAlign: "center", whiteSpace: "nowrap" }}>
               Ver plan Esencial →
             </a>
           </aside>
@@ -131,7 +132,7 @@ export default function LeccionCelular() {
                     Escuela de inglés aliada
                   </span>
                 </span>
-                <a href={"#"} style={{ alignSelf: "flex-start", fontFamily: "Inter, Helvetica, sans-serif", fontSize: "13px", fontWeight: "600", color: "#4A111D", background: "#F8CCD7", borderRadius: "999px", padding: "8px 12px", display: "inline-flex", alignItems: "center", gap: "6px" }}>
+                <a href={enlace(ENLACES.aplicarMila, "#aplicar-mila")} style={{ alignSelf: "flex-start", fontFamily: "Inter, Helvetica, sans-serif", fontSize: "13px", fontWeight: "600", color: "#4A111D", background: "#F8CCD7", borderRadius: "999px", padding: "8px 12px", display: "inline-flex", alignItems: "center", gap: "6px" }}>
                   {"Aplicar "}
                   <svg viewBox="0 0 24 24" aria-hidden="true" style={{ width: "14px", height: "14px" }} fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
                     <path d="M7 17L17 7M9 7h8v8" />
@@ -147,7 +148,7 @@ export default function LeccionCelular() {
                     Escuela de inglés aliada
                   </span>
                 </span>
-                <a href={"#"} style={{ alignSelf: "flex-start", fontFamily: "Inter, Helvetica, sans-serif", fontSize: "13px", fontWeight: "600", color: "#4A111D", background: "#F8CCD7", borderRadius: "999px", padding: "8px 12px", display: "inline-flex", alignItems: "center", gap: "6px" }}>
+                <a href={enlace(ENLACES.aplicarLumos, "#aplicar-lumos")} style={{ alignSelf: "flex-start", fontFamily: "Inter, Helvetica, sans-serif", fontSize: "13px", fontWeight: "600", color: "#4A111D", background: "#F8CCD7", borderRadius: "999px", padding: "8px 12px", display: "inline-flex", alignItems: "center", gap: "6px" }}>
                   {"Aplicar "}
                   <svg viewBox="0 0 24 24" aria-hidden="true" style={{ width: "14px", height: "14px" }} fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
                     <path d="M7 17L17 7M9 7h8v8" />
@@ -163,7 +164,7 @@ export default function LeccionCelular() {
                     Escuela de inglés aliada
                   </span>
                 </span>
-                <a href={"#"} style={{ alignSelf: "flex-start", fontFamily: "Inter, Helvetica, sans-serif", fontSize: "13px", fontWeight: "600", color: "#4A111D", background: "#F8CCD7", borderRadius: "999px", padding: "8px 12px", display: "inline-flex", alignItems: "center", gap: "6px" }}>
+                <a href={enlace(ENLACES.aplicarUceda, "#aplicar-uceda")} style={{ alignSelf: "flex-start", fontFamily: "Inter, Helvetica, sans-serif", fontSize: "13px", fontWeight: "600", color: "#4A111D", background: "#F8CCD7", borderRadius: "999px", padding: "8px 12px", display: "inline-flex", alignItems: "center", gap: "6px" }}>
                   {"Aplicar "}
                   <svg viewBox="0 0 24 24" aria-hidden="true" style={{ width: "14px", height: "14px" }} fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
                     <path d="M7 17L17 7M9 7h8v8" />
@@ -179,7 +180,7 @@ export default function LeccionCelular() {
                     Escuela de inglés aliada
                   </span>
                 </span>
-                <a href={"#"} style={{ alignSelf: "flex-start", fontFamily: "Inter, Helvetica, sans-serif", fontSize: "13px", fontWeight: "600", color: "#4A111D", background: "#F8CCD7", borderRadius: "999px", padding: "8px 12px", display: "inline-flex", alignItems: "center", gap: "6px" }}>
+                <a href={enlace(ENLACES.aplicarTalk, "#aplicar-talk")} style={{ alignSelf: "flex-start", fontFamily: "Inter, Helvetica, sans-serif", fontSize: "13px", fontWeight: "600", color: "#4A111D", background: "#F8CCD7", borderRadius: "999px", padding: "8px 12px", display: "inline-flex", alignItems: "center", gap: "6px" }}>
                   {"Aplicar "}
                   <svg viewBox="0 0 24 24" aria-hidden="true" style={{ width: "14px", height: "14px" }} fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
                     <path d="M7 17L17 7M9 7h8v8" />

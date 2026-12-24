@@ -1,5 +1,6 @@
 "use client";
 
+import { ENLACES } from "@/config/enlaces";
 import { Inicial } from "@/ui2027/portal/Sesion";
 import { medio } from "@/config/medios";
 import "./Leccion3.css";
@@ -62,7 +63,7 @@ export default function Leccion3() {
                   Nuestro equipo se encarga de tu escuela, tu I-20 y tus documentos, y practica la entrevista contigo. Los $47 que ya pagaste se descuentan del plan.
                 </span>
               </span>
-              <a href={"#plan-esencial"} style={{ fontFamily: "Inter, Helvetica, sans-serif", fontSize: "15px", fontWeight: "600", color: "#FBF6F4", background: "#4A111D", borderRadius: "999px", padding: "13px 22px", textAlign: "center", whiteSpace: "nowrap" }}>
+              <a href={ENLACES.planEsencial} style={{ fontFamily: "Inter, Helvetica, sans-serif", fontSize: "15px", fontWeight: "600", color: "#FBF6F4", background: "#4A111D", borderRadius: "999px", padding: "13px 22px", textAlign: "center", whiteSpace: "nowrap" }}>
                 Ver plan Esencial →
               </a>
             </aside>

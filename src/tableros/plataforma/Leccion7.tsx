@@ -1,5 +1,6 @@
 "use client";
 
+import { ENLACES, enlace } from "@/config/enlaces";
 import { Inicial } from "@/ui2027/portal/Sesion";
 import { medio } from "@/config/medios";
 import "./Leccion7.css";
@@ -159,7 +160,7 @@ export default function Leccion7() {
                     <span style={{ fontFamily: "Inter, Helvetica, sans-serif", fontSize: "14px", lineHeight: "1.45" }}>
                       Pago único. Agéndala antes de pedir tu nueva cita.
                     </span>
-                    <a href={"#"} style={{ fontFamily: "Inter, Helvetica, sans-serif", fontSize: "15px", fontWeight: "600", color: "#FBF6F4", background: "#4A111D", borderRadius: "999px", padding: "13px 20px", textAlign: "center" }}>
+                    <a href={enlace(ENLACES.revisionNegacion, "#revision")} style={{ fontFamily: "Inter, Helvetica, sans-serif", fontSize: "15px", fontWeight: "600", color: "#FBF6F4", background: "#4A111D", borderRadius: "999px", padding: "13px 20px", textAlign: "center" }}>
                       Sí, quiero mi revisión
                     </a>
                   </div>
@@ -168,7 +169,7 @@ export default function Leccion7() {
                   <span style={{ fontFamily: "Inter, Helvetica, sans-serif", fontSize: "15px", color: "#E9CFD3" }}>
                     ¿Prefieres que hagamos todo el proceso contigo, de principio a fin?
                   </span>
-                  <a href={"#"} style={{ fontFamily: "Inter, Helvetica, sans-serif", fontSize: "14px", fontWeight: "600", color: "#FBF6F4", borderBottom: "2px solid #F8CCD7" }}>
+                  <a href={enlace(ENLACES.stripeEsencial, ENLACES.planEsencial)} style={{ fontFamily: "Inter, Helvetica, sans-serif", fontSize: "14px", fontWeight: "600", color: "#FBF6F4", borderBottom: "2px solid #F8CCD7" }}>
                     {"Plan Esencial "}
                     <span style={{ textDecoration: "line-through", opacity: "0.6", fontWeight: "500" }}>
                       $380

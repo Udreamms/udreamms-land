@@ -1,5 +1,6 @@
 "use client";
 
+import { ENLACES } from "@/config/enlaces";
 import { medio } from "@/config/medios";
 import "./LibroVideoBienvenida.css";
 
@@ -38,7 +39,7 @@ export default function LibroVideoBienvenida() {
             . Crea tu cuenta y encuentra todo tu proceso, tus recursos y tu comunidad en un solo lugar.
           </p>
           {" "}
-          <a href={"#crear-cuenta"} style={{ display: "block", textAlign: "center", fontFamily: "Inter, Helvetica, sans-serif", fontSize: "18px", fontWeight: "600", color: "#FBF6F4", background: "#4A111D", borderRadius: "999px", padding: "18px 24px" }}>
+          <a href={ENLACES.crearCuenta} style={{ display: "block", textAlign: "center", fontFamily: "Inter, Helvetica, sans-serif", fontSize: "18px", fontWeight: "600", color: "#FBF6F4", background: "#4A111D", borderRadius: "999px", padding: "18px 24px" }}>
             Crear mi cuenta
           </a>
           {" "}
