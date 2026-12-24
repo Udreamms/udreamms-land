@@ -3,7 +3,7 @@
 import { DCLogic, css, useDC } from "@/ui2027/dc";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import { avisar, camposDe, crearCuenta, entrar, mensajeError, recuperarClave } from "@/ui2027/cuenta";
+import { avisar, camposDe, crearCuenta, destinoTrasEntrar, entrar, mensajeError, recuperarClave } from "@/ui2027/cuenta";
 import "./PortalAcceso.css";
 
 // Lógica copiada del tablero.
@@ -37,7 +37,7 @@ export default function PortalAcceso() {
     setOcupado(true);
     try {
       await accion(c);
-      router.push("/portal");
+      router.push(destinoTrasEntrar());
     } catch (e) {
       avisar(c.correo, mensajeError(e));
       setOcupado(false);

@@ -1,0 +1,6 @@
+.dc-PreguntasFrecuentes summary::-webkit-details-marker {display:none}
+.dc-PreguntasFrecuentes summary {list-style:none}
+.dc-PreguntasFrecuentes input:focus {outline:2px solid #F8CCD7;outline-offset:2px}
+.dc-PreguntasFrecuentes {margin:0;background:#FBF6F4}
+.dc-PreguntasFrecuentes a {color:#4A111D;text-decoration:none}
+.dc-PreguntasFrecuentes a:hover {color:#99182A}

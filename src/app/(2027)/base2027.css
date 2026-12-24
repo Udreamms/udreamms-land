@@ -16,3 +16,16 @@ body {
   .solo-escritorio { display: none; }
   .solo-celular { display: block; }
 }
+
+/* Plataforma: páginas que solo tienen tablero de escritorio.
+   En celular se oculta su menú lateral y se usan el encabezado y la barra de íconos de Inicio-celular. */
+.portal-con-barra { min-height: 100vh; display: flex; flex-direction: column; }
+.portal-con-barra > .portal-barra-celular { position: sticky; z-index: 20; }
+.portal-con-barra > .portal-barra-celular.arriba { top: 0; }
+.portal-con-barra > .portal-barra-celular.abajo { bottom: 0; margin-top: auto; }
+@media (max-width: 760px) {
+  .portal-con-barra aside:has(nav[aria-label="Menú principal"]) { display: none !important; }
+}
+@media (min-width: 761px) {
+  .portal-con-barra > .portal-barra-celular { display: none; }
+}

@@ -1,0 +1,6 @@
+.dc-MiProcesoMaria {margin:0;background:#FBF6F4}
+.dc-MiProcesoMaria summary::-webkit-details-marker {display:none}
+.dc-MiProcesoMaria summary {list-style:none}
+.dc-MiProcesoMaria input:focus, .dc-MiProcesoMaria select:focus, .dc-MiProcesoMaria textarea:focus {outline:2px solid #F8CCD7;border-color:#4A111D}
+.dc-MiProcesoMaria a {color:#4A111D;text-decoration:none}
+.dc-MiProcesoMaria a:hover {color:#99182A}

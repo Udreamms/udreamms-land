@@ -103,3 +103,9 @@ export function avisar(campo: HTMLInputElement | null, mensaje: string) {
   };
   campo.addEventListener("input", limpiar);
 }
+
+/** A dónde ir después de entrar: la página del portal que pidió entrar, o el inicio del portal. */
+export function destinoTrasEntrar(): string {
+  const next = new URLSearchParams(window.location.search).get("next") || "";
+  return /^\/portal(\/[A-Za-z0-9/_-]*)?$/.test(next) ? next : "/portal";
+}
