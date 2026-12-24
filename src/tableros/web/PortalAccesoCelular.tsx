@@ -1,0 +1,181 @@
+"use client";
+
+import { DCLogic, css, useDC } from "@/ui2027/dc";
+import "./PortalAccesoCelular.css";
+
+// Lógica copiada del tablero.
+class Logica extends DCLogic {
+constructor(props) {
+super(props);
+this.state = { mode: 'signup' };
+}
+renderVals() {
+const on = 'height: 46px; border: none; border-radius: 999px; background: #4A111D; color: #FBF6F4; font-size: 15px; font-weight: 600; font-family: inherit; cursor: pointer';
+const off = 'height: 46px; border: none; border-radius: 999px; background: transparent; color: #4A111D; font-size: 15px; font-weight: 600; font-family: inherit; cursor: pointer';
+const signup = this.state.mode === 'signup';
+return {
+isSignup: signup,
+isLogin: !signup,
+signupTab: signup ? on : off,
+loginTab: signup ? off : on,
+toSignup: () => this.setState({ mode: 'signup' }),
+toLogin: () => this.setState({ mode: 'login' })
+};
+}
+}
+
+export default function PortalAccesoCelular() {
+  const v: any = useDC(Logica);
+  return (
+    <div className="dc-PortalAccesoCelular">
+      <div style={{ width: "100%", display: "flex", flexDirection: "column", background: "#FBF6F4", color: "#2A1418", fontFamily: "Inter, system-ui, sans-serif", fontSize: "16px" }}>
+        <div style={{ background: "#4A111D", color: "#FBF6F4", padding: "22px 20px 32px", boxSizing: "border-box", display: "flex", flexDirection: "column", gap: "26px" }}>
+          {" "}
+          <a href={"/"} style={{ textDecoration: "none", display: "inline-flex", alignItems: "center", gap: "12px", color: "#FBF6F4", alignSelf: "flex-start" }} aria-label="Udreamms, ir al inicio">
+            <svg viewBox="0 0 200 200" aria-hidden="true" style={{ width: "32px", height: "32px", flex: "none" }}>
+              <path d="M58 84 V112 A42 42 0 0 0 142 112 V58" fill="none" stroke="#FBF6F4" strokeWidth="20" strokeLinecap="round" />
+              <circle cx="100" cy="76" r="16" fill="#F8CCD7" />
+            </svg>
+            <span style={{ fontFamily: "Jost, Helvetica, sans-serif", fontWeight: "500", fontSize: "18px", letterSpacing: "0.28em", lineHeight: "1", color: "#FBF6F4" }}>
+              UDREAMMS
+            </span>
+          </a>
+          {" "}
+          <div style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
+            <div style={{ display: "inline-flex", alignItems: "center", gap: "8px", fontSize: "13px", fontWeight: "600", letterSpacing: "1.4px", textTransform: "uppercase", color: "#FFFFFF" }}>
+              <span style={{ width: "8px", height: "8px", borderRadius: "50%", background: "#F8CCD7" }}></span>
+              Portal del estudiante
+            </div>
+            <h1 style={{ fontFamily: "Jost, Helvetica, sans-serif", fontWeight: "500", fontSize: "38px", lineHeight: "1.05", letterSpacing: "-0.8px", color: "#FFFFFF" }}>
+              {"Tu aula virtual "}
+              <em style={{ fontFamily: "'Cormorant Garamond', Georgia, serif", fontStyle: "italic", fontWeight: "500", fontSize: "1.08em", color: "#F8CCD7" }}>
+                Udreamms
+              </em>
+            </h1>
+            <p style={{ fontSize: "16px", lineHeight: "1.5", color: "#F6E6E3" }}>
+              Todo para venir a estudiar a Estados Unidos y crecer mientras estás aquí, en un solo lugar.
+            </p>
+            <div style={{ display: "flex", flexDirection: "column", gap: "10px", fontSize: "15px", lineHeight: "1.45", color: "#FBF6F4" }}>
+              {" "}
+              <span style={{ display: "flex", gap: "12px", alignItems: "flex-start" }}>
+                <span style={{ width: "8px", height: "8px", borderRadius: "50%", background: "#F8CCD7", flex: "none", marginTop: "0.5em" }}></span>
+                <span>
+                  Sigue cada paso de tu proceso de visa
+                </span>
+              </span>
+              {" "}
+              <span style={{ display: "flex", gap: "12px", alignItems: "flex-start" }}>
+                <span style={{ width: "8px", height: "8px", borderRadius: "50%", background: "#F8CCD7", flex: "none", marginTop: "0.5em" }}></span>
+                <span>
+                  Videos paso a paso de los trámites esenciales
+                </span>
+              </span>
+              {" "}
+              <span style={{ display: "flex", gap: "12px", alignItems: "flex-start" }}>
+                <span style={{ width: "8px", height: "8px", borderRadius: "50%", background: "#F8CCD7", flex: "none", marginTop: "0.5em" }}></span>
+                <span>
+                  Entrevistas con directores de escuelas
+                </span>
+              </span>
+              {" "}
+              <span style={{ display: "flex", gap: "12px", alignItems: "flex-start" }}>
+                <span style={{ width: "8px", height: "8px", borderRadius: "50%", background: "#F8CCD7", flex: "none", marginTop: "0.5em" }}></span>
+                <span>
+                  Herramientas para tu etapa de estudiante internacional
+                </span>
+              </span>
+              {" "}
+              <span style={{ display: "flex", gap: "12px", alignItems: "flex-start" }}>
+                <span style={{ width: "8px", height: "8px", borderRadius: "50%", background: "#F8CCD7", flex: "none", marginTop: "0.5em" }}></span>
+                <span>
+                  Una comunidad de estudiantes como tú
+                </span>
+              </span>
+              {" "}
+            </div>
+          </div>
+        </div>
+        <div style={{ padding: "0 12px 48px", marginTop: "-14px", boxSizing: "border-box", display: "flex", alignItems: "center", justifyContent: "center" }}>
+          <div style={{ width: "100%", maxWidth: "460px", background: "#FFFFFF", border: "1px solid #EBD9D6", borderRadius: "24px", padding: "24px 18px", boxSizing: "border-box", display: "flex", flexDirection: "column", gap: "18px", boxShadow: "0 24px 60px rgba(74,17,29,0.08)" }}>
+            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "6px", background: "#FBF6F4", border: "1px solid #EBD9D6", borderRadius: "999px", padding: "5px" }}>
+              <button type="button" onClick={v.toSignup} style={css(v.signupTab)}>
+                Crear cuenta
+              </button>
+              <button type="button" onClick={v.toLogin} style={css(v.loginTab)}>
+                Iniciar sesión
+              </button>
+            </div>
+            {v.isSignup && (<>
+              <div style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
+                <div style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
+                  <h2 style={{ fontFamily: "Jost, Helvetica, sans-serif", fontWeight: "500", fontSize: "30px", lineHeight: "1.1" }}>
+                    Crea tu cuenta
+                  </h2>
+                  <p style={{ fontSize: "15px", color: "#5A4448" }}>
+                    Toma menos de un minuto.
+                  </p>
+                </div>
+                <label style={{ display: "flex", flexDirection: "column", gap: "6px", fontSize: "14px", fontWeight: "600", color: "#2A1418" }}>
+                  Nombre completo
+                  <input type="text" placeholder="Tu nombre" autoComplete="name" style={{ height: "52px", border: "1.5px solid #EBD9D6", borderRadius: "12px", padding: "0 14px", fontSize: "16px", fontFamily: "inherit", background: "#FFFFFF", color: "#2A1418" }} />
+                </label>
+                <label style={{ display: "flex", flexDirection: "column", gap: "6px", fontSize: "14px", fontWeight: "600", color: "#2A1418" }}>
+                  Correo
+                  <input type="email" placeholder="tu@correo.com" autoComplete="email" style={{ height: "52px", border: "1.5px solid #EBD9D6", borderRadius: "12px", padding: "0 14px", fontSize: "16px", fontFamily: "inherit", background: "#FFFFFF", color: "#2A1418" }} />
+                </label>
+                <label style={{ display: "flex", flexDirection: "column", gap: "6px", fontSize: "14px", fontWeight: "600", color: "#2A1418" }}>
+                  Contraseña
+                  <input type="password" placeholder="Mínimo 8 caracteres" autoComplete="new-password" style={{ height: "52px", border: "1.5px solid #EBD9D6", borderRadius: "12px", padding: "0 14px", fontSize: "16px", fontFamily: "inherit", background: "#FFFFFF", color: "#2A1418" }} />
+                </label>
+                <button type="button" style={{ height: "54px", border: "none", borderRadius: "999px", background: "#4A111D", color: "#FBF6F4", fontSize: "16px", fontWeight: "600", fontFamily: "inherit", cursor: "pointer" }}>
+                  Crear mi cuenta
+                </button>
+                <p style={{ fontSize: "13px", lineHeight: "1.5", color: "#5A4448", textAlign: "center" }}>
+                  {"Al crear tu cuenta aceptas nuestra "}
+                  <a href={"/privacidad"}>
+                    Política de privacidad
+                  </a>
+                  .
+                </p>
+              </div>
+            </>)}
+            {v.isLogin && (<>
+              <div style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
+                <div style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
+                  <h2 style={{ fontFamily: "Jost, Helvetica, sans-serif", fontWeight: "500", fontSize: "30px", lineHeight: "1.1" }}>
+                    Qué bueno verte de nuevo
+                  </h2>
+                  <p style={{ fontSize: "15px", color: "#5A4448" }}>
+                    Entra para seguir con tu proceso.
+                  </p>
+                </div>
+                <label style={{ display: "flex", flexDirection: "column", gap: "6px", fontSize: "14px", fontWeight: "600", color: "#2A1418" }}>
+                  Correo
+                  <input type="email" placeholder="tu@correo.com" autoComplete="email" style={{ height: "52px", border: "1.5px solid #EBD9D6", borderRadius: "12px", padding: "0 14px", fontSize: "16px", fontFamily: "inherit", background: "#FFFFFF", color: "#2A1418" }} />
+                </label>
+                <label style={{ display: "flex", flexDirection: "column", gap: "6px", fontSize: "14px", fontWeight: "600", color: "#2A1418" }}>
+                  Contraseña
+                  <input type="password" placeholder="Tu contraseña" autoComplete="current-password" style={{ height: "52px", border: "1.5px solid #EBD9D6", borderRadius: "12px", padding: "0 14px", fontSize: "16px", fontFamily: "inherit", background: "#FFFFFF", color: "#2A1418" }} />
+                </label>
+                {" "}
+                <a href={"#"} style={{ alignSelf: "flex-end", fontSize: "14px", fontWeight: "600", textDecoration: "none" }}>
+                  ¿Olvidaste tu contraseña?
+                </a>
+                {" "}
+                <button type="button" style={{ height: "54px", border: "none", borderRadius: "999px", background: "#4A111D", color: "#FBF6F4", fontSize: "16px", fontWeight: "600", fontFamily: "inherit", cursor: "pointer" }}>
+                  Entrar a mi portal
+                </button>
+              </div>
+            </>)}
+            <div style={{ borderTop: "1px solid #EBD9D6", paddingTop: "18px", fontSize: "14px", lineHeight: "1.5", color: "#5A4448", textAlign: "center" }}>
+              {"¿Todavía no empiezas tu proceso? "}
+              <a href={"/#evaluacion"} style={{ fontWeight: "600", textDecoration: "none" }}>
+                Agenda tu asesoría gratis
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}

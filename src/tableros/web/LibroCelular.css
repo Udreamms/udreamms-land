@@ -1,0 +1,5 @@
+.dc-LibroCelular {margin:0;background:#FBF6F4}
+.dc-LibroCelular a {color:#2A1418}
+.dc-LibroCelular details summary {list-style:none;cursor:pointer}
+.dc-LibroCelular details summary::-webkit-details-marker {display:none}
+.dc-LibroCelular details[open] .faq-plus {transform:rotate(45deg)}

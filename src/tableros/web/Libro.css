@@ -1,0 +1,8 @@
+.dc-Libro {margin:0;background:#FBF6F4}
+.dc-Libro a {color:#2A1418}
+.dc-Libro h1, .dc-Libro h2, .dc-Libro h3, .dc-Libro p, .dc-Libro ul {margin:0}
+.dc-Libro ul {padding:0;list-style:none}
+.dc-Libro .sticky-cta {display:none}
+@media (max-width: 760px) {
+.dc-Libro .sticky-cta {display:flex}
+}

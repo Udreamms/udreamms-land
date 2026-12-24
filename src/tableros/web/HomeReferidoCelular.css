@@ -1,0 +1,5 @@
+.dc-HomeReferidoCelular {margin:0;background:#FBF6F4}
+.dc-HomeReferidoCelular a {color:#2A1418}
+.dc-HomeReferidoCelular details summary {list-style:none;cursor:pointer}
+.dc-HomeReferidoCelular details summary::-webkit-details-marker {display:none}
+.dc-HomeReferidoCelular details[open] .faq-plus {transform:rotate(45deg)}

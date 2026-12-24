@@ -1,0 +1,12 @@
+.dc-HomeReferido {margin:0;background:#FBF6F4}
+.dc-HomeReferido a {color:#2A1418}
+.dc-HomeReferido a:hover {color:#2A0A10}
+.dc-HomeReferido h1, .dc-HomeReferido h2, .dc-HomeReferido h3, .dc-HomeReferido p {margin:0}
+.dc-HomeReferido details summary {list-style:none;cursor:pointer}
+.dc-HomeReferido details summary::-webkit-details-marker {display:none}
+.dc-HomeReferido details[open] .faq-plus {transform:rotate(45deg)}
+.dc-HomeReferido .sticky-cta {display:none}
+@media (max-width: 760px) {
+.dc-HomeReferido .sticky-cta {display:flex}
+.dc-HomeReferido .hide-sm {display:none}
+}

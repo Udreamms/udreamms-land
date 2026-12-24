@@ -1,0 +1,5 @@
+.dc-HomeCelular {margin:0;background:#FBF6F4}
+.dc-HomeCelular a {color:#2A1418}
+.dc-HomeCelular details summary {list-style:none;cursor:pointer}
+.dc-HomeCelular details summary::-webkit-details-marker {display:none}
+.dc-HomeCelular details[open] .faq-plus {transform:rotate(45deg)}

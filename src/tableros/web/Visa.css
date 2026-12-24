@@ -1,0 +1,9 @@
+.dc-Visa {margin:0;background:#FBF6F4}
+.dc-Visa a {color:#2A1418}
+.dc-Visa a:hover {color:#2A0A10}
+.dc-Visa h1, .dc-Visa h2, .dc-Visa h3, .dc-Visa p {margin:0}
+.dc-Visa .sticky-cta {display:none}
+@media (max-width: 760px) {
+.dc-Visa .sticky-cta {display:flex}
+.dc-Visa .hide-sm {display:none}
+}

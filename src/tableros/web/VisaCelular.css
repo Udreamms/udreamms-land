@@ -1,0 +1,5 @@
+.dc-VisaCelular {margin:0;background:#FBF6F4}
+.dc-VisaCelular a {color:#2A1418}
+.dc-VisaCelular details summary {list-style:none;cursor:pointer}
+.dc-VisaCelular details summary::-webkit-details-marker {display:none}
+.dc-VisaCelular details[open] .faq-plus {transform:rotate(45deg)}
