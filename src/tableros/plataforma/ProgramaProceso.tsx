@@ -1,5 +1,6 @@
 "use client";
 
+import { rutaClase, useProgreso } from "@/ui2027/portal/progreso";
 import { ENLACES, enlace } from "@/config/enlaces";
 import { Nombre, Inicial } from "@/ui2027/portal/Sesion";
 import { medio } from "@/config/medios";
@@ -18,6 +19,7 @@ closeHero: () => this.setState({ hero: false })
 }
 
 export default function ProgramaProceso() {
+  const pr = useProgreso();
   const v: any = useDC(Logica);
   return (
     <div className="dc-ProgramaProceso">
@@ -186,10 +188,10 @@ export default function ProgramaProceso() {
                   </p>
                   <div style={{ display: "flex", flexDirection: "column", gap: "8px", maxWidth: "380px" }}>
                     <span style={{ height: "5px", borderRadius: "5px", background: "rgba(251,246,244,0.25)", display: "block" }}>
-                      <span style={{ display: "block", width: "11%", height: "5px", borderRadius: "5px", background: "#F8CCD7" }}></span>
+                      <span style={{ display: "block", width: `${Math.max(pr.porcentaje, 4)}%`, height: "5px", borderRadius: "5px", background: "#F8CCD7" }}></span>
                     </span>
                     <span style={{ fontFamily: "Inter, Helvetica, sans-serif", fontSize: "13px", color: "#E9CFD3" }}>
-                      Vas en la clase 2 de 9
+                      {`Vas en la clase ${pr.actual} de 9`}
                     </span>
                   </div>
                   <div style={{ display: "flex", flexWrap: "wrap", gap: "12px", marginTop: "6px" }}>
@@ -199,11 +201,11 @@ export default function ProgramaProceso() {
                       </svg>
                       Ver bienvenida
                     </button>
-                    <a href={"/portal/programas/proceso-de-visa/clase-2"} style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", gap: "10px", background: "rgba(251,246,244,0.22)", color: "#FBF6F4", fontFamily: "Inter, Helvetica, sans-serif", fontWeight: "700", fontSize: "18px", padding: "14px 28px 14px 22px", borderRadius: "8px" }}>
+                    <a href={rutaClase(pr.actual)} style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", gap: "10px", background: "rgba(251,246,244,0.22)", color: "#FBF6F4", fontFamily: "Inter, Helvetica, sans-serif", fontWeight: "700", fontSize: "18px", padding: "14px 28px 14px 22px", borderRadius: "8px" }}>
                       <svg viewBox="0 0 24 24" aria-hidden="true" style={{ width: "22px", height: "22px" }} fill="none" stroke="#FBF6F4" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
                         <path d="M5 12h14M13 6l6 6-6 6" />
                       </svg>
-                      Continuar clase 2
+                      {pr.actual === 1 && !pr.vista(1) ? "Empezar clase 1" : `Continuar clase ${pr.actual}`}
                     </a>
                   </div>
                 </div>
@@ -226,7 +228,7 @@ export default function ProgramaProceso() {
                 Lecciones
               </h2>
               {" "}
-              <a href={"/portal/programas/proceso-de-visa/clase-1"} style={{ display: "flex", alignItems: "center", gap: "18px", background: "#FFFFFF", border: "1px solid #EBD9D6", borderRadius: "20px", padding: "12px 20px 12px 12px", color: "#2A1418" }}>
+              <a href={"/portal/programas/proceso-de-visa/clase-1"} style={{ display: "flex", alignItems: "center", gap: "18px", ...(pr.actual === 1 && !pr.vista(1) ? { background: "#F6E6E3", border: "1px solid #F8CCD7" } : { background: "#FFFFFF", border: "1px solid #EBD9D6" }), borderRadius: "20px", padding: "12px 20px 12px 12px", color: "#2A1418" }}>
                 <span style={{ position: "relative", width: "132px", aspectRatio: "16 / 9", borderRadius: "14px", overflow: "hidden", flex: "none", display: "block" }}>
                   <img src={medio("016c7591a608bf820ed7a06e2ddca434")} alt="" style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} />
                   <span style={{ position: "absolute", right: "8px", bottom: "8px", fontFamily: "Inter, Helvetica, sans-serif", fontSize: "12px", fontWeight: "600", background: "rgba(251,246,244,0.92)", color: "#2A1418", borderRadius: "6px", padding: "2px 6px" }}>
@@ -244,14 +246,22 @@ export default function ProgramaProceso() {
                     Cómo funciona el curso y cómo aprovecharlo
                   </span>
                 </span>
+                {pr.vista(1) ? (
                 <span style={{ width: "30px", height: "30px", borderRadius: "50%", background: "#4A111D", flex: "none", display: "flex", alignItems: "center", justifyContent: "center" }}>
                   <svg viewBox="0 0 24 24" aria-hidden="true" style={{ width: "14px", height: "14px" }} fill="none" stroke="#FBF6F4" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
                     <path d="M5 12l5 5 9-10" />
                   </svg>
                 </span>
+                ) : pr.actual === 1 ? (
+                <span style={{ fontFamily: "Inter, Helvetica, sans-serif", fontSize: "13px", fontWeight: "600", color: "#FBF6F4", background: "#4A111D", borderRadius: "999px", padding: "7px 14px", flex: "none" }}>
+                  Continuar
+                </span>
+                ) : (
+                <span style={{ width: "30px", height: "30px", borderRadius: "50%", border: "2px solid #EBD9D6", boxSizing: "border-box", flex: "none" }}></span>
+                )}
               </a>
               {" "}
-              <a href={"/portal/programas/proceso-de-visa/clase-2"} style={{ display: "flex", alignItems: "center", gap: "18px", background: "#F6E6E3", border: "1px solid #F8CCD7", borderRadius: "20px", padding: "12px 20px 12px 12px", color: "#2A1418" }}>
+              <a href={"/portal/programas/proceso-de-visa/clase-2"} style={{ display: "flex", alignItems: "center", gap: "18px", ...(pr.actual === 2 && !pr.vista(2) ? { background: "#F6E6E3", border: "1px solid #F8CCD7" } : { background: "#FFFFFF", border: "1px solid #EBD9D6" }), borderRadius: "20px", padding: "12px 20px 12px 12px", color: "#2A1418" }}>
                 <span style={{ position: "relative", width: "132px", aspectRatio: "16 / 9", borderRadius: "14px", overflow: "hidden", flex: "none", display: "block" }}>
                   <img src={medio("47e8476a2251f3212f38540238ec7841")} alt="" style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} />
                   <span style={{ position: "absolute", right: "8px", bottom: "8px", fontFamily: "Inter, Helvetica, sans-serif", fontSize: "12px", fontWeight: "600", background: "rgba(251,246,244,0.92)", color: "#2A1418", borderRadius: "6px", padding: "2px 6px" }}>
@@ -269,12 +279,22 @@ export default function ProgramaProceso() {
                     MILA, Lumos, UCEDA y Talk, con el código Udreamms
                   </span>
                 </span>
+                {pr.vista(2) ? (
+                <span style={{ width: "30px", height: "30px", borderRadius: "50%", background: "#4A111D", flex: "none", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                  <svg viewBox="0 0 24 24" aria-hidden="true" style={{ width: "14px", height: "14px" }} fill="none" stroke="#FBF6F4" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M5 12l5 5 9-10" />
+                  </svg>
+                </span>
+                ) : pr.actual === 2 ? (
                 <span style={{ fontFamily: "Inter, Helvetica, sans-serif", fontSize: "13px", fontWeight: "600", color: "#FBF6F4", background: "#4A111D", borderRadius: "999px", padding: "7px 14px", flex: "none" }}>
                   Continuar
                 </span>
+                ) : (
+                <span style={{ width: "30px", height: "30px", borderRadius: "50%", border: "2px solid #EBD9D6", boxSizing: "border-box", flex: "none" }}></span>
+                )}
               </a>
               {" "}
-              <a href={"/portal/programas/proceso-de-visa/clase-3"} style={{ display: "flex", alignItems: "center", gap: "18px", background: "#FFFFFF", border: "1px solid #EBD9D6", borderRadius: "20px", padding: "12px 20px 12px 12px", color: "#2A1418" }}>
+              <a href={"/portal/programas/proceso-de-visa/clase-3"} style={{ display: "flex", alignItems: "center", gap: "18px", ...(pr.actual === 3 && !pr.vista(3) ? { background: "#F6E6E3", border: "1px solid #F8CCD7" } : { background: "#FFFFFF", border: "1px solid #EBD9D6" }), borderRadius: "20px", padding: "12px 20px 12px 12px", color: "#2A1418" }}>
                 <span style={{ position: "relative", width: "132px", aspectRatio: "16 / 9", borderRadius: "14px", overflow: "hidden", flex: "none", display: "block" }}>
                   <img src={medio("3f57c322f7f6d6472d151fec30802ef2")} alt="" style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} />
                   <span style={{ position: "absolute", right: "8px", bottom: "8px", fontFamily: "Inter, Helvetica, sans-serif", fontSize: "12px", fontWeight: "600", background: "rgba(251,246,244,0.92)", color: "#2A1418", borderRadius: "6px", padding: "2px 6px" }}>
@@ -292,10 +312,22 @@ export default function ProgramaProceso() {
                     Cómo pagarlo paso a paso, sin errores
                   </span>
                 </span>
+                {pr.vista(3) ? (
+                <span style={{ width: "30px", height: "30px", borderRadius: "50%", background: "#4A111D", flex: "none", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                  <svg viewBox="0 0 24 24" aria-hidden="true" style={{ width: "14px", height: "14px" }} fill="none" stroke="#FBF6F4" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M5 12l5 5 9-10" />
+                  </svg>
+                </span>
+                ) : pr.actual === 3 ? (
+                <span style={{ fontFamily: "Inter, Helvetica, sans-serif", fontSize: "13px", fontWeight: "600", color: "#FBF6F4", background: "#4A111D", borderRadius: "999px", padding: "7px 14px", flex: "none" }}>
+                  Continuar
+                </span>
+                ) : (
                 <span style={{ width: "30px", height: "30px", borderRadius: "50%", border: "2px solid #EBD9D6", boxSizing: "border-box", flex: "none" }}></span>
+                )}
               </a>
               {" "}
-              <a href={"/portal/programas/proceso-de-visa/clase-4"} style={{ display: "flex", alignItems: "center", gap: "18px", background: "#FFFFFF", border: "1px solid #EBD9D6", borderRadius: "20px", padding: "12px 20px 12px 12px", color: "#2A1418" }}>
+              <a href={"/portal/programas/proceso-de-visa/clase-4"} style={{ display: "flex", alignItems: "center", gap: "18px", ...(pr.actual === 4 && !pr.vista(4) ? { background: "#F6E6E3", border: "1px solid #F8CCD7" } : { background: "#FFFFFF", border: "1px solid #EBD9D6" }), borderRadius: "20px", padding: "12px 20px 12px 12px", color: "#2A1418" }}>
                 <span style={{ position: "relative", width: "132px", aspectRatio: "16 / 9", borderRadius: "14px", overflow: "hidden", flex: "none", display: "block" }}>
                   <img src={medio("daffeb34351334e8e133254752d07ad9")} alt="" style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} />
                   <span style={{ position: "absolute", right: "8px", bottom: "8px", fontFamily: "Inter, Helvetica, sans-serif", fontSize: "12px", fontWeight: "600", background: "rgba(251,246,244,0.92)", color: "#2A1418", borderRadius: "6px", padding: "2px 6px" }}>
@@ -313,10 +345,22 @@ export default function ProgramaProceso() {
                     Cada pregunta explicada en pantalla
                   </span>
                 </span>
+                {pr.vista(4) ? (
+                <span style={{ width: "30px", height: "30px", borderRadius: "50%", background: "#4A111D", flex: "none", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                  <svg viewBox="0 0 24 24" aria-hidden="true" style={{ width: "14px", height: "14px" }} fill="none" stroke="#FBF6F4" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M5 12l5 5 9-10" />
+                  </svg>
+                </span>
+                ) : pr.actual === 4 ? (
+                <span style={{ fontFamily: "Inter, Helvetica, sans-serif", fontSize: "13px", fontWeight: "600", color: "#FBF6F4", background: "#4A111D", borderRadius: "999px", padding: "7px 14px", flex: "none" }}>
+                  Continuar
+                </span>
+                ) : (
                 <span style={{ width: "30px", height: "30px", borderRadius: "50%", border: "2px solid #EBD9D6", boxSizing: "border-box", flex: "none" }}></span>
+                )}
               </a>
               {" "}
-              <a href={"/portal/programas/proceso-de-visa/clase-5"} style={{ display: "flex", alignItems: "center", gap: "18px", background: "#FFFFFF", border: "1px solid #EBD9D6", borderRadius: "20px", padding: "12px 20px 12px 12px", color: "#2A1418" }}>
+              <a href={"/portal/programas/proceso-de-visa/clase-5"} style={{ display: "flex", alignItems: "center", gap: "18px", ...(pr.actual === 5 && !pr.vista(5) ? { background: "#F6E6E3", border: "1px solid #F8CCD7" } : { background: "#FFFFFF", border: "1px solid #EBD9D6" }), borderRadius: "20px", padding: "12px 20px 12px 12px", color: "#2A1418" }}>
                 <span style={{ position: "relative", width: "132px", aspectRatio: "16 / 9", borderRadius: "14px", overflow: "hidden", flex: "none", display: "block" }}>
                   <img src={medio("929ce9a28291448c8e89ea23bd1688bc")} alt="" style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} />
                   <span style={{ position: "absolute", right: "8px", bottom: "8px", fontFamily: "Inter, Helvetica, sans-serif", fontSize: "12px", fontWeight: "600", background: "rgba(251,246,244,0.92)", color: "#2A1418", borderRadius: "6px", padding: "2px 6px" }}>
@@ -334,10 +378,22 @@ export default function ProgramaProceso() {
                     Cómo agendar y pagar tu cita
                   </span>
                 </span>
+                {pr.vista(5) ? (
+                <span style={{ width: "30px", height: "30px", borderRadius: "50%", background: "#4A111D", flex: "none", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                  <svg viewBox="0 0 24 24" aria-hidden="true" style={{ width: "14px", height: "14px" }} fill="none" stroke="#FBF6F4" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M5 12l5 5 9-10" />
+                  </svg>
+                </span>
+                ) : pr.actual === 5 ? (
+                <span style={{ fontFamily: "Inter, Helvetica, sans-serif", fontSize: "13px", fontWeight: "600", color: "#FBF6F4", background: "#4A111D", borderRadius: "999px", padding: "7px 14px", flex: "none" }}>
+                  Continuar
+                </span>
+                ) : (
                 <span style={{ width: "30px", height: "30px", borderRadius: "50%", border: "2px solid #EBD9D6", boxSizing: "border-box", flex: "none" }}></span>
+                )}
               </a>
               {" "}
-              <a href={"/portal/programas/proceso-de-visa/clase-6"} style={{ display: "flex", alignItems: "center", gap: "18px", background: "#FFFFFF", border: "1px solid #EBD9D6", borderRadius: "20px", padding: "12px 20px 12px 12px", color: "#2A1418" }}>
+              <a href={"/portal/programas/proceso-de-visa/clase-6"} style={{ display: "flex", alignItems: "center", gap: "18px", ...(pr.actual === 6 && !pr.vista(6) ? { background: "#F6E6E3", border: "1px solid #F8CCD7" } : { background: "#FFFFFF", border: "1px solid #EBD9D6" }), borderRadius: "20px", padding: "12px 20px 12px 12px", color: "#2A1418" }}>
                 <span style={{ position: "relative", width: "132px", aspectRatio: "16 / 9", borderRadius: "14px", overflow: "hidden", flex: "none", display: "block" }}>
                   <img src={medio("c9698ddc7792a12ae763f4a60c05495a")} alt="" style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} />
                   <span style={{ position: "absolute", right: "8px", bottom: "8px", fontFamily: "Inter, Helvetica, sans-serif", fontSize: "12px", fontWeight: "600", background: "rgba(251,246,244,0.92)", color: "#2A1418", borderRadius: "6px", padding: "2px 6px" }}>
@@ -355,10 +411,22 @@ export default function ProgramaProceso() {
                     Cómo es el día de tu cita y qué llevar en tu carpeta
                   </span>
                 </span>
+                {pr.vista(6) ? (
+                <span style={{ width: "30px", height: "30px", borderRadius: "50%", background: "#4A111D", flex: "none", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                  <svg viewBox="0 0 24 24" aria-hidden="true" style={{ width: "14px", height: "14px" }} fill="none" stroke="#FBF6F4" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M5 12l5 5 9-10" />
+                  </svg>
+                </span>
+                ) : pr.actual === 6 ? (
+                <span style={{ fontFamily: "Inter, Helvetica, sans-serif", fontSize: "13px", fontWeight: "600", color: "#FBF6F4", background: "#4A111D", borderRadius: "999px", padding: "7px 14px", flex: "none" }}>
+                  Continuar
+                </span>
+                ) : (
                 <span style={{ width: "30px", height: "30px", borderRadius: "50%", border: "2px solid #EBD9D6", boxSizing: "border-box", flex: "none" }}></span>
+                )}
               </a>
               {" "}
-              <a href={"/portal/programas/proceso-de-visa/clase-7"} style={{ display: "flex", alignItems: "center", gap: "18px", background: "#FFFFFF", border: "1px solid #EBD9D6", borderRadius: "20px", padding: "12px 20px 12px 12px", color: "#2A1418" }}>
+              <a href={"/portal/programas/proceso-de-visa/clase-7"} style={{ display: "flex", alignItems: "center", gap: "18px", ...(pr.actual === 7 && !pr.vista(7) ? { background: "#F6E6E3", border: "1px solid #F8CCD7" } : { background: "#FFFFFF", border: "1px solid #EBD9D6" }), borderRadius: "20px", padding: "12px 20px 12px 12px", color: "#2A1418" }}>
                 <span style={{ position: "relative", width: "132px", aspectRatio: "16 / 9", borderRadius: "14px", overflow: "hidden", flex: "none", display: "block" }}>
                   <img src={medio("336226020bda53e103518481500fc2cc")} alt="" style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} />
                   <span style={{ position: "absolute", right: "8px", bottom: "8px", fontFamily: "Inter, Helvetica, sans-serif", fontSize: "12px", fontWeight: "600", background: "rgba(251,246,244,0.92)", color: "#2A1418", borderRadius: "6px", padding: "2px 6px" }}>
@@ -376,10 +444,22 @@ export default function ProgramaProceso() {
                     Practica las 12 preguntas en voz alta
                   </span>
                 </span>
+                {pr.vista(7) ? (
+                <span style={{ width: "30px", height: "30px", borderRadius: "50%", background: "#4A111D", flex: "none", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                  <svg viewBox="0 0 24 24" aria-hidden="true" style={{ width: "14px", height: "14px" }} fill="none" stroke="#FBF6F4" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M5 12l5 5 9-10" />
+                  </svg>
+                </span>
+                ) : pr.actual === 7 ? (
+                <span style={{ fontFamily: "Inter, Helvetica, sans-serif", fontSize: "13px", fontWeight: "600", color: "#FBF6F4", background: "#4A111D", borderRadius: "999px", padding: "7px 14px", flex: "none" }}>
+                  Continuar
+                </span>
+                ) : (
                 <span style={{ width: "30px", height: "30px", borderRadius: "50%", border: "2px solid #EBD9D6", boxSizing: "border-box", flex: "none" }}></span>
+                )}
               </a>
               {" "}
-              <a href={"/portal/programas/proceso-de-visa/clase-8"} style={{ display: "flex", alignItems: "center", gap: "18px", background: "#FFFFFF", border: "1px solid #EBD9D6", borderRadius: "20px", padding: "12px 20px 12px 12px", color: "#2A1418" }}>
+              <a href={"/portal/programas/proceso-de-visa/clase-8"} style={{ display: "flex", alignItems: "center", gap: "18px", ...(pr.actual === 8 && !pr.vista(8) ? { background: "#F6E6E3", border: "1px solid #F8CCD7" } : { background: "#FFFFFF", border: "1px solid #EBD9D6" }), borderRadius: "20px", padding: "12px 20px 12px 12px", color: "#2A1418" }}>
                 <span style={{ position: "relative", width: "132px", aspectRatio: "16 / 9", borderRadius: "14px", overflow: "hidden", flex: "none", display: "block" }}>
                   <img src={medio("29cbbdb8c098dd58df4ce1b30df09266")} alt="" style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} />
                   <span style={{ position: "absolute", right: "8px", bottom: "8px", fontFamily: "Inter, Helvetica, sans-serif", fontSize: "12px", fontWeight: "600", background: "rgba(251,246,244,0.92)", color: "#2A1418", borderRadius: "6px", padding: "2px 6px" }}>
@@ -397,10 +477,22 @@ export default function ProgramaProceso() {
                     Qué significa, qué cambiar y cuándo volver a aplicar
                   </span>
                 </span>
+                {pr.vista(8) ? (
+                <span style={{ width: "30px", height: "30px", borderRadius: "50%", background: "#4A111D", flex: "none", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                  <svg viewBox="0 0 24 24" aria-hidden="true" style={{ width: "14px", height: "14px" }} fill="none" stroke="#FBF6F4" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M5 12l5 5 9-10" />
+                  </svg>
+                </span>
+                ) : pr.actual === 8 ? (
+                <span style={{ fontFamily: "Inter, Helvetica, sans-serif", fontSize: "13px", fontWeight: "600", color: "#FBF6F4", background: "#4A111D", borderRadius: "999px", padding: "7px 14px", flex: "none" }}>
+                  Continuar
+                </span>
+                ) : (
                 <span style={{ width: "30px", height: "30px", borderRadius: "50%", border: "2px solid #EBD9D6", boxSizing: "border-box", flex: "none" }}></span>
+                )}
               </a>
               {" "}
-              <a href={"/portal/programas/proceso-de-visa/clase-9"} style={{ display: "flex", alignItems: "center", gap: "18px", background: "#FFFFFF", border: "1px solid #EBD9D6", borderRadius: "20px", padding: "12px 20px 12px 12px", color: "#2A1418" }}>
+              <a href={"/portal/programas/proceso-de-visa/clase-9"} style={{ display: "flex", alignItems: "center", gap: "18px", ...(pr.actual === 9 && !pr.vista(9) ? { background: "#F6E6E3", border: "1px solid #F8CCD7" } : { background: "#FFFFFF", border: "1px solid #EBD9D6" }), borderRadius: "20px", padding: "12px 20px 12px 12px", color: "#2A1418" }}>
                 <span style={{ position: "relative", width: "132px", aspectRatio: "16 / 9", borderRadius: "14px", overflow: "hidden", flex: "none", display: "block" }}>
                   <img src={medio("d84b68deda9c65cfdefeb06cce3f8cc9")} alt="" style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} />
                   <span style={{ position: "absolute", right: "8px", bottom: "8px", fontFamily: "Inter, Helvetica, sans-serif", fontSize: "12px", fontWeight: "600", background: "rgba(251,246,244,0.92)", color: "#2A1418", borderRadius: "6px", padding: "2px 6px" }}>
@@ -418,7 +510,19 @@ export default function ProgramaProceso() {
                     Lo que revisas y llevas antes de volar
                   </span>
                 </span>
+                {pr.vista(9) ? (
+                <span style={{ width: "30px", height: "30px", borderRadius: "50%", background: "#4A111D", flex: "none", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                  <svg viewBox="0 0 24 24" aria-hidden="true" style={{ width: "14px", height: "14px" }} fill="none" stroke="#FBF6F4" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M5 12l5 5 9-10" />
+                  </svg>
+                </span>
+                ) : pr.actual === 9 ? (
+                <span style={{ fontFamily: "Inter, Helvetica, sans-serif", fontSize: "13px", fontWeight: "600", color: "#FBF6F4", background: "#4A111D", borderRadius: "999px", padding: "7px 14px", flex: "none" }}>
+                  Continuar
+                </span>
+                ) : (
                 <span style={{ width: "30px", height: "30px", borderRadius: "50%", border: "2px solid #EBD9D6", boxSizing: "border-box", flex: "none" }}></span>
+                )}
               </a>
               {" "}
             </section>

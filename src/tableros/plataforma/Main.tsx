@@ -1,5 +1,6 @@
 "use client";
 
+import { rutaClase, useProgreso } from "@/ui2027/portal/progreso";
 import { Nombre, Inicial } from "@/ui2027/portal/Sesion";
 import { medio } from "@/config/medios";
 import { DCLogic, useDC } from "@/ui2027/dc";
@@ -17,6 +18,7 @@ closeHero: () => this.setState({ hero: false })
 }
 
 export default function Main() {
+  const pr = useProgreso();
   const v: any = useDC(Logica);
   return (
     <div className="dc-Main">
@@ -239,11 +241,11 @@ export default function Main() {
                   </span>
                   {" "}
                   <span style={{ height: "5px", borderRadius: "5px", background: "#EBD9D6", display: "block", marginTop: "4px" }}>
-                    <span style={{ display: "block", width: "12%", height: "5px", borderRadius: "5px", background: "#4A111D" }}></span>
+                    <span style={{ display: "block", width: `${Math.max(pr.porcentaje, 4)}%`, height: "5px", borderRadius: "5px", background: "#4A111D" }}></span>
                   </span>
                   {" "}
                   <span style={{ fontFamily: "Inter, Helvetica, sans-serif", fontSize: "14px", fontWeight: "600", color: "#4A111D" }}>
-                    Continuar: lección 2
+                    {pr.actual === 1 && !pr.vista(1) ? "Empezar: lección 1" : `Continuar: lección ${pr.actual}`}
                   </span>
                   {" "}
                 </span>

@@ -1,10 +1,12 @@
 "use client";
 
+import { rutaClase, useProgreso } from "@/ui2027/portal/progreso";
 import { ENLACES, enlace } from "@/config/enlaces";
 import { medio } from "@/config/medios";
 import "./LeccionCelular.css";
 
 export default function LeccionCelular() {
+  const pr = useProgreso();
   return (
     <div className="dc-LeccionCelular">
       <div style={{ minHeight: "100vh", display: "flex", flexDirection: "column", background: "#FBF6F4", color: "#2A1418", fontFamily: "Jost, Helvetica, sans-serif" }}>
@@ -65,8 +67,8 @@ export default function LeccionCelular() {
             </h1>
           </div>
           <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "10px" }}>
-            <button style={{ fontFamily: "Inter, Helvetica, sans-serif", fontSize: "14px", fontWeight: "600", color: "#4A111D", background: "#FFFFFF", border: "1px solid #EBD9D6", borderRadius: "999px", padding: "12px 10px" }}>
-              Marcar como vista
+            <button type="button" aria-pressed={pr.vista(2)} onClick={() => pr.marcar(2)} style={{ fontFamily: "Inter, Helvetica, sans-serif", fontSize: "14px", fontWeight: "600", color: "#4A111D", background: "#FFFFFF", border: "1px solid #EBD9D6", borderRadius: "999px", padding: "12px 10px", ...(pr.vista(2) ? { background: "#4A111D", color: "#FBF6F4", borderColor: "#4A111D" } : {}) }}>
+              {pr.vista(2) ? "✓ Vista" : "Marcar como vista"}
             </button>
             <a href={"/portal/programas/proceso-de-visa/clase-3"} style={{ fontFamily: "Inter, Helvetica, sans-serif", fontSize: "14px", fontWeight: "600", color: "#FBF6F4", background: "#4A111D", borderRadius: "999px", padding: "12px 10px", textAlign: "center" }}>
               Siguiente →
