@@ -2,7 +2,20 @@
 
 import { Fragment } from "react";
 import { DCLogic, css, useDC } from "@/ui2027/dc";
+import { enviarPaso } from "@/ui2027/embudo";
 import "./Reunion.css";
+
+// Los próximos días hábiles a partir de mañana, con el mismo formato del tablero (['Lun', 7]).
+function proximosDiasHabiles(n: number): [string, number][] {
+  const nombres = ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'];
+  const out: [string, number][] = [];
+  const d = new Date();
+  while (out.length < n) {
+    d.setDate(d.getDate() + 1);
+    if (d.getDay() !== 0 && d.getDay() !== 6) out.push([nombres[d.getDay()], d.getDate()]);
+  }
+  return out;
+}
 
 // Lógica copiada del tablero.
 class Logica extends DCLogic {
@@ -12,7 +25,7 @@ this.state = { day: 0, time: null, confirmed: false };
 }
 renderVals() {
 const s = this.state;
-const D = [['Lun', 7], ['Mar', 8], ['Mié', 9], ['Jue', 10], ['Vie', 11]];
+const D = proximosDiasHabiles(5);
 const T = ['9:00 a. m.', '11:30 a. m.', '3:00 p. m.', '5:30 p. m.'];
 const on = 'background: #4A111D; color: #FFFFFF; border: 1.5px solid #2A1418;';
 const off = 'background: #FFFFFF; color: #2A1418; border: 1.5px solid #EBD9D6;';
@@ -20,7 +33,7 @@ const t = s.time === null ? 0 : s.time;
 return {
 days: D.map((d, i) => ({ dow: d[0], num: d[1], pick: () => this.setState({ day: i }), style: 'display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 64px; border-radius: 14px; font-family: inherit; cursor: pointer; ' + (s.day === i ? on : off) })),
 times: T.map((label, i) => ({ label, pick: () => this.setState({ time: i }), style: 'min-height: 50px; border-radius: 14px; font-size: 15px; font-weight: 500; font-family: inherit; cursor: pointer; ' + (s.time === i ? on : off) })),
-confirm: () => this.setState({ confirmed: true, time: t }),
+confirm: () => { this.setState({ confirmed: true, time: t }); enviarPaso('agenda', { horario: D[s.day][0] + ' ' + D[s.day][1] + ' · ' + T[t] + ' · zona ' + Intl.DateTimeFormat().resolvedOptions().timeZone }); },
 confirmed: s.confirmed,
 notConfirmed: !s.confirmed,
 slotText: D[s.day][0] + ' ' + D[s.day][1] + ' · ' + T[t] + ' (tu hora local) · 25 minutos'

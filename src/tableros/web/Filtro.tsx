@@ -2,6 +2,7 @@
 
 import { Fragment } from "react";
 import { DCLogic, css, useDC } from "@/ui2027/dc";
+import { enviarPaso } from "@/ui2027/embudo";
 import "./Filtro.css";
 
 // Lógica copiada del tablero.
@@ -36,7 +37,7 @@ help: cur ? cur.h : '',
 options: cur ? cur.o.map((label) => ({
 label,
 style: btn(s.answers[s.step] === label),
-pick: () => { const a = Object.assign({}, s.answers); a[s.step] = label; this.setState({ answers: a, step: s.step + 1 }); }
+pick: () => { const a = Object.assign({}, s.answers); a[s.step] = label; this.setState({ answers: a, step: s.step + 1 }); if (s.step + 1 >= Q.length) { enviarPaso('filtro', { respuestas: a, resultado: Q.every((q, i) => q.ok.includes(a[i])) ? 'si' : 'no' }); } }
 })) : [],
 showBack: s.step > 0,
 back: () => this.setState({ step: s.step - 1 }),
@@ -171,7 +172,7 @@ export default function Filtro() {
                 </p>
                 <div style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
                   {" "}
-                  <a href={"#ingles"} style={{ display: "flex", flexDirection: "column", gap: "4px", padding: "18px 20px", borderRadius: "16px", background: "#F6E6E3", color: "#2A1418", textDecoration: "none" }}>
+                  <a href={"/#ingles"} style={{ display: "flex", flexDirection: "column", gap: "4px", padding: "18px 20px", borderRadius: "16px", background: "#F6E6E3", color: "#2A1418", textDecoration: "none" }}>
                     <span style={{ fontWeight: "600", fontSize: "17px" }}>
                       Aprende inglés online desde ya
                     </span>
@@ -180,7 +181,7 @@ export default function Filtro() {
                     </span>
                   </a>
                   {" "}
-                  <a href={"#referidos"} style={{ display: "flex", flexDirection: "column", gap: "4px", padding: "18px 20px", borderRadius: "16px", border: "1.5px solid #EBD9D6", color: "#2A1418", textDecoration: "none" }}>
+                  <a href={"/#referidos"} style={{ display: "flex", flexDirection: "column", gap: "4px", padding: "18px 20px", borderRadius: "16px", border: "1.5px solid #EBD9D6", color: "#2A1418", textDecoration: "none" }}>
                     <span style={{ fontWeight: "600", fontSize: "17px" }}>
                       Gana $50 por cada amigo que refieras
                     </span>
@@ -189,7 +190,7 @@ export default function Filtro() {
                     </span>
                   </a>
                   {" "}
-                  <a href={"/visas/student/book"} style={{ display: "flex", flexDirection: "column", gap: "4px", padding: "18px 20px", borderRadius: "16px", border: "1.5px solid #EBD9D6", color: "#2A1418", textDecoration: "none" }}>
+                  <a href={"/libro"} style={{ display: "flex", flexDirection: "column", gap: "4px", padding: "18px 20px", borderRadius: "16px", border: "1.5px solid #EBD9D6", color: "#2A1418", textDecoration: "none" }}>
                     <span style={{ fontWeight: "600", fontSize: "17px" }}>
                       Conoce todo el proceso en el libro digital
                     </span>

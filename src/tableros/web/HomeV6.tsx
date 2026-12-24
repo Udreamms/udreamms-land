@@ -1,6 +1,9 @@
 "use client";
 
+import { ENLACES, enlace } from "@/config/enlaces";
 import { medio } from "@/config/medios";
+import VideoYouTube from "@/ui2027/VideoYouTube";
+import { TESTIMONIOS, VIDEO_DIRECTORES } from "@/config/videos";
 import "./HomeV6.css";
 import FormularioV6 from "./FormularioV6";
 
@@ -533,7 +536,7 @@ export default function HomeV6() {
                   </span>
                 </div>
                 {" "}
-                <a href={"#enlace-stripe-libro"} style={{ marginTop: "auto", display: "flex", alignItems: "center", justifyContent: "center", height: "50px", borderRadius: "999px", border: "1.5px solid #4A111D", color: "#4A111D", textDecoration: "none", fontWeight: "600", fontSize: "15px" }}>
+                <a href={enlace(ENLACES.stripeLibro, "/libro")} style={{ marginTop: "auto", display: "flex", alignItems: "center", justifyContent: "center", height: "50px", borderRadius: "999px", border: "1.5px solid #4A111D", color: "#4A111D", textDecoration: "none", fontWeight: "600", fontSize: "15px" }}>
                   Comprar el libro
                 </a>
                 {" "}
@@ -616,7 +619,7 @@ export default function HomeV6() {
                   </span>
                 </div>
                 {" "}
-                <a href={"#enlace-stripe-programa"} style={{ marginTop: "auto", display: "flex", alignItems: "center", justifyContent: "center", gap: "10px", height: "56px", borderRadius: "999px", background: "#F8CCD7", color: "#4A111D", textDecoration: "none", fontWeight: "600", fontSize: "17px" }}>
+                <a href={enlace(ENLACES.stripeHazloTu, "#planes")} style={{ marginTop: "auto", display: "flex", alignItems: "center", justifyContent: "center", gap: "10px", height: "56px", borderRadius: "999px", background: "#F8CCD7", color: "#4A111D", textDecoration: "none", fontWeight: "600", fontSize: "17px" }}>
                   Empieza hoy
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4A111D" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                     <path d="M5 12h14M13 6l6 6-6 6" />
@@ -831,9 +834,7 @@ export default function HomeV6() {
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: "24px" }}>
               <div style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
                 <div style={{ aspectRatio: "9 / 14", borderRadius: "22px", background: "#6A1E2D", position: "relative", overflow: "hidden", display: "flex", alignItems: "center", justifyContent: "center" }}>
-                  <div data-picture-slot style={{ position: "absolute", inset: "0", background: "#6A1E2D", color: "#EBD9D6", display: "flex", alignItems: "center", justifyContent: "center", paddingTop: "120px", boxSizing: "border-box", fontSize: "13px" }}>
-                    Video del estudiante
-                  </div>
+                  <VideoYouTube id={TESTIMONIOS[0]} titulo="Historia de un estudiante de Udreamms" />
                   <div style={{ position: "relative", zIndex: "1", width: "64px", height: "64px", borderRadius: "50%", background: "rgba(255,255,255,0.95)", display: "flex", alignItems: "center", justifyContent: "center" }}>
                     <svg width="22" height="22" viewBox="0 0 24 24" fill="#2A1418" aria-hidden="true">
                       <path d="M8 5l11 7-11 7z" />
@@ -857,9 +858,7 @@ export default function HomeV6() {
               </div>
               <div style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
                 <div style={{ aspectRatio: "9 / 14", borderRadius: "22px", background: "#6A1E2D", position: "relative", overflow: "hidden", display: "flex", alignItems: "center", justifyContent: "center" }}>
-                  <div data-picture-slot style={{ position: "absolute", inset: "0", background: "#6A1E2D", color: "#EBD9D6", display: "flex", alignItems: "center", justifyContent: "center", paddingTop: "120px", boxSizing: "border-box", fontSize: "13px" }}>
-                    Video del estudiante
-                  </div>
+                  <VideoYouTube id={TESTIMONIOS[1]} titulo="Historia de un estudiante de Udreamms" />
                   <div style={{ position: "relative", zIndex: "1", width: "64px", height: "64px", borderRadius: "50%", background: "rgba(255,255,255,0.95)", display: "flex", alignItems: "center", justifyContent: "center" }}>
                     <svg width="22" height="22" viewBox="0 0 24 24" fill="#2A1418" aria-hidden="true">
                       <path d="M8 5l11 7-11 7z" />
@@ -883,9 +882,7 @@ export default function HomeV6() {
               </div>
               <div style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
                 <div style={{ aspectRatio: "9 / 14", borderRadius: "22px", background: "#6A1E2D", position: "relative", overflow: "hidden", display: "flex", alignItems: "center", justifyContent: "center" }}>
-                  <div data-picture-slot style={{ position: "absolute", inset: "0", background: "#6A1E2D", color: "#EBD9D6", display: "flex", alignItems: "center", justifyContent: "center", paddingTop: "120px", boxSizing: "border-box", fontSize: "13px" }}>
-                    Video del estudiante
-                  </div>
+                  <VideoYouTube id={TESTIMONIOS[2]} titulo="Historia de un estudiante de Udreamms" />
                   <div style={{ position: "relative", zIndex: "1", width: "64px", height: "64px", borderRadius: "50%", background: "rgba(255,255,255,0.95)", display: "flex", alignItems: "center", justifyContent: "center" }}>
                     <svg width="22" height="22" viewBox="0 0 24 24" fill="#2A1418" aria-hidden="true">
                       <path d="M8 5l11 7-11 7z" />
@@ -911,9 +908,7 @@ export default function HomeV6() {
             {" "}
             <a href={"#entrevista"} id="entrevista" style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "28px", background: "#FFFFFF", border: "none", borderRadius: "24px", padding: "16px", textDecoration: "none", color: "#2A1418" }}>
               <div style={{ flex: "0 1 360px", width: "100%", aspectRatio: "16 / 9", borderRadius: "16px", background: "#6A1E2D", position: "relative", overflow: "hidden", display: "flex", alignItems: "center", justifyContent: "center" }}>
-                <div data-picture-slot style={{ position: "absolute", inset: "0", background: "#6A1E2D", color: "#EBD9D6", display: "flex", alignItems: "flex-end", justifyContent: "center", paddingBottom: "14px", boxSizing: "border-box", fontSize: "12px" }}>
-                  Video de directores
-                </div>
+                <VideoYouTube id={VIDEO_DIRECTORES.id} desde={VIDEO_DIRECTORES.desde} titulo="Directores de escuelas en Estados Unidos hablan de Udreamms" />
                 <div style={{ position: "relative", zIndex: "1", width: "56px", height: "56px", borderRadius: "50%", background: "#FFFFFF", display: "flex", alignItems: "center", justifyContent: "center" }}>
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="#2A1418" aria-hidden="true">
                     <path d="M8 5l11 7-11 7z" />

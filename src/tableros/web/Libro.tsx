@@ -1,5 +1,6 @@
 "use client";
 
+import { ENLACES, enlace } from "@/config/enlaces";
 import { medio } from "@/config/medios";
 import "./Libro.css";
 
@@ -71,7 +72,7 @@ export default function Libro() {
                 </span>
               </div>
               {" "}
-              <a href={"#enlace-stripe"} style={{ display: "inline-flex", alignItems: "center", gap: "10px", background: "#4A111D", color: "#FBF6F4", textDecoration: "none", fontWeight: "600", fontSize: "17px", padding: "17px 28px", borderRadius: "999px" }}>
+              <a href={enlace(ENLACES.stripeLibro, "#comprar")} style={{ display: "inline-flex", alignItems: "center", gap: "10px", background: "#4A111D", color: "#FBF6F4", textDecoration: "none", fontWeight: "600", fontSize: "17px", padding: "17px 28px", borderRadius: "999px" }}>
                 Quiero mi libro · $9.99
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FBF6F4" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                   <path d="M5 12h14M13 6l6 6-6 6" />
@@ -445,7 +446,7 @@ export default function Libro() {
               </div>
             </div>
             {" "}
-            <a href={"#enlace-stripe"} style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: "10px", height: "60px", borderRadius: "999px", background: "#4A111D", color: "#FBF6F4", textDecoration: "none", fontWeight: "600", fontSize: "17px" }}>
+            <a href={enlace(ENLACES.stripeLibro, "#comprar")} style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: "10px", height: "60px", borderRadius: "999px", background: "#4A111D", color: "#FBF6F4", textDecoration: "none", fontWeight: "600", fontSize: "17px" }}>
               Quiero mi libro · $9.99
             </a>
             {" "}
@@ -521,7 +522,7 @@ export default function Libro() {
               </p>
             </div>
             {" "}
-            <a href={"#enlace-stripe"} style={{ display: "inline-flex", alignItems: "center", gap: "10px", background: "#F8CCD7", color: "#4A111D", textDecoration: "none", fontWeight: "600", fontSize: "16px", padding: "17px 28px", borderRadius: "999px" }}>
+            <a href={enlace(ENLACES.stripeLibro, "#comprar")} style={{ display: "inline-flex", alignItems: "center", gap: "10px", background: "#F8CCD7", color: "#4A111D", textDecoration: "none", fontWeight: "600", fontSize: "16px", padding: "17px 28px", borderRadius: "999px" }}>
               Quiero mi libro · $9.99
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4A111D" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <path d="M5 12h14M13 6l6 6-6 6" />

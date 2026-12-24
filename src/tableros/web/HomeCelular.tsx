@@ -1,6 +1,9 @@
 "use client";
 
+import { ENLACES, enlace } from "@/config/enlaces";
 import { medio } from "@/config/medios";
+import VideoYouTube from "@/ui2027/VideoYouTube";
+import { TESTIMONIOS } from "@/config/videos";
 import "./HomeCelular.css";
 import FormularioV6 from "./FormularioV6";
 
@@ -186,13 +189,14 @@ export default function HomeCelular() {
           </h2>
           <div style={{ display: "flex", gap: "12px", overflowX: "auto", paddingRight: "20px" }}>
             <div style={{ flex: "0 0 230px", display: "flex", flexDirection: "column", gap: "10px" }}>
-              <div style={{ aspectRatio: "9 / 14", borderRadius: "18px", background: "#6A1E2D", position: "relative", display: "flex", alignItems: "center", justifyContent: "center" }}>
+              <div style={{ aspectRatio: "9 / 14", borderRadius: "18px", background: "#6A1E2D", position: "relative", overflow: "hidden", display: "flex", alignItems: "center", justifyContent: "center" }}>
+<VideoYouTube id={TESTIMONIOS[0]} titulo="Historia de un estudiante de Udreamms" />
                 {" "}
                 <span style={{ position: "absolute", top: "12px", left: "12px", background: "#FFFFFF", color: "#2A1418", fontSize: "11px", fontWeight: "600", padding: "5px 9px", borderRadius: "999px" }}>
                   Visa aprobada
                 </span>
                 {" "}
-                <div style={{ width: "54px", height: "54px", borderRadius: "50%", background: "rgba(255,255,255,0.95)", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                <div style={{ position: "relative", zIndex: 1, width: "54px", height: "54px", borderRadius: "50%", background: "rgba(255,255,255,0.95)", display: "flex", alignItems: "center", justifyContent: "center" }}>
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="#2A1418" aria-hidden="true">
                     <path d="M8 5l11 7-11 7z" />
                   </svg>
@@ -207,13 +211,14 @@ export default function HomeCelular() {
               </span>
             </div>
             <div style={{ flex: "0 0 230px", display: "flex", flexDirection: "column", gap: "10px" }}>
-              <div style={{ aspectRatio: "9 / 14", borderRadius: "18px", background: "#6A1E2D", position: "relative", display: "flex", alignItems: "center", justifyContent: "center" }}>
+              <div style={{ aspectRatio: "9 / 14", borderRadius: "18px", background: "#6A1E2D", position: "relative", overflow: "hidden", display: "flex", alignItems: "center", justifyContent: "center" }}>
+<VideoYouTube id={TESTIMONIOS[1]} titulo="Historia de un estudiante de Udreamms" />
                 {" "}
                 <span style={{ position: "absolute", top: "12px", left: "12px", background: "#FFFFFF", color: "#2A1418", fontSize: "11px", fontWeight: "600", padding: "5px 9px", borderRadius: "999px" }}>
                   Visa aprobada
                 </span>
                 {" "}
-                <div style={{ width: "54px", height: "54px", borderRadius: "50%", background: "rgba(255,255,255,0.95)", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                <div style={{ position: "relative", zIndex: 1, width: "54px", height: "54px", borderRadius: "50%", background: "rgba(255,255,255,0.95)", display: "flex", alignItems: "center", justifyContent: "center" }}>
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="#2A1418" aria-hidden="true">
                     <path d="M8 5l11 7-11 7z" />
                   </svg>
@@ -228,13 +233,14 @@ export default function HomeCelular() {
               </span>
             </div>
             <div style={{ flex: "0 0 230px", display: "flex", flexDirection: "column", gap: "10px" }}>
-              <div style={{ aspectRatio: "9 / 14", borderRadius: "18px", background: "#6A1E2D", position: "relative", display: "flex", alignItems: "center", justifyContent: "center" }}>
+              <div style={{ aspectRatio: "9 / 14", borderRadius: "18px", background: "#6A1E2D", position: "relative", overflow: "hidden", display: "flex", alignItems: "center", justifyContent: "center" }}>
+<VideoYouTube id={TESTIMONIOS[2]} titulo="Historia de un estudiante de Udreamms" />
                 {" "}
                 <span style={{ position: "absolute", top: "12px", left: "12px", background: "#FFFFFF", color: "#2A1418", fontSize: "11px", fontWeight: "600", padding: "5px 9px", borderRadius: "999px" }}>
                   Visa aprobada
                 </span>
                 {" "}
-                <div style={{ width: "54px", height: "54px", borderRadius: "50%", background: "rgba(255,255,255,0.95)", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                <div style={{ position: "relative", zIndex: 1, width: "54px", height: "54px", borderRadius: "50%", background: "rgba(255,255,255,0.95)", display: "flex", alignItems: "center", justifyContent: "center" }}>
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="#2A1418" aria-hidden="true">
                     <path d="M8 5l11 7-11 7z" />
                   </svg>
@@ -415,7 +421,7 @@ export default function HomeCelular() {
                 </span>
               </span>
               {" "}
-              <a href={"#enlace-stripe-libro"} style={{ marginTop: "auto", display: "flex", alignItems: "center", justifyContent: "center", height: "48px", borderRadius: "999px", border: "1.5px solid #4A111D", color: "#4A111D", textDecoration: "none", fontWeight: "600", fontSize: "15px" }}>
+              <a href={enlace(ENLACES.stripeLibro, "/libro")} style={{ marginTop: "auto", display: "flex", alignItems: "center", justifyContent: "center", height: "48px", borderRadius: "999px", border: "1.5px solid #4A111D", color: "#4A111D", textDecoration: "none", fontWeight: "600", fontSize: "15px" }}>
                 Comprar el libro
               </a>
               {" "}
@@ -484,7 +490,7 @@ export default function HomeCelular() {
                 {" el libro digital, plan de 30 días imprimible."}
               </div>
               {" "}
-              <a href={"#enlace-stripe-programa"} style={{ marginTop: "auto", display: "flex", alignItems: "center", justifyContent: "center", height: "52px", borderRadius: "999px", background: "#F8CCD7", color: "#4A111D", textDecoration: "none", fontWeight: "600", fontSize: "16px" }}>
+              <a href={enlace(ENLACES.stripeHazloTu, "#planes")} style={{ marginTop: "auto", display: "flex", alignItems: "center", justifyContent: "center", height: "52px", borderRadius: "999px", background: "#F8CCD7", color: "#4A111D", textDecoration: "none", fontWeight: "600", fontSize: "16px" }}>
                 Empieza hoy →
               </a>
               {" "}

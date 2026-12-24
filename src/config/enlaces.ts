@@ -11,6 +11,8 @@ export const ENLACES = {
   agendarVideollamada: process.env.NEXT_PUBLIC_ENLACE_AGENDAR_VIDEOLLAMADA || "#agendar-videollamada",
   /** Calendario de la reunión (/reunion). Pendiente. */
   calendarioReunion: process.env.NEXT_PUBLIC_ENLACE_CALENDARIO_REUNION || "",
+  /** Descarga del PDF del libro después de comprarlo (/libro/gracias). Pendiente. */
+  descargaLibro: process.env.NEXT_PUBLIC_ENLACE_DESCARGA_LIBRO || "",
   /** Descarga del Plan de 30 días. Pendiente. */
   plan30Dias: process.env.NEXT_PUBLIC_ENLACE_PLAN_30_DIAS || "",
 

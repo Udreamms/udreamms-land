@@ -1,5 +1,6 @@
 "use client";
 
+import { ENLACES, enlace } from "@/config/enlaces";
 import { medio } from "@/config/medios";
 import "./LibroCelular.css";
 
@@ -65,7 +66,7 @@ export default function LibroCelular() {
             </span>
           </div>
           {" "}
-          <a href={"#enlace-stripe"} style={{ display: "flex", alignItems: "center", justifyContent: "center", height: "54px", borderRadius: "999px", background: "#4A111D", color: "#FBF6F4", fontSize: "16px", fontWeight: "600", textDecoration: "none" }}>
+          <a href={enlace(ENLACES.stripeLibro, "#comprar")} style={{ display: "flex", alignItems: "center", justifyContent: "center", height: "54px", borderRadius: "999px", background: "#4A111D", color: "#FBF6F4", fontSize: "16px", fontWeight: "600", textDecoration: "none" }}>
             Quiero mi libro · $9.99
           </a>
           {" "}
@@ -417,7 +418,7 @@ export default function LibroCelular() {
               </span>
             </div>
             {" "}
-            <a href={"#enlace-stripe"} style={{ display: "flex", alignItems: "center", justifyContent: "center", height: "54px", borderRadius: "999px", background: "#4A111D", color: "#FBF6F4", fontSize: "16px", fontWeight: "600", textDecoration: "none" }}>
+            <a href={enlace(ENLACES.stripeLibro, "#comprar")} style={{ display: "flex", alignItems: "center", justifyContent: "center", height: "54px", borderRadius: "999px", background: "#4A111D", color: "#FBF6F4", fontSize: "16px", fontWeight: "600", textDecoration: "none" }}>
               Quiero mi libro · $9.99
             </a>
             {" "}
@@ -503,7 +504,7 @@ export default function LibroCelular() {
             Por $9.99 tienes el paso a paso, los enlaces oficiales y tu plan de 30 días imprimible de regalo. Descárgalo y avanza a tu ritmo.
           </p>
           {" "}
-          <a href={"#enlace-stripe"} style={{ display: "flex", alignItems: "center", justifyContent: "center", height: "54px", borderRadius: "999px", background: "#F8CCD7", color: "#4A111D", fontSize: "16px", fontWeight: "600", textDecoration: "none" }}>
+          <a href={enlace(ENLACES.stripeLibro, "#comprar")} style={{ display: "flex", alignItems: "center", justifyContent: "center", height: "54px", borderRadius: "999px", background: "#F8CCD7", color: "#4A111D", fontSize: "16px", fontWeight: "600", textDecoration: "none" }}>
             Quiero mi libro · $9.99
           </a>
         </section>

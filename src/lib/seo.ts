@@ -25,7 +25,8 @@ export type SitemapEntry = {
 /** Rutas públicas indexables (sitemap + SEO). */
 export const PUBLIC_SITEMAP_ROUTES: SitemapEntry[] = [
   { path: "", changeFrequency: "weekly", priority: 1 },
-  { path: "/visas/student", changeFrequency: "weekly", priority: 0.95 },
+  { path: "/visa", changeFrequency: "weekly", priority: 0.95 },
+  { path: "/libro", changeFrequency: "weekly", priority: 0.9 },
   { path: "/visas/tourist", changeFrequency: "weekly", priority: 0.95 },
   { path: "/about", changeFrequency: "monthly", priority: 0.8 },
   { path: "/destinos", changeFrequency: "monthly", priority: 0.8 },
@@ -34,7 +35,7 @@ export const PUBLIC_SITEMAP_ROUTES: SitemapEntry[] = [
   { path: "/brochures", changeFrequency: "monthly", priority: 0.7 },
   { path: "/contact", changeFrequency: "monthly", priority: 0.7 },
   { path: "/partnerships", changeFrequency: "monthly", priority: 0.65 },
-  { path: "/referrals", changeFrequency: "monthly", priority: 0.65 },
+  { path: "/referidos", changeFrequency: "monthly", priority: 0.65 },
   { path: "/faqs", changeFrequency: "monthly", priority: 0.6 },
   { path: "/privacidad", changeFrequency: "yearly", priority: 0.3 },
   { path: "/terminos", changeFrequency: "yearly", priority: 0.3 },

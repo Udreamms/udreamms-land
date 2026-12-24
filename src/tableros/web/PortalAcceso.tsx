@@ -1,6 +1,9 @@
 "use client";
 
 import { DCLogic, css, useDC } from "@/ui2027/dc";
+import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
+import { avisar, camposDe, crearCuenta, entrar, mensajeError, recuperarClave } from "@/ui2027/cuenta";
 import "./PortalAcceso.css";
 
 // Lógica copiada del tablero.
@@ -25,7 +28,41 @@ toLogin: () => this.setState({ mode: 'login' })
 }
 
 export default function PortalAcceso() {
+  const router = useRouter();
+  const [ocupado, setOcupado] = useState(false);
+
+  async function ejecutar(boton: HTMLElement, accion: (c: ReturnType<typeof camposDe>) => Promise<void>) {
+    const c = camposDe(boton);
+    for (const campo of [c.nombre, c.correo, c.clave]) if (campo && !campo.reportValidity()) return;
+    setOcupado(true);
+    try {
+      await accion(c);
+      router.push("/portal");
+    } catch (e) {
+      avisar(c.correo, mensajeError(e));
+      setOcupado(false);
+    }
+  }
+  const alCrear = (e: React.MouseEvent<HTMLElement>) =>
+    ejecutar(e.currentTarget, (c) => crearCuenta(c.nombre?.value || "", c.correo!.value, c.clave!.value));
+  const alEntrar = (e: React.MouseEvent<HTMLElement>) => ejecutar(e.currentTarget, (c) => entrar(c.correo!.value, c.clave!.value));
+  async function alRecuperar(e: React.MouseEvent<HTMLElement>) {
+    e.preventDefault();
+    const c = camposDe(e.currentTarget);
+    if (!c.correo || !c.correo.reportValidity()) return;
+    try {
+      await recuperarClave(c.correo.value);
+      avisar(c.correo, "Te enviamos un correo para crear una nueva contraseña.");
+    } catch (err) {
+      avisar(c.correo, mensajeError(err));
+    }
+  }
   const v: any = useDC(Logica);
+  // Enlaces viejos como /login?mode=login abren directo "Iniciar sesión".
+  useEffect(() => {
+    if (new URLSearchParams(window.location.search).get("mode") === "login") v.toLogin();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
   return (
     <div className="dc-PortalAcceso">
       <div style={{ width: "100%", minHeight: "900px", display: "flex", flexWrap: "wrap", background: "#FBF6F4", color: "#2A1418", fontFamily: "Inter, system-ui, sans-serif", fontSize: "16px" }}>
@@ -122,17 +159,17 @@ export default function PortalAcceso() {
                 </div>
                 <label style={{ display: "flex", flexDirection: "column", gap: "6px", fontSize: "14px", fontWeight: "600", color: "#2A1418" }}>
                   Nombre completo
-                  <input type="text" placeholder="Tu nombre" autoComplete="name" style={{ height: "52px", border: "1.5px solid #EBD9D6", borderRadius: "12px", padding: "0 14px", fontSize: "16px", fontFamily: "inherit", background: "#FFFFFF", color: "#2A1418" }} />
+                  <input type="text" placeholder="Tu nombre" autoComplete="name" required minLength={2} style={{ height: "52px", border: "1.5px solid #EBD9D6", borderRadius: "12px", padding: "0 14px", fontSize: "16px", fontFamily: "inherit", background: "#FFFFFF", color: "#2A1418" }} />
                 </label>
                 <label style={{ display: "flex", flexDirection: "column", gap: "6px", fontSize: "14px", fontWeight: "600", color: "#2A1418" }}>
                   Correo
-                  <input type="email" placeholder="tu@correo.com" autoComplete="email" style={{ height: "52px", border: "1.5px solid #EBD9D6", borderRadius: "12px", padding: "0 14px", fontSize: "16px", fontFamily: "inherit", background: "#FFFFFF", color: "#2A1418" }} />
+                  <input type="email" placeholder="tu@correo.com" autoComplete="email" required style={{ height: "52px", border: "1.5px solid #EBD9D6", borderRadius: "12px", padding: "0 14px", fontSize: "16px", fontFamily: "inherit", background: "#FFFFFF", color: "#2A1418" }} />
                 </label>
                 <label style={{ display: "flex", flexDirection: "column", gap: "6px", fontSize: "14px", fontWeight: "600", color: "#2A1418" }}>
                   Contraseña
-                  <input type="password" placeholder="Mínimo 8 caracteres" autoComplete="new-password" style={{ height: "52px", border: "1.5px solid #EBD9D6", borderRadius: "12px", padding: "0 14px", fontSize: "16px", fontFamily: "inherit", background: "#FFFFFF", color: "#2A1418" }} />
+                  <input type="password" placeholder="Mínimo 8 caracteres" required minLength={8} autoComplete="new-password" style={{ height: "52px", border: "1.5px solid #EBD9D6", borderRadius: "12px", padding: "0 14px", fontSize: "16px", fontFamily: "inherit", background: "#FFFFFF", color: "#2A1418" }} />
                 </label>
-                <button type="button" style={{ height: "54px", border: "none", borderRadius: "999px", background: "#4A111D", color: "#FBF6F4", fontSize: "16px", fontWeight: "600", fontFamily: "inherit", cursor: "pointer" }}>
+                <button type="button" onClick={alCrear} disabled={ocupado} style={{ height: "54px", border: "none", borderRadius: "999px", background: "#4A111D", color: "#FBF6F4", fontSize: "16px", fontWeight: "600", fontFamily: "inherit", cursor: "pointer" }}>
                   Crear mi cuenta
                 </button>
                 <p style={{ fontSize: "13px", lineHeight: "1.5", color: "#5A4448", textAlign: "center" }}>
@@ -156,18 +193,18 @@ export default function PortalAcceso() {
                 </div>
                 <label style={{ display: "flex", flexDirection: "column", gap: "6px", fontSize: "14px", fontWeight: "600", color: "#2A1418" }}>
                   Correo
-                  <input type="email" placeholder="tu@correo.com" autoComplete="email" style={{ height: "52px", border: "1.5px solid #EBD9D6", borderRadius: "12px", padding: "0 14px", fontSize: "16px", fontFamily: "inherit", background: "#FFFFFF", color: "#2A1418" }} />
+                  <input type="email" placeholder="tu@correo.com" autoComplete="email" required style={{ height: "52px", border: "1.5px solid #EBD9D6", borderRadius: "12px", padding: "0 14px", fontSize: "16px", fontFamily: "inherit", background: "#FFFFFF", color: "#2A1418" }} />
                 </label>
                 <label style={{ display: "flex", flexDirection: "column", gap: "6px", fontSize: "14px", fontWeight: "600", color: "#2A1418" }}>
                   Contraseña
-                  <input type="password" placeholder="Tu contraseña" autoComplete="current-password" style={{ height: "52px", border: "1.5px solid #EBD9D6", borderRadius: "12px", padding: "0 14px", fontSize: "16px", fontFamily: "inherit", background: "#FFFFFF", color: "#2A1418" }} />
+                  <input type="password" placeholder="Tu contraseña" required autoComplete="current-password" style={{ height: "52px", border: "1.5px solid #EBD9D6", borderRadius: "12px", padding: "0 14px", fontSize: "16px", fontFamily: "inherit", background: "#FFFFFF", color: "#2A1418" }} />
                 </label>
                 {" "}
-                <a href={"#"} style={{ alignSelf: "flex-end", fontSize: "14px", fontWeight: "600", textDecoration: "none" }}>
+                <a href={"#"} onClick={alRecuperar} style={{ alignSelf: "flex-end", fontSize: "14px", fontWeight: "600", textDecoration: "none" }}>
                   ¿Olvidaste tu contraseña?
                 </a>
                 {" "}
-                <button type="button" style={{ height: "54px", border: "none", borderRadius: "999px", background: "#4A111D", color: "#FBF6F4", fontSize: "16px", fontWeight: "600", fontFamily: "inherit", cursor: "pointer" }}>
+                <button type="button" onClick={alEntrar} disabled={ocupado} style={{ height: "54px", border: "none", borderRadius: "999px", background: "#4A111D", color: "#FBF6F4", fontSize: "16px", fontWeight: "600", fontFamily: "inherit", cursor: "pointer" }}>
                   Entrar a mi portal
                 </button>
               </div>
