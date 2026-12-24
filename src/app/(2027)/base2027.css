@@ -29,3 +29,10 @@ body {
 @media (min-width: 761px) {
   .portal-con-barra > .portal-barra-celular { display: none; }
 }
+@media (max-width: 760px) {
+  .portal-con-barra main { padding-left: 20px !important; padding-right: 20px !important; padding-top: 24px !important; }
+  .portal-con-barra #documentos { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 10px !important; }
+  .portal-con-barra #documentos > div > div:first-of-type,
+  .portal-con-barra #documentos > div > button:first-of-type { height: 92px !important; }
+  .portal-con-barra details > div { padding-left: 20px !important; padding-right: 20px !important; }
+}
