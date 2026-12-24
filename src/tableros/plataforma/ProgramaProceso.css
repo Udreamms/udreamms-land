@@ -1,3 +1,12 @@
 .dc-ProgramaProceso {margin:0;background:#FBF6F4}
 .dc-ProgramaProceso a {color:#4A111D;text-decoration:none}
 .dc-ProgramaProceso a:hover {color:#99182A}
+
+/* Celular (el tablero es de escritorio): título del programa y filas de lecciones más compactos. */
+@media (max-width: 760px) {
+  .dc-ProgramaProceso span[style*="font-size:64px"] { font-size: 40px !important; }
+  .dc-ProgramaProceso a[href*="/clase-"][style*="gap:18px"] { gap: 12px !important; padding: 10px 12px 10px 10px !important; }
+  .dc-ProgramaProceso a[href*="/clase-"] > span[style*="width:132px"] { width: 96px !important; }
+  .dc-ProgramaProceso a[href*="/clase-"] span[style*="font-size:19px"] { font-size: 16px !important; }
+  .dc-ProgramaProceso a[href*="/clase-"] > span:last-child[style*="padding:7px 14px"] { padding: 6px 10px !important; font-size: 12px !important; }
+}

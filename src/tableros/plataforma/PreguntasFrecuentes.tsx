@@ -3,6 +3,16 @@
 import { Inicial } from "@/ui2027/portal/Sesion";
 import "./PreguntasFrecuentes.css";
 
+/** Muestra solo las preguntas que contienen lo que se escribe (sin tildes ni mayúsculas). */
+const sinTildes = (t: string) => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+function buscar(e: React.FormEvent<HTMLInputElement>) {
+  const q = sinTildes(e.currentTarget.value.trim());
+  const raiz = e.currentTarget.closest(".dc-PreguntasFrecuentes");
+  raiz?.querySelectorAll("details").forEach((d) => {
+    (d as HTMLElement).style.display = !q || sinTildes(d.textContent || "").includes(q) ? "" : "none";
+  });
+}
+
 export default function PreguntasFrecuentes() {
   return (
     <div className="dc-PreguntasFrecuentes">
@@ -57,7 +67,7 @@ export default function PreguntasFrecuentes() {
               <circle cx="11" cy="11" r="7" />
               <path d="M20 20l-4-4" />
             </svg>
-            <input type="search" aria-label="Buscar en preguntas frecuentes" placeholder="Escribe tu pregunta, por ejemplo: ¿cuánto cuesta el SEVIS?" style={{ flex: "1", border: "none", background: "transparent", fontFamily: "Inter, Helvetica, sans-serif", fontSize: "16px", color: "#2A1418", padding: "10px 0", outline: "none" }} />
+            <input type="search" onInput={buscar} aria-label="Buscar en preguntas frecuentes" placeholder="Escribe tu pregunta, por ejemplo: ¿cuánto cuesta el SEVIS?" style={{ flex: "1", border: "none", background: "transparent", fontFamily: "Inter, Helvetica, sans-serif", fontSize: "16px", color: "#2A1418", padding: "10px 0", outline: "none" }} />
             <span style={{ fontFamily: "Inter, Helvetica, sans-serif", fontSize: "15px", fontWeight: "600", color: "#FBF6F4", background: "#4A111D", borderRadius: "999px", padding: "12px 22px" }}>
               Buscar
             </span>
