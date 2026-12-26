@@ -10,14 +10,26 @@ const PRODUCCION = process.env.NEXT_PUBLIC_VERCEL_ENV === "production";
 
 const GA: Record<string, string> = { InitiateCheckout: "begin_checkout", Purchase: "purchase", Lead: "generate_lead", Schedule: "schedule" };
 
+/** Código de prueba del Administrador de eventos de Meta (?test_event_code=TEST123 en la dirección). Con él también se envía desde la vista previa. */
+function codigoPrueba(): string | undefined {
+  try {
+    const q = new URLSearchParams(window.location.search).get("test_event_code");
+    if (q) sessionStorage.setItem("meta_test_event_code", q.replace(/[^A-Za-z0-9]/g, "").slice(0, 20));
+    return sessionStorage.getItem("meta_test_event_code") || undefined;
+  } catch {
+    return undefined;
+  }
+}
+
 export function medir(evento: "InitiateCheckout" | "Purchase" | "Lead" | "Schedule", datos: { value?: number; currency?: string; content_name?: string; content_ids?: string[] } = {}, idEvento?: string) {
   const d = { currency: "USD", ...datos };
-  if (!PRODUCCION) {
+  const prueba = typeof window !== "undefined" ? codigoPrueba() : undefined;
+  if (!PRODUCCION && !prueba) {
     console.info("[Medición, vista previa: no se envía]", evento, d, idEvento || "");
     return;
   }
   try {
-    void sendMetaEvent(evento, d, {}, undefined, idEvento);
+    void sendMetaEvent(evento, d, {}, prueba, idEvento);
     const gtag = (window as any).gtag;
     if (typeof gtag === "function") {
       gtag("event", GA[evento], {
