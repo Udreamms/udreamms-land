@@ -1,5 +1,6 @@
 "use client";
 
+import VisaNegada from "@/ui2027/portal/VisaNegada";
 import { Nombre, Inicial } from "@/ui2027/portal/Sesion";
 import { rutaVisible } from "@/config/interruptores";
 import { useEffect, useState } from "react";
@@ -141,6 +142,15 @@ export default function MiProcesoVivo() {
                 </svg>
               </span>
             )}
+            {!rutaVisible("/portal/programas/vida-en-estados-unidos") && (
+              <span style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "10px 14px", fontSize: "15px", color: "#E9CFD3" }}>
+                Vida de estudiante
+                <svg viewBox="0 0 24 24" aria-hidden="true" style={{ width: "15px", height: "15px" }} fill="none" stroke="#C79AA2" strokeWidth="2" strokeLinecap="round">
+                  <rect x="5" y="11" width="14" height="10" rx="2" />
+                  <path d="M8 11V8a4 4 0 0 1 8 0v3" />
+                </svg>
+              </span>
+            )}
             {" "}
           </div>
           <div style={{ marginTop: "auto", display: "flex", alignItems: "center", gap: "12px", padding: "14px", borderTop: "1px solid rgba(251,246,244,0.14)" }}>
@@ -189,12 +199,13 @@ export default function MiProcesoVivo() {
               <span style={{ fontFamily: "Inter, Helvetica, sans-serif", fontSize: "15px", color: "#5A4448" }}>
                 {`Paso ${paso} de 9 · `}
                 <strong style={{ color: "#2A1418", fontWeight: "600" }}>
-                  {PASOS[paso - 1].nombre}
+                  {expediente?.status === "negados" ? "Visa negada" : PASOS[paso - 1].nombre}
                 </strong>
               </span>
               {" "}
             </div>
           </div>
+          {expediente?.status === "negados" && <VisaNegada />}
           {" "}
           {personas.length > 1 ? (
             <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
