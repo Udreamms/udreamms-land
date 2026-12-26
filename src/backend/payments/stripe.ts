@@ -97,9 +97,11 @@ export async function resolveItemIdsFromCheckoutSessionAsync(
     });
   }
 
-  // 2. Try line items inspection (essential for Stripe Payment Links)
+  // 2. Try line items inspection (essential for Stripe Payment Links).
+  // Las sesiones que crea nuestro código ya traen item_ids: ahí no se adivina por descripción,
+  // porque "3 simulaciones de entrevista" se confundiría con la cita de la embajada.
   const stripe = getStripeClient();
-  if (stripe && session.id) {
+  if (stripe && session.id && !session.metadata?.item_ids) {
     try {
       const lineItems = await stripe.checkout.sessions.listLineItems(session.id, { limit: 20 });
       for (const item of lineItems.data) {

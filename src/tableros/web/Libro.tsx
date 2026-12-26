@@ -1,6 +1,6 @@
 "use client";
 
-import { ENLACES, enlace } from "@/config/enlaces";
+import { BotonLibro, CasillaSimulaciones } from "@/ui2027/CompraLibro";
 import { medio } from "@/config/medios";
 import "./Libro.css";
 
@@ -72,12 +72,12 @@ export default function Libro() {
                 </span>
               </div>
               {" "}
-              <a href={enlace(ENLACES.stripeLibro, "#comprar")} style={{ display: "inline-flex", alignItems: "center", gap: "10px", background: "#4A111D", color: "#FBF6F4", textDecoration: "none", fontWeight: "600", fontSize: "17px", padding: "17px 28px", borderRadius: "999px" }}>
+              <BotonLibro style={{ display: "inline-flex", alignItems: "center", gap: "10px", background: "#4A111D", color: "#FBF6F4", textDecoration: "none", fontWeight: "600", fontSize: "17px", padding: "17px 28px", borderRadius: "999px" }}>
                 Quiero mi libro · $9.99
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FBF6F4" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                   <path d="M5 12h14M13 6l6 6-6 6" />
                 </svg>
-              </a>
+              </BotonLibro>
               {" "}
             </div>
           </div>
@@ -432,9 +432,7 @@ export default function Libro() {
                 </span>
               </li>
             </ul>
-            <div style={{ border: "1.5px dashed #99182A", borderRadius: "18px", padding: "20px 22px", display: "flex", gap: "14px", alignItems: "flex-start", background: "#FBF6F4" }}>
-              {" "}
-              <span style={{ width: "22px", height: "22px", borderRadius: "6px", border: "2px solid #4A111D", flex: "none", marginTop: "2px" }}></span>
+            <CasillaSimulaciones style={{ border: "1.5px dashed #99182A", borderRadius: "18px", padding: "20px 22px", display: "flex", gap: "14px", alignItems: "flex-start", background: "#FBF6F4" }} tam={22} radio={6}>
               {" "}
               <div style={{ display: "flex", flexDirection: "column", gap: "4px" }}>
                 <span style={{ fontWeight: "600", fontSize: "16px" }}>
@@ -444,11 +442,11 @@ export default function Libro() {
                   Practica tu entrevista en vivo, 1 a 1 con un agente oficial de Udreamms, por videollamada, y llega a tu cita con seguridad.
                 </span>
               </div>
-            </div>
+            </CasillaSimulaciones>
             {" "}
-            <a href={enlace(ENLACES.stripeLibro, "#comprar")} style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: "10px", height: "60px", borderRadius: "999px", background: "#4A111D", color: "#FBF6F4", textDecoration: "none", fontWeight: "600", fontSize: "17px" }}>
+            <BotonLibro style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: "10px", height: "60px", borderRadius: "999px", background: "#4A111D", color: "#FBF6F4", textDecoration: "none", fontWeight: "600", fontSize: "17px" }}>
               Quiero mi libro · $9.99
-            </a>
+            </BotonLibro>
             {" "}
             <span style={{ alignSelf: "center", fontSize: "14px", color: "#5A4448" }}>
               Pago seguro con tarjeta · Descarga inmediata
@@ -522,12 +520,12 @@ export default function Libro() {
               </p>
             </div>
             {" "}
-            <a href={enlace(ENLACES.stripeLibro, "#comprar")} style={{ display: "inline-flex", alignItems: "center", gap: "10px", background: "#F8CCD7", color: "#4A111D", textDecoration: "none", fontWeight: "600", fontSize: "16px", padding: "17px 28px", borderRadius: "999px" }}>
+            <BotonLibro style={{ display: "inline-flex", alignItems: "center", gap: "10px", background: "#F8CCD7", color: "#4A111D", textDecoration: "none", fontWeight: "600", fontSize: "16px", padding: "17px 28px", borderRadius: "999px" }}>
               Quiero mi libro · $9.99
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4A111D" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <path d="M5 12h14M13 6l6 6-6 6" />
               </svg>
-            </a>
+            </BotonLibro>
             {" "}
           </div>
         </section>

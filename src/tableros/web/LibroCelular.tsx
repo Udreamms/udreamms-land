@@ -1,6 +1,6 @@
 "use client";
 
-import { ENLACES, enlace } from "@/config/enlaces";
+import { BotonLibro, CasillaSimulaciones } from "@/ui2027/CompraLibro";
 import { medio } from "@/config/medios";
 import "./LibroCelular.css";
 
@@ -66,9 +66,9 @@ export default function LibroCelular() {
             </span>
           </div>
           {" "}
-          <a href={enlace(ENLACES.stripeLibro, "#comprar")} style={{ display: "flex", alignItems: "center", justifyContent: "center", height: "54px", borderRadius: "999px", background: "#4A111D", color: "#FBF6F4", fontSize: "16px", fontWeight: "600", textDecoration: "none" }}>
+          <BotonLibro style={{ display: "flex", alignItems: "center", justifyContent: "center", height: "54px", borderRadius: "999px", background: "#4A111D", color: "#FBF6F4", fontSize: "16px", fontWeight: "600", textDecoration: "none" }}>
             Quiero mi libro · $9.99
-          </a>
+          </BotonLibro>
           {" "}
         </section>
         <section style={{ padding: "48px 20px", display: "flex", flexDirection: "column", gap: "14px" }}>
@@ -406,8 +406,7 @@ export default function LibroCelular() {
                 </span>
               </span>
             </div>
-            <div style={{ display: "flex", gap: "12px", alignItems: "flex-start", border: "1.5px dashed #99182A", background: "#FBF6F4", borderRadius: "14px", padding: "14px" }}>
-              <span style={{ width: "20px", height: "20px", borderRadius: "5px", border: "2px solid #4A111D", flex: "none", marginTop: "2px" }}></span>
+            <CasillaSimulaciones style={{ display: "flex", gap: "12px", alignItems: "flex-start", border: "1.5px dashed #99182A", background: "#FBF6F4", borderRadius: "14px", padding: "14px" }} tam={20} radio={5}>
               <span style={{ display: "flex", flexDirection: "column", gap: "4px" }}>
                 <span style={{ fontWeight: "600", fontSize: "15px", lineHeight: "1.4" }}>
                   Agrega al pagar: 3 simulaciones de entrevista en vivo, 1 a 1 · $7
@@ -416,11 +415,11 @@ export default function LibroCelular() {
                   Practica tu entrevista en vivo, 1 a 1 con un agente oficial de Udreamms, por videollamada, y llega a tu cita con seguridad.
                 </span>
               </span>
-            </div>
+            </CasillaSimulaciones>
             {" "}
-            <a href={enlace(ENLACES.stripeLibro, "#comprar")} style={{ display: "flex", alignItems: "center", justifyContent: "center", height: "54px", borderRadius: "999px", background: "#4A111D", color: "#FBF6F4", fontSize: "16px", fontWeight: "600", textDecoration: "none" }}>
+            <BotonLibro style={{ display: "flex", alignItems: "center", justifyContent: "center", height: "54px", borderRadius: "999px", background: "#4A111D", color: "#FBF6F4", fontSize: "16px", fontWeight: "600", textDecoration: "none" }}>
               Quiero mi libro · $9.99
-            </a>
+            </BotonLibro>
             {" "}
             <span style={{ alignSelf: "center", fontSize: "13px", color: "#5A4448" }}>
               Pago seguro con tarjeta · Descarga inmediata
@@ -504,9 +503,9 @@ export default function LibroCelular() {
             Por $9.99 tienes el paso a paso, los enlaces oficiales y tu plan de 30 días imprimible de regalo. Descárgalo y avanza a tu ritmo.
           </p>
           {" "}
-          <a href={enlace(ENLACES.stripeLibro, "#comprar")} style={{ display: "flex", alignItems: "center", justifyContent: "center", height: "54px", borderRadius: "999px", background: "#F8CCD7", color: "#4A111D", fontSize: "16px", fontWeight: "600", textDecoration: "none" }}>
+          <BotonLibro style={{ display: "flex", alignItems: "center", justifyContent: "center", height: "54px", borderRadius: "999px", background: "#F8CCD7", color: "#4A111D", fontSize: "16px", fontWeight: "600", textDecoration: "none" }}>
             Quiero mi libro · $9.99
-          </a>
+          </BotonLibro>
         </section>
         <footer style={{ background: "#4A111D", padding: "32px 20px 96px", display: "flex", flexDirection: "column", gap: "16px", color: "#F6E6E3", fontSize: "14px" }}>
           {" "}

@@ -69,7 +69,6 @@ export const MEDIOS: Record<string, Medio> = {
   "3df61a4c907ec717ec0fc0f5e7a0ad43": { tipo: "imagen", tableros: ["Guia-marca", "Home-V6", "Home-referido"] },
   "3e1e66d14f1ab8af714e9df9d16ca537": { tipo: "imagen", tableros: ["Libro-digital"] },
   "3f57c322f7f6d6472d151fec30802ef2": { tipo: "imagen", tableros: ["Programa-Proceso"] },
-  "42591305360039cb7be4a9219eff2d5a": { tipo: "pdf", tableros: ["Libro-digital"] },
   "44065a4412a94d616e526e2d72bc108e": { tipo: "imagen", tableros: ["Home-V6", "Home-celular"] },
   "455c7d52eae070ffcfa291b50878953e": { tipo: "video", tableros: ["Leccion-3"] },
   "45dffb9db61c5de56f18dfd30b147731": { tipo: "imagen", tableros: ["Leccion-7"] },

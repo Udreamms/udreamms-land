@@ -1,5 +1,6 @@
 "use client";
 
+import DescargarLibro from "@/ui2027/portal/DescargarLibro";
 import { Nombre, Inicial } from "@/ui2027/portal/Sesion";
 import { medio } from "@/config/medios";
 import { rutaVisible } from "@/config/interruptores";
@@ -130,12 +131,12 @@ export default function LibroDigital() {
               </p>
             </div>
             {" "}
-            <a href={medio("42591305360039cb7be4a9219eff2d5a")} download="Udreamms-libro-visa-de-estudiante.pdf" style={{ display: "inline-flex", alignItems: "center", gap: "10px", fontFamily: "Inter, Helvetica, sans-serif", fontSize: "16px", fontWeight: "600", color: "#FBF6F4", background: "#4A111D", borderRadius: "999px", padding: "14px 22px" }}>
+            <DescargarLibro style={{ display: "inline-flex", alignItems: "center", gap: "10px", fontFamily: "Inter, Helvetica, sans-serif", fontSize: "16px", fontWeight: "600", color: "#FBF6F4", background: "#4A111D", borderRadius: "999px", padding: "14px 22px" }}>
               <svg viewBox="0 0 24 24" aria-hidden="true" style={{ width: "18px", height: "18px" }} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M12 4v11M7 10l5 5 5-5M5 20h14" />
               </svg>
               Descargar PDF
-            </a>
+            </DescargarLibro>
             {" "}
           </div>
           <div style={{ display: "flex", flexDirection: "column", gap: "28px", maxWidth: "760px", width: "100%", margin: "0 auto" }}>

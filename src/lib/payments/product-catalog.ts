@@ -174,6 +174,19 @@ export const PRODUCT_CATALOG: Record<string, ProductCatalogEntry> = {
     cryptoPriceUsd: 29.99,
     stripePaymentLink: 'https://buy.stripe.com/bJeeVdckP87851w2HxenS0D',
   },
+  // Rediseño 2027: Prepárate (libro) a $9.99 y el extra de 3 simulaciones a $7.
+  'libro-2027': {
+    name: 'Prepárate: libro digital Cómo obtener tu visa de estudiante en 30 días',
+    cardPriceUsd: 9.99,
+    cryptoPriceUsd: null,
+    stripePaymentLink: null,
+  },
+  'simulaciones-libro': {
+    name: '3 simulaciones de entrevista en vivo, 1 a 1',
+    cardPriceUsd: 7,
+    cryptoPriceUsd: null,
+    stripePaymentLink: null,
+  },
   'curso-turista': {
     name: 'Master class express - Visa de Turista B-2',
     cardPriceUsd: 99.99,
