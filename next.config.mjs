@@ -1,6 +1,8 @@
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  // Entorno de Vercel también en el navegador (preview / production), para encender secciones solo en la vista previa.
+  env: { NEXT_PUBLIC_VERCEL_ENV: process.env.NEXT_PUBLIC_VERCEL_ENV || process.env.VERCEL_ENV || "" },
   // El PDF de Mi libro digital no es público: lo sirve /api/portal/libro-pdf.
   outputFileTracingIncludes: { '/api/portal/libro-pdf': ['./privado/**'], '/api/pagos/libro/pdf': ['./privado/**'] },
   images: {
