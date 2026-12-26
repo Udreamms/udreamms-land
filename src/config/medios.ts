@@ -213,6 +213,10 @@ export const MEDIOS: Record<string, Medio> = {
   "ff5ea699fbd848c9318b3cbd8f76a00b": { tipo: "imagen", tableros: ["Leccion-2"] },
 };
 
+/** Video del agente antes de agendar (Reunión), entregado por la persona el 2026-12-26. Va en medios-2027 con los públicos. */
+export const VIDEO_AGENTE = { video: "video-agente-agendar", portada: "/medios/video-agente-agendar.jpg" };
+export const urlVideoPublico = (id: string) => urlVideo(id);
+
 export function medio(id: string): string {
   const m = MEDIOS[id];
   if (m?.tipo === "video") return urlVideo(id);

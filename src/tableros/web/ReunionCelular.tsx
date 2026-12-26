@@ -1,5 +1,7 @@
 "use client";
 
+import VideoConPortada from "@/ui2027/VideoConPortada";
+import { VIDEO_AGENTE, urlVideoPublico } from "@/config/medios";
 import { Fragment } from "react";
 import { DCLogic, css, useDC } from "@/ui2027/dc";
 import { abrirWhatsAppCita, enviarPaso } from "@/ui2027/embudo";
@@ -82,18 +84,18 @@ export default function ReunionCelular() {
               </em>
             </h1>
             {" "}
-            <a href={"#video"} id="video" style={{ width: "100%", aspectRatio: "16 / 9", borderRadius: "18px", background: "#6A1E2D", position: "relative", display: "flex", alignItems: "center", justifyContent: "center", textDecoration: "none" }}>
-              <div style={{ width: "60px", height: "60px", borderRadius: "50%", background: "#FFFFFF", display: "flex", alignItems: "center", justifyContent: "center" }}>
+            <div id="video" style={{ width: "100%" }}><VideoConPortada src={urlVideoPublico(VIDEO_AGENTE.video)} portada={VIDEO_AGENTE.portada} titulo="video del agente antes de agendar" style={{ width: "100%", aspectRatio: "16 / 9", borderRadius: "18px", background: "#6A1E2D", position: "relative", display: "flex", alignItems: "center", justifyContent: "center" }}>
+              <div style={{ position: "relative", zIndex: 1, pointerEvents: "none", boxShadow: "0 10px 30px rgba(42,20,24,0.3)", width: "60px", height: "60px", borderRadius: "50%", background: "#FFFFFF", display: "flex", alignItems: "center", justifyContent: "center" }}>
                 <svg width="26" height="26" viewBox="0 0 24 24" fill="#2A1418" aria-hidden="true">
                   <path d="M8 5l11 7-11 7z" />
                 </svg>
               </div>
               {" "}
-              <span style={{ position: "absolute", left: "20px", bottom: "18px", color: "#EBD9D6", fontSize: "14px" }}>
+              <span style={{ zIndex: 1, pointerEvents: "none", background: "rgba(74,17,29,0.9)", padding: "6px 12px", borderRadius: "999px", position: "absolute", left: "20px", bottom: "18px", color: "#FBF6F4", fontSize: "14px" }}>
                 Video del agente · 2 minutos
               </span>
               {" "}
-            </a>
+            </VideoConPortada></div>
             {" "}
           </div>
         </section>
