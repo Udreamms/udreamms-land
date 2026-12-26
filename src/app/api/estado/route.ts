@@ -1,0 +1,22 @@
+import { NextResponse } from "next/server";
+import { admin } from "@/backend/firebase/admin";
+import { stripeSecretKey } from "@/backend/payments/stripe";
+
+export const dynamic = "force-dynamic";
+
+/** Estado de las conexiones del servidor, sin mostrar ninguna clave. Sirve para comprobar las variables de Vercel. */
+export async function GET() {
+  const k = stripeSecretKey() || "";
+  return NextResponse.json(
+    {
+      entorno: process.env.VERCEL_ENV || "local",
+      firebaseAdmin: admin.apps.length > 0,
+      stripe: k.startsWith("sk_test_") ? "prueba" : k.startsWith("sk_live_") || k.startsWith("rk_live_") ? "real" : k ? "otra" : "falta",
+      webhookStripe: Boolean(process.env.VERCEL_ENV === "production" ? process.env.STRIPE_WEBHOOK_SECRET : process.env.STRIPE_WEBHOOK_SECRET_PRUEBA),
+      pagosEncendidos: process.env.NEXT_PUBLIC_PAGOS_LIBRO === "1",
+      correoResend: Boolean(process.env.RESEND_API_KEY),
+      metaServidor: Boolean(process.env.META_CAPI_ACCESS_TOKEN),
+    },
+    { headers: { "Cache-Control": "no-store" } },
+  );
+}
