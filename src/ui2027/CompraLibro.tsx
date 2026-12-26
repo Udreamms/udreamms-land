@@ -50,10 +50,11 @@ export function BotonLibro({ style, children }: { style: CSSProperties; children
         body: JSON.stringify({ simulaciones: leer(), ref: codigoReferido() }),
       });
       const d = await r.json();
-      if (!r.ok || !d.url) throw new Error(d.error || "error");
+      if (!r.ok || !d.url) throw new Error(d.detalle || "");
       window.location.href = d.url;
-    } catch {
-      alert("No pudimos abrir el pago. Intenta de nuevo en un momento.");
+    } catch (e: any) {
+      // En la vista previa, el servidor manda la causa en "detalle" para poder corregirla.
+      alert("No pudimos abrir el pago. Intenta de nuevo en un momento." + (e?.message ? `\n\n(Vista previa) ${e.message}` : ""));
       setOcupado(false);
     }
   }

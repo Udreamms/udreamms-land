@@ -1,5 +1,17 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getStripeClient } from "@/backend/payments/stripe";
+
+const PRODUCCION = process.env.VERCEL_ENV === "production";
+/** En la vista previa el error dice la causa (sin mostrar claves); en producción, solo el mensaje general. */
+const falla = (detalle: string, status: number) =>
+  NextResponse.json({ error: "No se pudo abrir el pago", ...(PRODUCCION ? {} : { detalle }) }, { status });
+
+function causaSinClave(): string {
+  if (PRODUCCION) return "Falta STRIPE_SECRET_KEY";
+  const k = process.env.STRIPE_SECRET_KEY_PRUEBA;
+  if (!k) return "Falta STRIPE_SECRET_KEY_PRUEBA en este despliegue (¿está marcada para Preview y se reconstruyó después?)";
+  return "STRIPE_SECRET_KEY_PRUEBA no es una clave de prueba: tiene que empezar con sk_test_";
+}
 import { getProductEntry } from "@/lib/payments/product-catalog";
 
 /**
@@ -11,10 +23,10 @@ import { getProductEntry } from "@/lib/payments/product-catalog";
  */
 export async function POST(req: NextRequest) {
   if (process.env.NEXT_PUBLIC_PAGOS_LIBRO !== "1") {
-    return NextResponse.json({ error: "El pago del libro todavía no está activo" }, { status: 503 });
+    return falla("NEXT_PUBLIC_PAGOS_LIBRO no está en 1 en este despliegue", 503);
   }
   const stripe = getStripeClient();
-  if (!stripe) return NextResponse.json({ error: "Stripe no está configurado" }, { status: 503 });
+  if (!stripe) return falla(causaSinClave(), 503);
 
   const body = await req.json().catch(() => ({}));
   const simulaciones = body?.simulaciones === true;
@@ -24,7 +36,9 @@ export async function POST(req: NextRequest) {
 
   const items = ["libro-2027", ...(simulaciones ? ["simulaciones-libro"] : [])];
   const origen = req.nextUrl.origin;
-  const session = await stripe.checkout.sessions.create({
+  let session;
+  try {
+  session = await stripe.checkout.sessions.create({
     mode: "payment",
     locale: "es",
     ...(email ? { customer_email: email } : {}),
@@ -45,6 +59,10 @@ export async function POST(req: NextRequest) {
     success_url: `${origen}/gracias-libro?session_id={CHECKOUT_SESSION_ID}`,
     cancel_url: `${origen}/libro#comprar`,
   });
-  if (!session.url) return NextResponse.json({ error: "No se pudo abrir el pago" }, { status: 500 });
+  } catch (e: any) {
+    const msg = String(e?.message || e).replace(/(sk|rk|pk)_(test|live)_[A-Za-z0-9*]+/g, "[clave]");
+    return falla(`Stripe rechazó la solicitud: ${msg}`, 502);
+  }
+  if (!session.url) return falla("Stripe no devolvió la página de pago", 500);
   return NextResponse.json({ url: session.url });
 }
