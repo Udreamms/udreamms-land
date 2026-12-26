@@ -56,7 +56,7 @@ export async function POST(req: NextRequest) {
       billing_email: email,
       ...(ref ? { referido: ref } : {}),
     },
-    success_url: `${origen}/gracias-libro?session_id={CHECKOUT_SESSION_ID}`,
+    success_url: `${origen}/libro/gracias?session_id={CHECKOUT_SESSION_ID}`,
     cancel_url: `${origen}/libro#comprar`,
   });
   } catch (e: any) {

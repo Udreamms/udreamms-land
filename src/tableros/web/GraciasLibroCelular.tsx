@@ -1,5 +1,6 @@
 "use client";
 
+import DescargaTrasPago from "@/ui2027/DescargaTrasPago";
 import RedesSociales from "@/ui2027/RedesSociales";
 import { ENLACES, enlace } from "@/config/enlaces";
 import { medio } from "@/config/medios";
@@ -66,9 +67,9 @@ export default function GraciasLibroCelular() {
                     El proceso de la visa F-1 paso a paso, con los enlaces oficiales de cada trámite.
                   </span>
                   {" "}
-                  <a href={enlace(ENLACES.descargaLibro, "#descarga")} style={{ alignSelf: "stretch", display: "flex", alignItems: "center", justifyContent: "center", gap: "8px", height: "50px", padding: "0 22px", borderRadius: "999px", background: "#4A111D", color: "#FBF6F4", textDecoration: "none", fontWeight: "600", fontSize: "15px", marginTop: "4px" }}>
+                  <DescargaTrasPago style={{ alignSelf: "stretch", display: "flex", alignItems: "center", justifyContent: "center", gap: "8px", height: "50px", padding: "0 22px", borderRadius: "999px", background: "#4A111D", color: "#FBF6F4", textDecoration: "none", fontWeight: "600", fontSize: "15px", marginTop: "4px" }}>
                     Descargar mi libro
-                  </a>
+                  </DescargaTrasPago>
                   {" "}
                 </div>
               </div>

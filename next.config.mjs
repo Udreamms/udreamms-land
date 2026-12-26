@@ -2,7 +2,7 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   // El PDF de Mi libro digital no es público: lo sirve /api/portal/libro-pdf.
-  outputFileTracingIncludes: { '/api/portal/libro-pdf': ['./privado/**'] },
+  outputFileTracingIncludes: { '/api/portal/libro-pdf': ['./privado/**'], '/api/pagos/libro/pdf': ['./privado/**'] },
   images: {
     remotePatterns: [
       {
