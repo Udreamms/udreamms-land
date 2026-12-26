@@ -1,5 +1,6 @@
 "use client";
 
+import { ENLACES } from "@/config/enlaces";
 import VideoYouTube from "./VideoYouTube";
 import { HistoriasEscritorio, HistoriasCelular } from "./HistoriasReales";
 import { VIDEO_DIRECTORES } from "@/config/videos";
@@ -51,7 +52,7 @@ export function SeccionHistoriasEscritorio({ agendar }: { agendar: string }) {
         {" "}
         <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "center", gap: "28px" }}>
           {" "}
-          <a href={"https://instagram.com"} style={{ fontWeight: "600", fontSize: "16px", color: "#FBF6F4" }}>
+          <a href={ENLACES.instagram} style={{ fontWeight: "600", fontSize: "16px", color: "#FBF6F4" }}>
             Ver más historias en Instagram
           </a>
           {" "}

@@ -1,5 +1,6 @@
 "use client";
 
+import RedesSociales from "@/ui2027/RedesSociales";
 import { BotonLibro, CasillaSimulaciones } from "@/ui2027/CompraLibro";
 import { medio } from "@/config/medios";
 import "./Libro.css";
@@ -552,6 +553,7 @@ export default function Libro() {
               <a href={"/"} style={{ color: "#F6E6E3" }}>
                 Inicio
               </a>
+              <RedesSociales />
               <span style={{ color: "#F8CCD7" }}>
                 © 2027 Udreamms
               </span>

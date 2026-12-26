@@ -1,5 +1,7 @@
 "use client";
 
+import RedesSociales from "@/ui2027/RedesSociales";
+import { ENLACES as ENLACES_REDES } from "@/config/enlaces";
 import { ENLACES, enlace } from "@/config/enlaces";
 import { medio } from "@/config/medios";
 import VideoYouTube from "@/ui2027/VideoYouTube";
@@ -862,7 +864,7 @@ export default function HomeV6() {
             {" "}
             <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "center", gap: "28px" }}>
               {" "}
-              <a href={"https://instagram.com"} style={{ fontWeight: "600", fontSize: "16px", color: "#FBF6F4" }}>
+              <a href={ENLACES_REDES.instagram} style={{ fontWeight: "600", fontSize: "16px", color: "#FBF6F4" }}>
                 Ver más historias en Instagram
               </a>
               {" "}
@@ -1099,6 +1101,7 @@ export default function HomeV6() {
               <a href={"#referidos"} style={{ color: "#F6E6E3" }}>
                 Recomienda y gana
               </a>
+              <RedesSociales />
               <span style={{ color: "#F8CCD7" }}>
                 © 2027 Udreamms
               </span>

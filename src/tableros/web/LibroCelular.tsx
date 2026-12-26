@@ -1,5 +1,6 @@
 "use client";
 
+import RedesSociales from "@/ui2027/RedesSociales";
 import { BotonLibro, CasillaSimulaciones } from "@/ui2027/CompraLibro";
 import { medio } from "@/config/medios";
 import "./LibroCelular.css";
@@ -529,7 +530,8 @@ export default function LibroCelular() {
             <a href={"/terminos"} style={{ color: "#F6E6E3" }}>
               Términos y reembolsos
             </a>
-            <span style={{ color: "#F8CCD7" }}>
+            <RedesSociales />
+              <span style={{ color: "#F8CCD7" }}>
               © 2027 Udreamms
             </span>
           </span>

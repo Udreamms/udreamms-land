@@ -1,5 +1,6 @@
 "use client";
 
+import RedesSociales from "@/ui2027/RedesSociales";
 import { DCLogic, useDC } from "@/ui2027/dc";
 import "./ReferidosCelular.css";
 
@@ -212,6 +213,9 @@ export default function ReferidosCelular() {
               Términos
             </a>
           </p>
+          <div style={{ marginTop: "16px" }}>
+            <RedesSociales />
+          </div>
         </footer>
       </div>
     </div>

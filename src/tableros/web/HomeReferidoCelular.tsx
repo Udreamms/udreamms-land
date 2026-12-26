@@ -1,5 +1,6 @@
 "use client";
 
+import RedesSociales from "@/ui2027/RedesSociales";
 import { DirectoresCelular } from "@/ui2027/BloqueHistorias";
 import { ENLACES, enlace } from "@/config/enlaces";
 import { medio } from "@/config/medios";
@@ -877,7 +878,8 @@ export default function HomeReferidoCelular() {
             <a href={"/terminos"} style={{ color: "#F6E6E3" }}>
               Términos y reembolsos
             </a>
-            <span style={{ color: "#F8CCD7" }}>
+            <RedesSociales />
+              <span style={{ color: "#F8CCD7" }}>
               © 2027 Udreamms
             </span>
           </span>
