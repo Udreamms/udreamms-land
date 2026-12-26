@@ -11,15 +11,15 @@ export const TESTIMONIOS = ["BMUmTjVBqxI", "4VLdkd8Slko", "YqSJmu3Au0k"];
  */
 export type Historia = { nombre: string; detalle: string; frase?: string; video?: string; foto?: string };
 /** Orden de la persona: arriba Diego, Marianys y Carlos; abajo Felipe, Nicole y Noelia.
- *  Videos en el orden en que la persona mandó los enlaces (2026-12-26); falta que confirme que cada uno va con esa persona. */
+ *  Cada video va con su persona, confirmado por ella el 2026-12-26. */
 const F = "/medios/testimonios/";
 export const HISTORIAS: Historia[] = [
-  { nombre: "Diego Arana", detalle: "Colombia", foto: F + "diego-arana.jpg", video: "YqSJmu3Au0k" },
-  { nombre: "Marianys Saenz", detalle: "Panamá", foto: F + "marianys-saenz.jpg", video: "STuxOnpOe3s" },
-  { nombre: "Carlos Saldana", detalle: "Perú", foto: F + "carlos-saldana.jpg", video: "BMUmTjVBqxI" },
-  { nombre: "Felipe Pan", detalle: "Bolivia", foto: F + "felipe-pan.jpg", video: "AKEiWDozscw" },
-  { nombre: "Nicole Vaca", detalle: "Ecuador", foto: F + "nicole-vaca.jpg", video: "2UI_aMQTUco" },
-  { nombre: "Noelia Barriga", detalle: "Ecuador", foto: F + "noelia-barriga.jpg", video: "_YjuuYRG08c" },
+  { nombre: "Diego Arana", detalle: "Colombia", foto: F + "diego-arana.jpg", video: "STuxOnpOe3s" },
+  { nombre: "Marianys Saenz", detalle: "Panamá", foto: F + "marianys-saenz.jpg", video: "BMUmTjVBqxI" },
+  { nombre: "Carlos Saldana", detalle: "Perú", foto: F + "carlos-saldana.jpg", video: "AKEiWDozscw" },
+  { nombre: "Felipe Pan", detalle: "Bolivia", foto: F + "felipe-pan.jpg", video: "2UI_aMQTUco" },
+  { nombre: "Nicole Vaca", detalle: "Ecuador", foto: F + "nicole-vaca.jpg", video: "_YjuuYRG08c" },
+  { nombre: "Noelia Barriga", detalle: "Ecuador", foto: F + "noelia-barriga.jpg", video: "YqSJmu3Au0k" },
 ];
 export const TESTIMONIO_EXTRA = "_YjuuYRG08c";
 
