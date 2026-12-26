@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { db } from '@/backend/firebase/admin';
+import { quienLlama, puedeVerCorreo } from '@/backend/portal/autorizar';
 
 export async function POST(req: NextRequest) {
   try {
@@ -7,16 +8,21 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: 'Firebase Admin no está inicializado' }, { status: 500 });
     }
 
+    const quien = await quienLlama(req);
+    if (!quien || quien.tipo !== 'cliente') {
+      return NextResponse.json({ error: 'Inicia sesión para continuar' }, { status: 401 });
+    }
     const body = await req.json();
     const {
       referralName,
       referralPhone,
       referralEmail,
       visaType,
-      referrerId,
       referrerName,
-      referrerEmail,
     } = body;
+    // Quien recomienda es siempre la persona con la sesión abierta.
+    const referrerId = quien.uid;
+    const referrerEmail = quien.email;
 
     if (!referralName || !referralPhone) {
       return NextResponse.json({ error: 'El nombre y teléfono del referido son requeridos' }, { status: 400 });
@@ -57,9 +63,13 @@ export async function GET(req: NextRequest) {
       return NextResponse.json({ referrals: [] });
     }
 
-    const { searchParams } = new URL(req.url);
-    const userId = searchParams.get('userId');
-    const userEmail = searchParams.get('email');
+    // Cada cliente ve solo sus propios referidos.
+    const quien = await quienLlama(req);
+    if (!quien || quien.tipo !== 'cliente') {
+      return NextResponse.json({ referrals: [] }, { status: 401 });
+    }
+    const userId = quien.uid;
+    const userEmail = quien.email;
 
     if (!userId && !userEmail) {
       return NextResponse.json({ referrals: [] });

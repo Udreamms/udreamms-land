@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { admin } from '@/backend/firebase/admin';
 import { randomUUID } from 'crypto';
+import { quienLlama, puedeVerCorreo } from '@/backend/portal/autorizar';
 
 const MAX_FILE_BYTES = 15 * 1024 * 1024;
 
@@ -11,6 +12,12 @@ export async function POST(req: NextRequest) {
     }
 
     const body = await req.json();
+    // Solo el dueño del correo (con su sesión) o el equipo pueden subir a su carpeta.
+    const quien = await quienLlama(req);
+    if (!quien) {
+      return NextResponse.json({ error: 'Inicia sesión para continuar' }, { status: 401 });
+    }
+    if (quien.tipo === 'cliente') body.email = quien.email;
     const { dataUrl, fileName, contentType, email, visaType, applicantId, docType } = body;
 
     if (!dataUrl || !docType) {
