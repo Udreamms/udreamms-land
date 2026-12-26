@@ -9,7 +9,7 @@ type Seccion = keyof Acceso;
 const TEXTOS: Record<Seccion, { titulo: string; texto: string; boton: string; enlace: string }> = {
   proceso: {
     titulo: "Mi proceso no está en tu plan",
-    texto: "Con el plan Hazlo tú sigues cada etapa de tu visa desde aquí: tus datos, tus documentos y tu avance.",
+    texto: "Con el plan Esencial, un agente de Udreamms hace el trámite contigo y tú sigues cada etapa desde aquí.",
     boton: "Mejorar mi plan",
     enlace: "/#planes",
   },
