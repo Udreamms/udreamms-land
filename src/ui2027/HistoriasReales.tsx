@@ -32,7 +32,7 @@ export function HistoriasEscritorio() {
             {h.frase && (
               <span style={{ fontFamily: "'Cormorant Garamond', Georgia, serif", fontStyle: "italic", fontWeight: "500", fontSize: "22px", lineHeight: "1.25", color: "#FBF6F4" }}>{h.frase}</span>
             )}
-            <span style={h.frase ? { fontSize: "14px", color: "#F1DFD1" } : { fontSize: "19px", fontWeight: "500", color: "#FBF6F4" }}>{h.detalle}</span>
+            {h.frase ? <span style={{ fontSize: "14px", color: "#F1DFD1" }}>{h.detalle}</span> : <span style={{ display: "flex", flexDirection: "column", gap: "2px" }}><span style={{ fontSize: "19px", fontWeight: "500", color: "#FBF6F4" }}>{h.nombre}</span><span style={{ fontSize: "14px", color: "#F1DFD1" }}>{h.detalle}</span></span>}
           </div>
         </div>
       ))}
@@ -55,7 +55,7 @@ export function HistoriasCelular() {
           {h.frase && (
             <span style={{ fontFamily: "'Cormorant Garamond', Georgia, serif", fontStyle: "italic", fontWeight: "500", fontSize: "19px", lineHeight: "1.25", color: "#FBF6F4" }}>{h.frase}</span>
           )}
-          <span style={h.frase ? { fontSize: "13px", color: "#F1DFD1", marginTop: "-6px" } : { fontSize: "17px", fontWeight: "500", color: "#FBF6F4" }}>{h.detalle}</span>
+          {h.frase ? <span style={{ fontSize: "13px", color: "#F1DFD1", marginTop: "-6px" }}>{h.detalle}</span> : <span style={{ display: "flex", flexDirection: "column", gap: "2px" }}><span style={{ fontSize: "17px", fontWeight: "500", color: "#FBF6F4" }}>{h.nombre}</span><span style={{ fontSize: "13px", color: "#F1DFD1" }}>{h.detalle}</span></span>}
         </div>
       ))}
     </div>
