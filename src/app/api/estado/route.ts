@@ -13,6 +13,9 @@ export async function GET() {
     {
       entorno: process.env.VERCEL_ENV || "local",
       firebaseAdmin: admin.apps.length > 0,
+      firebaseVariables: process.env.VERCEL_ENV === "production" ? "de siempre" : "_PRUEBA",
+      firebasePruebaCompletas: Boolean(process.env.FIREBASE_PROJECT_ID_PRUEBA && process.env.FIREBASE_CLIENT_EMAIL_PRUEBA && process.env.FIREBASE_PRIVATE_KEY_PRUEBA),
+      correosDePrueba: (process.env.PRUEBA_CORREOS || "").split(",").filter((c) => c.trim()).length,
       stripe: k.startsWith("sk_test_") ? "prueba" : k.startsWith("sk_live_") || k.startsWith("rk_live_") ? "real" : k ? "otra" : "falta",
       webhookStripe: Boolean(process.env.VERCEL_ENV === "production" ? process.env.STRIPE_WEBHOOK_SECRET : process.env.STRIPE_WEBHOOK_SECRET_PRUEBA),
       pagosEncendidos: process.env.NEXT_PUBLIC_PAGOS_LIBRO === "1",
