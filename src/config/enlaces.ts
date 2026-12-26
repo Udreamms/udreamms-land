@@ -33,7 +33,7 @@ export const ENLACES = {
 
   /** Contacto. */
   whatsapp: "https://wa.me/13854162224",
-  /** Redes del pie de página (tomadas del código viejo; la persona debe confirmar el de Instagram). */
+  /** Redes del pie de página (confirmadas por la persona el 2026-12-26). */
   instagram: "https://www.instagram.com/_udreamms/",
   youtube: "https://www.youtube.com/@udreamms",
   correo: "mailto:services@udreamms.com",
