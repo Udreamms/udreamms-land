@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { db } from '@/backend/firebase/admin';
+import { quienLlama, puedeVerCorreo } from '@/backend/portal/autorizar';
 
 export interface ChatMessage {
   id: string;
@@ -18,6 +19,10 @@ export async function GET(req: NextRequest) {
 
     if (!email) {
       return NextResponse.json({ error: 'Email es requerido' }, { status: 400 });
+    }
+    const quien = await quienLlama(req);
+    if (!puedeVerCorreo(quien, email) || (viewer === 'staff' && quien?.tipo !== 'staff')) {
+      return NextResponse.json({ error: 'Inicia sesión para continuar' }, { status: 401 });
     }
 
     const cleanEmail = email.toLowerCase().replace(/[^a-zA-Z0-9]/g, '_');
@@ -68,6 +73,11 @@ export async function POST(req: NextRequest) {
 
     if (!clientEmail || !text || !sender) {
       return NextResponse.json({ error: 'Faltan parámetros (clientEmail, text, sender)' }, { status: 400 });
+    }
+    // El cliente solo escribe en su propio chat; solo el equipo escribe como 'staff'.
+    const quien = await quienLlama(req);
+    if (!puedeVerCorreo(quien, clientEmail) || (sender === 'staff' && quien?.tipo !== 'staff')) {
+      return NextResponse.json({ error: 'Inicia sesión para continuar' }, { status: 401 });
     }
 
     const cleanEmail = clientEmail.toLowerCase().replace(/[^a-zA-Z0-9]/g, '_');

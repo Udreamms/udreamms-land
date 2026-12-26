@@ -44,12 +44,11 @@ export default function StaffPortalPage() {
 
   // Check auth session on load
   useEffect(() => {
-    if (typeof window !== 'undefined') {
-      const auth = sessionStorage.getItem('udreamms_staff_auth');
-      if (auth === 'true') {
-        setIsAuthenticated(true);
-      }
-    }
+    // La sesión la guarda el servidor en una cookie segura; aquí solo preguntamos si sigue abierta.
+    fetch('/api/staff/sesion')
+      .then((r) => r.json())
+      .then((d) => setIsAuthenticated(Boolean(d?.ok)))
+      .catch(() => setIsAuthenticated(false));
   }, []);
 
   // Fetch cases from Firebase Firestore via API
@@ -57,6 +56,11 @@ export default function StaffPortalPage() {
     setIsLoadingCases(true);
     try {
       const res = await fetch('/api/staff/cases');
+      if (res.status === 401) {
+        setIsAuthenticated(false);
+        toast.error('Tu sesión del equipo terminó. Vuelve a entrar.');
+        return [];
+      }
       if (res.ok) {
         const data = await res.json();
         if (data.cases && Array.isArray(data.cases)) {
@@ -260,25 +264,31 @@ export default function StaffPortalPage() {
   // Visible-tab polling only; staff has no Firebase Auth so onSnapshot is not an option here.
   useVisiblePolling(fetchCases, 30000, isAuthenticated);
 
-  const handleLogin = (e: React.FormEvent) => {
+  const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (passwordInput === '@Udreamms2026') {
-      setIsAuthenticated(true);
-      if (typeof window !== 'undefined') {
-        sessionStorage.setItem('udreamms_staff_auth', 'true');
+    // La contraseña se revisa en el servidor (variable STAFF_CLAVE), nunca en el navegador.
+    try {
+      const res = await fetch('/api/staff/sesion', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ clave: passwordInput }),
+      });
+      if (res.ok) {
+        setIsAuthenticated(true);
+        setPasswordInput('');
+        toast.success('¡Bienvenido al Panel de Staff Udreamms!');
+      } else {
+        toast.error('Contraseña incorrecta. Intenta nuevamente.');
       }
-      toast.success('¡Bienvenido al Panel de Staff Udreamms!');
-    } else {
-      toast.error('Contraseña incorrecta. Intenta nuevamente.');
+    } catch {
+      toast.error('No se pudo conectar. Intenta nuevamente.');
     }
   };
 
   const handleLogout = () => {
     setIsAuthenticated(false);
     setPasswordInput('');
-    if (typeof window !== 'undefined') {
-      sessionStorage.removeItem('udreamms_staff_auth');
-    }
+    fetch('/api/staff/sesion', { method: 'DELETE' }).catch(() => {});
     toast.info('Sesión de Staff cerrada.');
   };
 

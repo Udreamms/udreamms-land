@@ -1,8 +1,12 @@
-import { NextResponse } from 'next/server';
+import { NextRequest, NextResponse } from 'next/server';
 import axios from 'axios';
 import { db, admin } from '@/backend/firebase/admin';
+import { exigirStaff } from '@/backend/staff/exigir';
 
-export async function POST(req: Request) {
+export async function POST(req: NextRequest) {
+  const noAutorizado = exigirStaff(req);
+  if (noAutorizado) return noAutorizado;
+
     try {
         const bodyValue = await req.json();
         const { message, toNumber, cardId, groupId, type, template } = bodyValue;

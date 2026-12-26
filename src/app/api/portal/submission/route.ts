@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { admin, db } from '@/backend/firebase/admin';
+import { quienLlama, puedeVerCorreo } from '@/backend/portal/autorizar';
 
 function sanitizeDocForFirestore(doc: any): any {
   if (!doc) return null;
@@ -23,6 +24,16 @@ function sanitizePhotoUrl(url: any): string {
 export async function POST(req: NextRequest) {
   try {
     const body = await req.json();
+    // Solo el dueño del expediente (con su sesión) o el equipo. Un cliente siempre
+    // escribe en su propio expediente y su propio perfil, diga lo que diga el formulario.
+    const quien = await quienLlama(req);
+    if (!quien) {
+      return NextResponse.json({ error: 'Inicia sesión para continuar' }, { status: 401 });
+    }
+    if (quien.tipo === 'cliente') {
+      body.userEmail = quien.email;
+      body.userId = quien.uid;
+    }
     const {
       visaType,
       formData,
@@ -37,9 +48,9 @@ export async function POST(req: NextRequest) {
       embassyAppointmentDoc,
       userEmail,
       userName,
-      userId,
       applicantId,
     } = body;
+    const userId: string | undefined = quien.tipo === 'cliente' ? quien.uid : undefined;
 
     if (!visaType || !formData) {
       return NextResponse.json({ error: 'Faltan datos obligatorios (visaType, formData)' }, { status: 400 });
@@ -163,6 +174,9 @@ export async function GET(req: NextRequest) {
     if (!email) {
       return NextResponse.json({ error: 'Email requerido' }, { status: 400 });
     }
+    if (!puedeVerCorreo(await quienLlama(req), email)) {
+      return NextResponse.json({ error: 'Inicia sesión para continuar' }, { status: 401 });
+    }
 
     if (!db) {
       return NextResponse.json({ case: null, dbConnected: false });
@@ -211,6 +225,9 @@ export async function DELETE(req: NextRequest) {
 
     if (!email) {
       return NextResponse.json({ error: 'Email requerido' }, { status: 400 });
+    }
+    if (!puedeVerCorreo(await quienLlama(req), email)) {
+      return NextResponse.json({ error: 'Inicia sesión para continuar' }, { status: 401 });
     }
     if (!db) {
       return NextResponse.json({ error: 'Firebase Admin no está configurado' }, { status: 500 });

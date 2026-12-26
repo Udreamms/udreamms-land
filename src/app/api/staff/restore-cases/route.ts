@@ -1,7 +1,11 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { db } from '@/backend/firebase/admin';
+import { exigirStaff } from '@/backend/staff/exigir';
 
 export async function POST(req: NextRequest) {
+  const noAutorizado = exigirStaff(req);
+  if (noAutorizado) return noAutorizado;
+
   try {
     if (!db) {
       return NextResponse.json({ error: 'Firebase Admin no está inicializado' }, { status: 500 });

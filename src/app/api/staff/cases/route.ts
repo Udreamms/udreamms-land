@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { db } from '@/backend/firebase/admin';
+import { exigirStaff } from '@/backend/staff/exigir';
 
 function parseDateSafe(val: any): string {
   if (!val) return new Date().toISOString().split('T')[0];
@@ -78,6 +79,9 @@ function slimDoc(doc: any): any {
 }
 
 export async function GET(req: NextRequest) {
+  const noAutorizado = exigirStaff(req);
+  if (noAutorizado) return noAutorizado;
+
   try {
     if (!db) {
       return NextResponse.json({
@@ -454,6 +458,9 @@ export async function GET(req: NextRequest) {
 // Mirrors the doc id scheme /api/portal/submission uses so the client's own portal picks
 // this new applicant up the same way it would one it created itself.
 export async function POST(req: NextRequest) {
+  const noAutorizado = exigirStaff(req);
+  if (noAutorizado) return noAutorizado;
+
   try {
     const body = await req.json();
     const { email, visaType, name } = body;
@@ -527,6 +534,9 @@ export async function POST(req: NextRequest) {
 }
 
 export async function DELETE(req: NextRequest) {
+  const noAutorizado = exigirStaff(req);
+  if (noAutorizado) return noAutorizado;
+
   try {
     const { searchParams } = new URL(req.url);
     const caseId = searchParams.get('caseId');
@@ -626,6 +636,9 @@ export async function DELETE(req: NextRequest) {
 }
 
 export async function PATCH(req: NextRequest) {
+  const noAutorizado = exigirStaff(req);
+  if (noAutorizado) return noAutorizado;
+
   try {
     const body = await req.json();
     const {
