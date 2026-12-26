@@ -360,7 +360,7 @@ export default function Recomienda() {
                       {a.donde}
                     </td>
                     <td style={{ padding: "14px 20px" }}>
-                      <span style={{ fontFamily: "Inter, Helvetica, sans-serif", fontSize: "12px", fontWeight: "600", background: a.estado === "Compró" ? "#E7F1EA" : "#FFF4DF", color: a.estado === "Compró" ? "#2E6B45" : "#8A5A00", borderRadius: "999px", padding: "4px 10px" }}>
+                      <span style={{ fontFamily: "Inter, Helvetica, sans-serif", fontSize: "12px", fontWeight: "600", background: (a.estado === "Disponible" || a.estado === "Pagado") ? "#E7F1EA" : "#FFF4DF", color: (a.estado === "Disponible" || a.estado === "Pagado") ? "#2E6B45" : "#8A5A00", borderRadius: "999px", padding: "4px 10px" }}>
                         {a.estado}
                       </span>
                     </td>
