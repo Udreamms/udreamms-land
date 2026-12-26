@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { db } from '@/backend/firebase/admin';
+import { quienLlama, puedeVerCorreo } from '@/backend/portal/autorizar';
 
 // Lets the client's own portal discover applicant "cards" that exist in the cloud but
 // weren't created on this browser — most commonly ones Staff added manually for a client
@@ -12,6 +13,10 @@ export async function GET(req: NextRequest) {
 
     if (!email) {
       return NextResponse.json({ error: 'Email requerido' }, { status: 400 });
+    }
+    // Solo el dueño del correo (con su sesión) o el equipo.
+    if (!puedeVerCorreo(await quienLlama(req), email)) {
+      return NextResponse.json({ error: 'Inicia sesión para continuar' }, { status: 401 });
     }
     if (!db) {
       return NextResponse.json({ applicantIds: [] });

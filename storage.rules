@@ -5,7 +5,19 @@ service firebase.storage {
     // Regla para archivos del Chatbot
     match /chatbot_media/{allPaths=**} {
        allow read: if true; // Público para que WhatsApp pueda descargarlo
-       allow write: if request.auth != null; // Solo admins/usuarios logueados suben
+       // Antes cualquier cuenta de cliente podía subir o reemplazar estos videos (los usa la web).
+       allow write: if false; // Solo desde la consola de Firebase o el servidor
+    }
+
+    // Videos de la web y la plataforma 2027: los ve cualquiera, solo se suben desde la consola.
+    match /medios-2027/{allPaths=**} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    // Videos de pago 2027: nadie los lee directo; el servidor da enlaces firmados a quien los compró.
+    match /medios-2027-pago/{allPaths=**} {
+      allow read, write: if false;
     }
 
     // Regla existente para uploads de usuario (mantenemos por compatibilidad)

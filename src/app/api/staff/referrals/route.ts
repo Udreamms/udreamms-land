@@ -1,7 +1,11 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { db } from '@/backend/firebase/admin';
+import { exigirStaff } from '@/backend/staff/exigir';
 
-export async function GET() {
+export async function GET(req: NextRequest) {
+  const noAutorizado = exigirStaff(req);
+  if (noAutorizado) return noAutorizado;
+
   try {
     if (!db) {
       return NextResponse.json({ referrals: [], error: 'Firebase Admin no configurado' });
@@ -23,6 +27,9 @@ export async function GET() {
 }
 
 export async function PATCH(req: NextRequest) {
+  const noAutorizado = exigirStaff(req);
+  if (noAutorizado) return noAutorizado;
+
   try {
     if (!db) {
       return NextResponse.json({ error: 'Firebase Admin no configurado' }, { status: 500 });
@@ -59,6 +66,9 @@ export async function PATCH(req: NextRequest) {
 }
 
 export async function DELETE(req: NextRequest) {
+  const noAutorizado = exigirStaff(req);
+  if (noAutorizado) return noAutorizado;
+
   try {
     if (!db) {
       return NextResponse.json({ error: 'Firebase Admin no configurado' }, { status: 500 });

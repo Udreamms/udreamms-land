@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { db } from '@/backend/firebase/admin';
 import { PENDING_PURCHASES_COLLECTION, pendingPurchaseDocId } from '@/backend/payments/unlock-purchase';
+import { exigirStaff } from '@/backend/staff/exigir';
 
 // Every product staff can lock/unlock for a client, matching the purchased_* flags
 // written by the normal checkout flow (see PortalContext.tsx / unlock-purchase.ts).
@@ -24,6 +25,9 @@ export const PRODUCT_FLAGS = [
 ];
 
 export async function POST(req: NextRequest) {
+  const noAutorizado = exigirStaff(req);
+  if (noAutorizado) return noAutorizado;
+
   try {
     const body = await req.json();
     const { email, flag, value } = body;
