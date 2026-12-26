@@ -4,13 +4,13 @@ import { tienePrograma } from "./accesoVideos";
 /**
  * Qué abre cada plan en el portal (lo mismo se revisa en el servidor).
  *  - Prepárate (libro): Mi libro digital.
- *  - Hazlo tú: Mi proceso y Mis programas (Proceso de visa). Es otro producto: no incluye el libro.
+ *  - Hazlo tú: Mis programas (Proceso de visa) y Mi libro digital de regalo. Sin Mi proceso.
  *  - Esencial y Llegada: Mi proceso y Mis programas.
  * Los estudiantes de la plataforma anterior conservan Mi proceso: planes viejos,
  * trámites comprados sueltos, o un expediente que ya existe (eso lo revisa el servidor).
  */
+// Mi proceso es para quien hace el trámite con un agente de Udreamms (Esencial, Llegada y planes viejos).
 const CAMPOS_PROCESO = [
-  "purchased_plan_hazlo_tu",
   "purchased_plan_esencial",
   "purchased_plan_llegada",
   "purchased_plan_pro",

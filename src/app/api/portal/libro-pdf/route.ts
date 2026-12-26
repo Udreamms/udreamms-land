@@ -10,7 +10,7 @@ export const dynamic = "force-dynamic";
 
 const DEMO = process.env.NODE_ENV === "development" && process.env.NEXT_PUBLIC_PORTAL_DEMO === "1";
 
-/** PDF de Mi libro digital (o el plan de 30 días con ?archivo=plan): solo para quien compró el libro. */
+/** PDF de Mi libro digital (o el plan de 30 días con ?archivo=plan): solo para quien compró el libro o el plan Hazlo tú. */
 export async function GET(req: NextRequest) {
   if (!DEMO) {
     const h = req.headers.get("authorization") || "";

@@ -466,12 +466,6 @@ export default function HomeReferidoCelular() {
                 <span style={{ display: "flex", gap: "10px", alignItems: "flex-start", color: "#FBF6F4" }}>
                   <span style={{ width: "7px", height: "7px", borderRadius: "50%", background: "#F8CCD7", flex: "none", marginTop: "0.55em" }}></span>
                   <span>
-                    Tu portal para seguir cada etapa
-                  </span>
-                </span>
-                <span style={{ display: "flex", gap: "10px", alignItems: "flex-start", color: "#FBF6F4" }}>
-                  <span style={{ width: "7px", height: "7px", borderRadius: "50%", background: "#F8CCD7", flex: "none", marginTop: "0.55em" }}></span>
-                  <span>
                     Actualizaciones gratis si el proceso cambia
                   </span>
                 </span>
