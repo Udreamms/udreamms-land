@@ -1,11 +1,16 @@
 "use client";
 
+import { useEffect } from "react";
 import PantallaCuenta, { estilos as e } from "./PantallaCuenta";
+import { medirCompra } from "./medicion";
 
 const DESTINO = encodeURIComponent("/portal/programas/proceso-de-visa");
 
 /** Página de gracias de Hazlo tú (después del pago en Stripe). */
 export default function GraciasHazloTu() {
+  useEffect(() => {
+    void medirCompra();
+  }, []);
   return (
     <PantallaCuenta>
       <div style={e.icono} aria-hidden="true">

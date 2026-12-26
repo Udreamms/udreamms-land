@@ -1,5 +1,7 @@
 "use client";
 
+import { medir } from "./medicion";
+
 /** Ayudas del embudo de asesoría gratis (Evaluación → Filtro → Reunión). */
 
 const CLAVE_SESION = "udreamms_evaluacion_sesion";
@@ -62,6 +64,8 @@ export async function enviarPaso(paso: "contacto" | "filtro" | "agenda", datos: 
       body: JSON.stringify({ sessionId: sesionEmbudo(), paso, utm: origen(), ...datos }),
       keepalive: true,
     });
+    if (res.ok && paso === "contacto") medir("Lead", { content_name: "Asesoría gratis" });
+    if (res.ok && paso === "agenda") medir("Schedule", { content_name: "Asesoría gratis" });
     return res.ok;
   } catch {
     return false;

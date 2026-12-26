@@ -1,5 +1,6 @@
 "use client";
 
+import { medir } from "./medicion";
 import AvisoFlotante from "./AvisoFlotante";
 import { useState, useSyncExternalStore, type CSSProperties, type ReactNode } from "react";
 import { codigoReferido } from "./embudo";
@@ -52,6 +53,8 @@ export function BotonLibro({ style, children }: { style: CSSProperties; children
       });
       const d = await r.json();
       if (!r.ok || !d.url) throw new Error(d.detalle || "");
+      const conSimulaciones = leer();
+      medir("InitiateCheckout", { value: conSimulaciones ? 16.99 : 9.99, content_ids: ["libro-2027", ...(conSimulaciones ? ["simulaciones-libro"] : [])], content_name: "Libro digital" });
       window.location.href = d.url;
     } catch (e: any) {
       // En la vista previa, el servidor manda la causa en "detalle" para poder corregirla.

@@ -3,6 +3,7 @@
 import { useState, type CSSProperties, type ReactNode } from "react";
 import AvisoFlotante from "./AvisoFlotante";
 import { codigoReferido } from "./embudo";
+import { medir } from "./medicion";
 
 const ACTIVO = process.env.NEXT_PUBLIC_PAGOS_LIBRO === "1";
 
@@ -22,6 +23,7 @@ export default function BotonHazloTu({ style, children, href }: { style: CSSProp
       });
       const d = await r.json();
       if (!r.ok || !d.url) throw new Error(d.detalle || "");
+      medir("InitiateCheckout", { value: d.descuento ? 37 : 47, content_ids: ["plan-hazlo-tu"], content_name: "Hazlo tú" });
       window.location.href = d.url;
     } catch (err: any) {
       alert("No pudimos abrir el pago. Intenta de nuevo en un momento." + (err?.message ? `\n\n(Vista previa) ${err.message}` : ""));
