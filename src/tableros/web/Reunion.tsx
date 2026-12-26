@@ -92,7 +92,7 @@ export default function Reunion() {
               </div>
               {" "}
               <span style={{ zIndex: 1, pointerEvents: "none", background: "rgba(74,17,29,0.9)", padding: "6px 12px", borderRadius: "999px", position: "absolute", left: "20px", bottom: "18px", color: "#FBF6F4", fontSize: "14px" }}>
-                Video del agente · 2 minutos
+                Video del agente · 1 minuto
               </span>
               {" "}
             </VideoConPortada></div>
