@@ -1,5 +1,6 @@
 "use client";
 
+import AvisoFlotante from "./AvisoFlotante";
 import { useState, useSyncExternalStore, type CSSProperties, type ReactNode } from "react";
 import { codigoReferido } from "./embudo";
 
@@ -59,8 +60,11 @@ export function BotonLibro({ style, children }: { style: CSSProperties; children
     }
   }
   return (
-    <a href="#comprar" onClick={comprar} aria-busy={ocupado} style={{ ...style, opacity: ocupado ? 0.7 : 1 }}>
-      {children}
-    </a>
+    <>
+      <a href="#comprar" onClick={comprar} aria-busy={ocupado} style={{ ...style, opacity: ocupado ? 0.7 : 1 }}>
+        {children}
+      </a>
+      <AvisoFlotante texto={ocupado ? "Te estamos llevando al pago seguro. Espera unos segundos…" : ""} alCerrar={() => {}} />
+    </>
   );
 }

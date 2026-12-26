@@ -56,6 +56,9 @@ export async function POST(req: NextRequest) {
       billing_email: email,
       ...(ref ? { referido: ref } : {}),
     },
+    custom_text: {
+      submit: { message: "Al pagar, en unos segundos te llevamos a la página para descargar tu libro. No cierres esta ventana." },
+    },
     success_url: `${origen}/libro/gracias?session_id={CHECKOUT_SESSION_ID}`,
     cancel_url: `${origen}/libro#comprar`,
   });

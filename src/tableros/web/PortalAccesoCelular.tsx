@@ -1,5 +1,6 @@
 "use client";
 
+import AvisoFlotante from "@/ui2027/AvisoFlotante";
 import { DCLogic, css, useDC } from "@/ui2027/dc";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
@@ -30,6 +31,7 @@ toLogin: () => this.setState({ mode: 'login' })
 export default function PortalAccesoCelular() {
   const router = useRouter();
   const [ocupado, setOcupado] = useState(false);
+  const [aviso, setAviso] = useState("");
 
   async function ejecutar(boton: HTMLElement, accion: (c: ReturnType<typeof camposDe>) => Promise<void>) {
     const c = camposDe(boton);
@@ -38,9 +40,21 @@ export default function PortalAccesoCelular() {
     try {
       await accion(c);
       router.push(destinoTrasEntrar());
-    } catch (e) {
-      avisar(c.correo, mensajeError(e));
+    } catch (e: any) {
       setOcupado(false);
+      if (e?.code === "auth/email-already-in-use") {
+        // Ya tiene cuenta: lo llevamos a "Iniciar sesión" con su correo escrito.
+        const correo = c.correo?.value || "";
+        const tablero = c.correo?.closest(".dc-PortalAcceso, .dc-PortalAccesoCelular");
+        v.toLogin();
+        setTimeout(() => {
+          const campo = tablero?.querySelector<HTMLInputElement>('input[type="email"]');
+          if (campo && !campo.value) campo.value = correo;
+        }, 50);
+        setAviso("Este correo ya tiene una cuenta. Entra con tu contraseña. Si no la recuerdas, toca «¿Olvidaste tu contraseña?» y te mandamos un correo para crear una nueva.");
+        return;
+      }
+      avisar(c.correo, mensajeError(e));
     }
   }
   const alCrear = (e: React.MouseEvent<HTMLElement>) =>
@@ -49,12 +63,18 @@ export default function PortalAccesoCelular() {
   async function alRecuperar(e: React.MouseEvent<HTMLElement>) {
     e.preventDefault();
     const c = camposDe(e.currentTarget);
-    if (!c.correo || !c.correo.reportValidity()) return;
+    if (!c.correo || !c.correo.value.trim()) {
+      setAviso("Escribe tu correo arriba y vuelve a tocar «¿Olvidaste tu contraseña?».");
+      c.correo?.focus();
+      return;
+    }
+    if (!c.correo.reportValidity()) return;
     try {
       await recuperarClave(c.correo.value);
-      avisar(c.correo, "Te enviamos un correo para crear una nueva contraseña.");
+      setAviso(`Listo. Si ${c.correo.value.trim()} tiene una cuenta, te llega un correo para crear una nueva contraseña. Llega de noreply@udreamms-platform-1.firebaseapp.com; si no lo ves en unos minutos, revisa spam o promociones.`);
     } catch (err) {
-      avisar(c.correo, mensajeError(err));
+      console.error("recuperarClave", (err as any)?.code, (err as any)?.message);
+      setAviso(mensajeError(err));
     }
   }
   const v: any = useDC(Logica);
@@ -65,6 +85,7 @@ export default function PortalAccesoCelular() {
   }, []);
   return (
     <div className="dc-PortalAccesoCelular">
+      <AvisoFlotante texto={aviso} alCerrar={() => setAviso("")} />
       <div style={{ width: "100%", display: "flex", flexDirection: "column", background: "#FBF6F4", color: "#2A1418", fontFamily: "Inter, system-ui, sans-serif", fontSize: "16px" }}>
         <div style={{ background: "#4A111D", color: "#FBF6F4", padding: "22px 20px 32px", boxSizing: "border-box", display: "flex", flexDirection: "column", gap: "26px" }}>
           {" "}
