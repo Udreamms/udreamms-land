@@ -60,9 +60,35 @@ export async function enviarPaso(paso: "contacto" | "filtro" | "agenda", datos: 
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ sessionId: sesionEmbudo(), paso, utm: origen(), ...datos }),
+      keepalive: true,
     });
     return res.ok;
   } catch {
     return false;
   }
+}
+
+const CLAVE_CONTACTO = "udreamms_contacto";
+
+/** Recuerda nombre y país del paso 1 para escribir el mensaje de WhatsApp al agendar. */
+export function recordarContacto(nombre: string, pais: string) {
+  try {
+    sessionStorage.setItem(CLAVE_CONTACTO, JSON.stringify({ nombre: nombre.trim(), pais }));
+  } catch {}
+}
+
+const DIAS: Record<string, string> = { Lun: "lunes", Mar: "martes", "Mié": "miércoles", Jue: "jueves", Vie: "viernes", "Sáb": "sábado", Dom: "domingo" };
+
+/** Al confirmar la asesoría: abre WhatsApp de Udreamms con el mensaje ya escrito por el cliente. */
+export function abrirWhatsAppCita(dia: string, numero: number, hora: string) {
+  let c: { nombre?: string; pais?: string } = {};
+  try {
+    c = JSON.parse(sessionStorage.getItem(CLAVE_CONTACTO) || "{}");
+  } catch {}
+  const tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
+  const variasZonas = ["Estados Unidos", "Canadá", "México", "Brasil", "Australia"];
+  const zona = !c.pais ? `hora de mi zona, ${tz}` : variasZonas.includes(c.pais) ? `hora de ${c.pais}, ${tz}` : `hora de ${c.pais}`;
+  const quien = c.nombre ? `Hola, soy ${c.nombre}` : "Hola";
+  const texto = `${quien} y quiero una cita para el ${DIAS[dia] || dia} ${numero} a las ${hora} (${zona}) con un asesor de Udreamms.`;
+  window.open(`https://wa.me/13854162224?text=${encodeURIComponent(texto)}`, "_blank", "noopener");
 }

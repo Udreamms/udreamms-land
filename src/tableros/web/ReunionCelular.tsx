@@ -2,7 +2,7 @@
 
 import { Fragment } from "react";
 import { DCLogic, css, useDC } from "@/ui2027/dc";
-import { enviarPaso } from "@/ui2027/embudo";
+import { abrirWhatsAppCita, enviarPaso } from "@/ui2027/embudo";
 import "./ReunionCelular.css";
 
 // Los próximos días hábiles a partir de mañana, con el mismo formato del tablero (['Lun', 7]).
@@ -33,7 +33,7 @@ const t = s.time === null ? 0 : s.time;
 return {
 days: D.map((d, i) => ({ dow: d[0], num: d[1], pick: () => this.setState({ day: i }), style: 'display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 64px; border-radius: 14px; font-family: inherit; cursor: pointer; ' + (s.day === i ? on : off) })),
 times: T.map((label, i) => ({ label, pick: () => this.setState({ time: i }), style: 'min-height: 50px; border-radius: 14px; font-size: 15px; font-weight: 500; font-family: inherit; cursor: pointer; ' + (s.time === i ? on : off) })),
-confirm: () => { this.setState({ confirmed: true, time: t }); enviarPaso('agenda', { horario: D[s.day][0] + ' ' + D[s.day][1] + ' · ' + T[t] + ' · zona ' + Intl.DateTimeFormat().resolvedOptions().timeZone }); },
+confirm: () => { this.setState({ confirmed: true, time: t }); abrirWhatsAppCita(D[s.day][0], D[s.day][1], T[t]); enviarPaso('agenda', { horario: D[s.day][0] + ' ' + D[s.day][1] + ' · ' + T[t] + ' · zona ' + Intl.DateTimeFormat().resolvedOptions().timeZone }); },
 confirmed: s.confirmed,
 notConfirmed: !s.confirmed,
 slotText: D[s.day][0] + ' ' + D[s.day][1] + ' · ' + T[t] + ' (tu hora local) · 25 minutos'
