@@ -255,7 +255,7 @@ export default function VisaCelular() {
               </span>
             </span>
             <p style={{ margin: "0", fontSize: "14px", lineHeight: "1.5", color: "#4A111D", background: "#FBF6F4", borderRadius: "12px", padding: "12px 14px" }}>
-              Al aprobar tu visa, se desbloquea tu módulo Vida en EE. UU. con los trámites esenciales para tus primeros días.
+              Próximamente: al aprobar tu visa, se desbloquea tu módulo Vida en EE. UU. con los trámites esenciales para tus primeros días.
             </p>
             {" "}
             <a href={"/#planes"} style={{ fontWeight: "600", fontSize: "15px", color: "#99182A", textDecoration: "none" }}>
@@ -272,7 +272,7 @@ export default function VisaCelular() {
             </span>
             {" "}
             <span style={{ fontFamily: "Jost, Helvetica, sans-serif", fontSize: "26px" }}>
-              Tu vida de estudiante
+              Tu vida de estudiante · Próximamente
             </span>
             <p style={{ margin: "0", fontSize: "15px", lineHeight: "1.55" }}>
               Entras a tu aula virtual Udreamms: una plataforma con contenido para aprovechar al máximo tu etapa de estudiante.

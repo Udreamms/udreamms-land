@@ -284,7 +284,7 @@ export default function HomeCelular() {
               Etapa 4
             </span>
             <span style={{ fontFamily: "Jost, Helvetica, sans-serif", fontSize: "22px" }}>
-              Tu vida de estudiante
+              Tu vida de estudiante · Próximamente
             </span>
             <span style={{ display: "flex", flexDirection: "column", gap: "6px", fontSize: "14px", lineHeight: "1.45" }}>
               <span style={{ display: "flex", gap: "10px", alignItems: "flex-start", color: "#2A1418" }}>
@@ -512,7 +512,7 @@ export default function HomeCelular() {
                 <span style={{ display: "flex", gap: "10px", alignItems: "flex-start", color: "#2A1418" }}>
                   <span style={{ width: "7px", height: "7px", borderRadius: "50%", background: "#99182A", flex: "none", marginTop: "0.55em" }}></span>
                   <span>
-                    Vida en EE. UU.: los trámites para empezar tu etapa de estudiante
+                    Curso Vida en EE. UU. (próximamente): los trámites para empezar tu etapa de estudiante
                   </span>
                 </span>
                 <span style={{ display: "flex", gap: "10px", alignItems: "flex-start", color: "#2A1418" }}>

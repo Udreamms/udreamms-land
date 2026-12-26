@@ -65,7 +65,7 @@ export default function ReferidosCelular() {
                 .
               </span>
               <span style={{ fontSize: "13px", lineHeight: "1.45", color: "#F6E6E3" }}>
-                Con 3 amigos en Hazlo tú, te regalamos Vida en EE. UU.
+                Con 3 amigos en Hazlo tú, te regalamos Vida en EE. UU. (próximamente).
               </span>
             </div>
             <div style={{ display: "flex", flexDirection: "column", gap: "6px", padding: "16px 18px", borderRadius: "16px", background: "rgba(255,255,255,0.06)", border: "1px solid #6A1E2D" }}>

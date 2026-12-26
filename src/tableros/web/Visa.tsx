@@ -293,7 +293,7 @@ export default function Visa() {
                   </span>
                 </div>
                 <p style={{ fontSize: "15px", lineHeight: "1.55", color: "#4A111D", background: "#FBF6F4", borderRadius: "14px", padding: "14px 16px" }}>
-                  Al aprobar tu visa, se desbloquea tu módulo Vida en EE. UU. con los trámites esenciales para tus primeros días.
+                  Próximamente: al aprobar tu visa, se desbloquea tu módulo Vida en EE. UU. con los trámites esenciales para tus primeros días.
                 </p>
                 {" "}
                 <a href={"/#planes"} style={{ marginTop: "auto", fontWeight: "600", fontSize: "15px", color: "#99182A", textDecoration: "none" }}>
@@ -309,7 +309,7 @@ export default function Visa() {
                   </span>
                 </div>
                 <h3 style={{ fontFamily: "Jost, Helvetica, sans-serif", fontWeight: "400", fontSize: "30px", lineHeight: "1.15" }}>
-                  Tu vida de estudiante
+                  Tu vida de estudiante · Próximamente
                 </h3>
                 <p style={{ fontSize: "17px", lineHeight: "1.55", color: "#2A1418" }}>
                   Entras a tu aula virtual Udreamms: una plataforma con contenido para aprovechar al máximo tu etapa de estudiante.

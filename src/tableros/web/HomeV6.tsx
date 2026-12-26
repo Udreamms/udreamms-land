@@ -266,7 +266,7 @@ export default function HomeV6() {
                   </svg>
                 </div>
                 <h3 style={{ fontFamily: "Jost, Helvetica, sans-serif", fontWeight: "400", fontSize: "26px", lineHeight: "1.15" }}>
-                  Tu vida de estudiante
+                  Tu vida de estudiante · Próximamente
                 </h3>
                 <div style={{ display: "flex", flexDirection: "column", gap: "8px", fontSize: "15px", lineHeight: "1.45", color: "#5A4448" }}>
                   {" "}
@@ -727,7 +727,7 @@ export default function HomeV6() {
                   <span style={{ display: "flex", gap: "10px", alignItems: "flex-start", color: "#5A4448" }}>
                     <span style={{ width: "7px", height: "7px", borderRadius: "50%", background: "#99182A", flex: "none", marginTop: "0.55em" }}></span>
                     <span>
-                      Vida en EE. UU.: los trámites para empezar tu etapa de estudiante
+                      Curso Vida en EE. UU. (próximamente): los trámites para empezar tu etapa de estudiante
                     </span>
                   </span>
                   <span style={{ display: "flex", gap: "10px", alignItems: "flex-start", color: "#5A4448" }}>
