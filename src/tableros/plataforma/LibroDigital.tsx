@@ -1,5 +1,6 @@
 "use client";
 
+import VideoProtegido from "@/ui2027/portal/VideoProtegido";
 import DescargarLibro from "@/ui2027/portal/DescargarLibro";
 import { Nombre, Inicial } from "@/ui2027/portal/Sesion";
 import { medio } from "@/config/medios";
@@ -245,7 +246,7 @@ export default function LibroDigital() {
               </span>
               {" "}
               <div style={{ position: "relative", aspectRatio: "16 / 9", borderRadius: "16px", overflow: "hidden", background: "#4A111D" }}>
-                <video src={medio("38abb6a52ad7b5a92610f4131b770d25")} poster={medio("0237e2f35e01d88cfd11ed05c46bbeb0")} autoPlay muted loop playsInline preload="metadata" style={{ position: "absolute", inset: "0", width: "100%", height: "100%", objectFit: "cover" }} />
+                <VideoProtegido id="38abb6a52ad7b5a92610f4131b770d25" poster={medio("0237e2f35e01d88cfd11ed05c46bbeb0")} autoPlay muted loop playsInline preload="metadata" style={{ position: "absolute", inset: "0", width: "100%", height: "100%", objectFit: "cover" }} />
               </div>
             </div>
             <figure style={{ margin: "0", display: "flex", flexDirection: "column", gap: "8px" }}>
@@ -299,7 +300,7 @@ export default function LibroDigital() {
               </span>
               {" "}
               <div style={{ position: "relative", aspectRatio: "16 / 9", borderRadius: "16px", overflow: "hidden", background: "#4A111D" }}>
-                <video src={medio("38abb6a52ad7b5a92610f4131b770d25")} poster={medio("0237e2f35e01d88cfd11ed05c46bbeb0")} autoPlay muted loop playsInline preload="metadata" style={{ position: "absolute", inset: "0", width: "100%", height: "100%", objectFit: "cover" }} />
+                <VideoProtegido id="38abb6a52ad7b5a92610f4131b770d25" poster={medio("0237e2f35e01d88cfd11ed05c46bbeb0")} autoPlay muted loop playsInline preload="metadata" style={{ position: "absolute", inset: "0", width: "100%", height: "100%", objectFit: "cover" }} />
               </div>
             </div>
             <figure style={{ margin: "0", display: "flex", flexDirection: "column", gap: "8px" }}>
@@ -353,7 +354,7 @@ export default function LibroDigital() {
               </span>
               {" "}
               <div style={{ position: "relative", aspectRatio: "16 / 9", borderRadius: "16px", overflow: "hidden", background: "#4A111D" }}>
-                <video src={medio("38abb6a52ad7b5a92610f4131b770d25")} poster={medio("0237e2f35e01d88cfd11ed05c46bbeb0")} autoPlay muted loop playsInline preload="metadata" style={{ position: "absolute", inset: "0", width: "100%", height: "100%", objectFit: "cover" }} />
+                <VideoProtegido id="38abb6a52ad7b5a92610f4131b770d25" poster={medio("0237e2f35e01d88cfd11ed05c46bbeb0")} autoPlay muted loop playsInline preload="metadata" style={{ position: "absolute", inset: "0", width: "100%", height: "100%", objectFit: "cover" }} />
               </div>
             </div>
             <figure style={{ margin: "0", display: "flex", flexDirection: "column", gap: "8px" }}>
@@ -419,7 +420,7 @@ export default function LibroDigital() {
               </span>
               {" "}
               <div style={{ position: "relative", aspectRatio: "16 / 9", borderRadius: "16px", overflow: "hidden", background: "#4A111D" }}>
-                <video src={medio("38abb6a52ad7b5a92610f4131b770d25")} poster={medio("0237e2f35e01d88cfd11ed05c46bbeb0")} autoPlay muted loop playsInline preload="metadata" style={{ position: "absolute", inset: "0", width: "100%", height: "100%", objectFit: "cover" }} />
+                <VideoProtegido id="38abb6a52ad7b5a92610f4131b770d25" poster={medio("0237e2f35e01d88cfd11ed05c46bbeb0")} autoPlay muted loop playsInline preload="metadata" style={{ position: "absolute", inset: "0", width: "100%", height: "100%", objectFit: "cover" }} />
               </div>
             </div>
             <figure style={{ margin: "0", display: "flex", flexDirection: "column", gap: "8px" }}>

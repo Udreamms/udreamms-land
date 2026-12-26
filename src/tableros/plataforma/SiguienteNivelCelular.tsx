@@ -1,5 +1,6 @@
 "use client";
 
+import VideoProtegido from "@/ui2027/portal/VideoProtegido";
 import { Inicial } from "@/ui2027/portal/Sesion";
 import { medio } from "@/config/medios";
 import { DCLogic, useDC } from "@/ui2027/dc";
@@ -948,7 +949,7 @@ export default function SiguienteNivelCelular() {
                     Cerrar ✕
                   </button>
                 </div>
-                <video src={medio("34a3143b9cc3a8f51d61e6f805802091")} poster={medio("157e48d558074ac1b83c0e5460989a89")} controls autoPlay playsInline preload="metadata" aria-label="Presentación del programa Bancos" style={{ display: "block", width: "100%", maxWidth: "960px", aspectRatio: "16 / 9", objectFit: "cover", borderRadius: "14px", background: "#14080B", boxShadow: "0 24px 60px rgba(0,0,0,0.5)" }} />
+                <VideoProtegido id="34a3143b9cc3a8f51d61e6f805802091" poster={medio("157e48d558074ac1b83c0e5460989a89")} controls autoPlay playsInline preload="metadata" aria-label="Presentación del programa Bancos" style={{ display: "block", width: "100%", maxWidth: "960px", aspectRatio: "16 / 9", objectFit: "cover", borderRadius: "14px", background: "#14080B", boxShadow: "0 24px 60px rgba(0,0,0,0.5)" }} />
               </div>
             </>)}
             {v.showB11 && (<>
@@ -962,16 +963,16 @@ export default function SiguienteNivelCelular() {
                   </button>
                 </div>
                 {v.p1On && (<>
-                  <video src={medio("4e380bec7330ce7f9916947dab17e8c7")} poster={medio("573d82e04bc60df5f7278334fdee5359")} controls autoPlay playsInline preload="metadata" aria-label="Bancos, capítulo 1.1" style={{ display: "block", width: "100%", maxWidth: "960px", aspectRatio: "16 / 9", objectFit: "cover", borderRadius: "14px", background: "#14080B", boxShadow: "0 24px 60px rgba(0,0,0,0.5)" }} />
+                  <VideoProtegido id="4e380bec7330ce7f9916947dab17e8c7" poster={medio("573d82e04bc60df5f7278334fdee5359")} controls autoPlay playsInline preload="metadata" aria-label="Bancos, capítulo 1.1" style={{ display: "block", width: "100%", maxWidth: "960px", aspectRatio: "16 / 9", objectFit: "cover", borderRadius: "14px", background: "#14080B", boxShadow: "0 24px 60px rgba(0,0,0,0.5)" }} />
                 </>)}
                 {v.p2On && (<>
-                  <video src={medio("05ca84572814eefd8019e985b7b3ff54")} poster={medio("6e07ca67db45c1b0be7ff4506328bf56")} controls autoPlay playsInline preload="metadata" aria-label="Bancos, capítulo 1.2" style={{ display: "block", width: "100%", maxWidth: "960px", aspectRatio: "16 / 9", objectFit: "cover", borderRadius: "14px", background: "#14080B", boxShadow: "0 24px 60px rgba(0,0,0,0.5)" }} />
+                  <VideoProtegido id="05ca84572814eefd8019e985b7b3ff54" poster={medio("6e07ca67db45c1b0be7ff4506328bf56")} controls autoPlay playsInline preload="metadata" aria-label="Bancos, capítulo 1.2" style={{ display: "block", width: "100%", maxWidth: "960px", aspectRatio: "16 / 9", objectFit: "cover", borderRadius: "14px", background: "#14080B", boxShadow: "0 24px 60px rgba(0,0,0,0.5)" }} />
                 </>)}
                 {v.p3On && (<>
-                  <video src={medio("fa2aa655fc8685c5653e8bd9143dc054")} poster={medio("4e985f9d654d9749cca394c550a41b7c")} controls autoPlay playsInline preload="metadata" aria-label="Bancos, capítulo 1.3" style={{ display: "block", width: "100%", maxWidth: "960px", aspectRatio: "16 / 9", objectFit: "cover", borderRadius: "14px", background: "#14080B", boxShadow: "0 24px 60px rgba(0,0,0,0.5)" }} />
+                  <VideoProtegido id="fa2aa655fc8685c5653e8bd9143dc054" poster={medio("4e985f9d654d9749cca394c550a41b7c")} controls autoPlay playsInline preload="metadata" aria-label="Bancos, capítulo 1.3" style={{ display: "block", width: "100%", maxWidth: "960px", aspectRatio: "16 / 9", objectFit: "cover", borderRadius: "14px", background: "#14080B", boxShadow: "0 24px 60px rgba(0,0,0,0.5)" }} />
                 </>)}
                 {v.p4On && (<>
-                  <video src={medio("8494aa8656fef100ce994a54b59b6337")} poster={medio("d817c0a4d57907ecaca3765a0f40667b")} controls autoPlay playsInline preload="metadata" aria-label="Bancos, capítulo 1.4" style={{ display: "block", width: "100%", maxWidth: "960px", aspectRatio: "16 / 9", objectFit: "cover", borderRadius: "14px", background: "#14080B", boxShadow: "0 24px 60px rgba(0,0,0,0.5)" }} />
+                  <VideoProtegido id="8494aa8656fef100ce994a54b59b6337" poster={medio("d817c0a4d57907ecaca3765a0f40667b")} controls autoPlay playsInline preload="metadata" aria-label="Bancos, capítulo 1.4" style={{ display: "block", width: "100%", maxWidth: "960px", aspectRatio: "16 / 9", objectFit: "cover", borderRadius: "14px", background: "#14080B", boxShadow: "0 24px 60px rgba(0,0,0,0.5)" }} />
                 </>)}
                 <div style={{ display: "flex", flexDirection: "column", gap: "8px", maxWidth: "960px" }}>
                   <span style={{ fontFamily: "Inter, Helvetica, sans-serif", fontSize: "12px", fontWeight: "600", color: "#E9CFD3" }}>

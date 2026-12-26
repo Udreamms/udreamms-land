@@ -1,5 +1,6 @@
 "use client";
 
+import VideoProtegido from "@/ui2027/portal/VideoProtegido";
 import { rutaClase, useProgreso } from "@/ui2027/portal/progreso";
 import { ENLACES } from "@/config/enlaces";
 import { Inicial } from "@/ui2027/portal/Sesion";
@@ -43,7 +44,7 @@ export default function Leccion3() {
         <div style={{ maxWidth: "1360px", margin: "0 auto", padding: "32px 40px 72px", display: "flex", flexWrap: "wrap", gap: "32px", alignItems: "flex-start" }}>
           <main style={{ flex: "999 1 640px", minWidth: "0", display: "flex", flexDirection: "column", gap: "26px" }}>
             <div style={{ position: "relative", aspectRatio: "16 / 9", borderRadius: "24px", overflow: "hidden", background: "#000" }}>
-              <video src={medio("455c7d52eae070ffcfa291b50878953e")} poster={medio("8677b9274d54f77945466884f7c1e25a")} controls playsInline preload="metadata" style={{ position: "absolute", inset: "0", width: "100%", height: "100%", objectFit: "contain", background: "#000" }} />
+              <VideoProtegido id="455c7d52eae070ffcfa291b50878953e" poster={medio("8677b9274d54f77945466884f7c1e25a")} controls playsInline preload="metadata" style={{ position: "absolute", inset: "0", width: "100%", height: "100%", objectFit: "contain", background: "#000" }} />
             </div>
             <aside aria-label="Plan Esencial" style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "16px 22px", background: "#F6E6E3", border: "1px solid #F8CCD7", borderRadius: "22px", padding: "22px 26px" }}>
               <span style={{ width: "44px", height: "44px", borderRadius: "50%", background: "#F8CCD7", flex: "none", display: "flex", alignItems: "center", justifyContent: "center" }}>

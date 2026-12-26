@@ -1,5 +1,6 @@
 "use client";
 
+import VideoProtegido from "@/ui2027/portal/VideoProtegido";
 import { rutaClase, useProgreso } from "@/ui2027/portal/progreso";
 import { ENLACES, enlace } from "@/config/enlaces";
 import { medio } from "@/config/medios";
@@ -26,7 +27,7 @@ export default function LeccionCelular() {
           </span>
         </header>
         <div style={{ position: "relative", aspectRatio: "16 / 9", borderRadius: "0px", overflow: "hidden", background: "#000" }}>
-          <video src={medio("e05c281fd87cf8b2cd954bee93278691")} poster={medio("745509989670f0506316c4b851cc0d93")} controls playsInline preload="metadata" style={{ position: "absolute", inset: "0", width: "100%", height: "100%", objectFit: "contain", background: "#000" }} />
+          <VideoProtegido id="e05c281fd87cf8b2cd954bee93278691" poster={medio("745509989670f0506316c4b851cc0d93")} controls playsInline preload="metadata" style={{ position: "absolute", inset: "0", width: "100%", height: "100%", objectFit: "contain", background: "#000" }} />
         </div>
         <main style={{ flex: "1", padding: "20px 20px 32px", display: "flex", flexDirection: "column", gap: "22px" }}>
           <aside aria-label="Plan Esencial" style={{ display: "flex", flexDirection: "column", gap: "12px", background: "#F6E6E3", border: "1px solid #F8CCD7", borderRadius: "18px", padding: "18px" }}>

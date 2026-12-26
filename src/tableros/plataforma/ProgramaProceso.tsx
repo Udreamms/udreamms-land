@@ -1,5 +1,6 @@
 "use client";
 
+import VideoProtegido from "@/ui2027/portal/VideoProtegido";
 import { rutaClase, useProgreso } from "@/ui2027/portal/progreso";
 import { ENLACES, enlace } from "@/config/enlaces";
 import { Nombre, Inicial } from "@/ui2027/portal/Sesion";
@@ -213,7 +214,7 @@ export default function ProgramaProceso() {
             </>)}
             {v.heroOn && (<>
               <div style={{ position: "relative", width: "100%", aspectRatio: "16 / 9", maxHeight: "82vh", background: "#000" }}>
-                <video src={medio("2027308ac066b85235c0833055e2fcf7")} poster={medio("9cf39f948ef8eec459d3923e5936cdbc")} controls autoPlay playsInline preload="auto" aria-label="Bienvenida al programa Proceso migratorio, con Uli" style={{ position: "absolute", inset: "0", width: "100%", height: "100%", objectFit: "contain", background: "#000" }} />
+                <VideoProtegido id="2027308ac066b85235c0833055e2fcf7" poster={medio("9cf39f948ef8eec459d3923e5936cdbc")} controls autoPlay playsInline preload="auto" aria-label="Bienvenida al programa Proceso migratorio, con Uli" style={{ position: "absolute", inset: "0", width: "100%", height: "100%", objectFit: "contain", background: "#000" }} />
                 <button onClick={v.closeHero} aria-label="Cerrar video" style={{ position: "absolute", top: "18px", right: "18px", width: "44px", height: "44px", borderRadius: "50%", border: "none", cursor: "pointer", background: "rgba(20,8,11,0.7)", display: "flex", alignItems: "center", justifyContent: "center" }}>
                   <svg viewBox="0 0 24 24" aria-hidden="true" style={{ width: "18px", height: "18px" }} fill="none" stroke="#FBF6F4" strokeWidth="2.2" strokeLinecap="round">
                     <path d="M6 6l12 12M18 6L6 18" />

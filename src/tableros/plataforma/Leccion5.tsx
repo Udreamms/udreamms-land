@@ -1,5 +1,6 @@
 "use client";
 
+import VideoProtegido from "@/ui2027/portal/VideoProtegido";
 import { rutaClase, useProgreso } from "@/ui2027/portal/progreso";
 import { Inicial } from "@/ui2027/portal/Sesion";
 import { medio } from "@/config/medios";
@@ -42,7 +43,7 @@ export default function Leccion5() {
         <div style={{ maxWidth: "1360px", margin: "0 auto", padding: "32px 40px 72px", display: "flex", flexWrap: "wrap", gap: "32px", alignItems: "flex-start" }}>
           <main style={{ flex: "999 1 640px", minWidth: "0", display: "flex", flexDirection: "column", gap: "26px" }}>
             <div style={{ position: "relative", aspectRatio: "16 / 9", borderRadius: "24px", overflow: "hidden", background: "#000" }}>
-              <video src={medio("aa68ac8bb445582cfef05df44c15fc83")} poster={medio("12a7b7311cdf25354e6b9731327247ce")} controls playsInline preload="metadata" style={{ position: "absolute", inset: "0", width: "100%", height: "100%", objectFit: "contain", background: "#000" }} />
+              <VideoProtegido id="aa68ac8bb445582cfef05df44c15fc83" poster={medio("12a7b7311cdf25354e6b9731327247ce")} controls playsInline preload="metadata" style={{ position: "absolute", inset: "0", width: "100%", height: "100%", objectFit: "contain", background: "#000" }} />
             </div>
             <div style={{ display: "flex", flexWrap: "wrap", alignItems: "flex-start", justifyContent: "space-between", gap: "20px" }}>
               <div style={{ display: "flex", flexDirection: "column", gap: "8px", maxWidth: "640px" }}>
