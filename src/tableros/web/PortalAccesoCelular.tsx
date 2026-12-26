@@ -4,7 +4,7 @@ import AvisoFlotante from "@/ui2027/AvisoFlotante";
 import { DCLogic, css, useDC } from "@/ui2027/dc";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import { avisar, camposDe, crearCuenta, destinoTrasEntrar, entrar, mensajeError, recuperarClave } from "@/ui2027/cuenta";
+import { avisar, camposDe, crearCuenta, destinoTrasEntrar, entrar, mensajeError } from "@/ui2027/cuenta";
 import "./PortalAccesoCelular.css";
 
 // Lógica copiada del tablero.
@@ -51,7 +51,7 @@ export default function PortalAccesoCelular() {
           const campo = tablero?.querySelector<HTMLInputElement>('input[type="email"]');
           if (campo && !campo.value) campo.value = correo;
         }, 50);
-        setAviso("Este correo ya tiene una cuenta. Entra con tu contraseña. Si no la recuerdas, toca «¿Olvidaste tu contraseña?» y te mandamos un correo para crear una nueva.");
+        setAviso("Este correo ya tiene una cuenta. Entra con tu contraseña. Si no la recuerdas, toca «¿Olvidaste tu contraseña?».");
         return;
       }
       avisar(c.correo, mensajeError(e));
@@ -60,22 +60,10 @@ export default function PortalAccesoCelular() {
   const alCrear = (e: React.MouseEvent<HTMLElement>) =>
     ejecutar(e.currentTarget, (c) => crearCuenta(c.nombre?.value || "", c.correo!.value, c.clave!.value));
   const alEntrar = (e: React.MouseEvent<HTMLElement>) => ejecutar(e.currentTarget, (c) => entrar(c.correo!.value, c.clave!.value));
-  async function alRecuperar(e: React.MouseEvent<HTMLElement>) {
+  function alRecuperar(e: React.MouseEvent<HTMLElement>) {
     e.preventDefault();
-    const c = camposDe(e.currentTarget);
-    if (!c.correo || !c.correo.value.trim()) {
-      setAviso("Escribe tu correo arriba y vuelve a tocar «¿Olvidaste tu contraseña?».");
-      c.correo?.focus();
-      return;
-    }
-    if (!c.correo.reportValidity()) return;
-    try {
-      await recuperarClave(c.correo.value);
-      setAviso(`Listo. Si ${c.correo.value.trim()} tiene una cuenta, te llega un correo para crear una nueva contraseña. Llega de noreply@udreamms-platform-1.firebaseapp.com; si no lo ves en unos minutos, revisa spam o promociones.`);
-    } catch (err) {
-      console.error("recuperarClave", (err as any)?.code, (err as any)?.message);
-      setAviso(mensajeError(err));
-    }
+    const correo = camposDe(e.currentTarget).correo?.value.trim() || "";
+    router.push(`/recuperar-clave${correo ? `?correo=${encodeURIComponent(correo)}` : ""}`);
   }
   const v: any = useDC(Logica);
   // Enlaces viejos como /login?mode=login abren directo "Iniciar sesión".
@@ -216,7 +204,7 @@ export default function PortalAccesoCelular() {
                   <input type="password" placeholder="Tu contraseña" required autoComplete="current-password" style={{ height: "52px", border: "1.5px solid #EBD9D6", borderRadius: "12px", padding: "0 14px", fontSize: "16px", fontFamily: "inherit", background: "#FFFFFF", color: "#2A1418" }} />
                 </label>
                 {" "}
-                <a href={"#"} onClick={alRecuperar} style={{ alignSelf: "flex-end", fontSize: "14px", fontWeight: "600", textDecoration: "none" }}>
+                <a href={"/recuperar-clave"} onClick={alRecuperar} style={{ alignSelf: "flex-end", fontSize: "14px", fontWeight: "600", textDecoration: "none" }}>
                   ¿Olvidaste tu contraseña?
                 </a>
                 {" "}
