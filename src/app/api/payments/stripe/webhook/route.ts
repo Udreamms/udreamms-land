@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { getStripeClient, resolveItemIdsFromCheckoutSessionAsync } from '@/backend/payments/stripe';
+import { getStripeClient, resolveItemIdsFromCheckoutSessionAsync, stripeWebhookSecret } from '@/backend/payments/stripe';
 import { unlockPurchasesByEmail } from '@/backend/payments/unlock-purchase';
 import { PRODUCT_CATALOG } from '@/lib/payments/product-catalog';
 
@@ -7,7 +7,7 @@ export const runtime = 'nodejs';
 
 export async function POST(request: NextRequest) {
   const stripe = getStripeClient();
-  const webhookSecret = process.env.STRIPE_WEBHOOK_SECRET;
+  const webhookSecret = stripeWebhookSecret();
 
   if (!stripe || !webhookSecret) {
     return NextResponse.json({ error: 'Stripe webhook is not configured' }, { status: 503 });

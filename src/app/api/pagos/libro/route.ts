@@ -7,7 +7,7 @@ import { getProductEntry } from "@/lib/payments/product-catalog";
  * Crea una sesión de Stripe Checkout; el webhook de siempre (/api/payments/stripe/webhook)
  * lee item_ids y desbloquea purchased_libro_estudiante y purchased_simulaciones_libro.
  * Si quien compra aún no tiene cuenta, queda en pendingPurchases y se aplica al crearla con el mismo correo.
- * Solo funciona con NEXT_PUBLIC_PAGOS_LIBRO=1 y STRIPE_SECRET_KEY en el servidor.
+ * Solo funciona con NEXT_PUBLIC_PAGOS_LIBRO=1 y la clave de Stripe (en vista previa, STRIPE_SECRET_KEY_PRUEBA con sk_test_).
  */
 export async function POST(req: NextRequest) {
   if (process.env.NEXT_PUBLIC_PAGOS_LIBRO !== "1") {

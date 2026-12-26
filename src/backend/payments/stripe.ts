@@ -7,8 +7,25 @@ import {
 
 let stripeClient: Stripe | null = null;
 
+/**
+ * En producción (VERCEL_ENV=production) se usan STRIPE_SECRET_KEY y STRIPE_WEBHOOK_SECRET de siempre.
+ * En la vista previa y en local solo se usan STRIPE_SECRET_KEY_PRUEBA y STRIPE_WEBHOOK_SECRET_PRUEBA,
+ * y la clave tiene que ser de modo de prueba (sk_test_). Si falta, Stripe queda apagado: nunca se cobra de verdad fuera de producción.
+ */
+const PRODUCCION = process.env.VERCEL_ENV === 'production';
+
+export function stripeSecretKey(): string | null {
+  if (PRODUCCION) return process.env.STRIPE_SECRET_KEY || null;
+  const k = process.env.STRIPE_SECRET_KEY_PRUEBA || '';
+  return k.startsWith('sk_test_') ? k : null;
+}
+
+export function stripeWebhookSecret(): string | null {
+  return (PRODUCCION ? process.env.STRIPE_WEBHOOK_SECRET : process.env.STRIPE_WEBHOOK_SECRET_PRUEBA) || null;
+}
+
 export function getStripeClient() {
-  const secretKey = process.env.STRIPE_SECRET_KEY;
+  const secretKey = stripeSecretKey();
   if (!secretKey) {
     return null;
   }
