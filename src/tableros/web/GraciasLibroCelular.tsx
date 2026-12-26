@@ -121,7 +121,7 @@ export default function GraciasLibroCelular() {
                 </span>
                 {" "}
                 <span style={{ fontSize: "15px", lineHeight: "1.6", color: "#5A4448" }}>
-                  Ahí tienes tu libro siempre a mano y sigues tu proceso etapa por etapa. Siempre sabrás qué sigue.
+                  Ahí tienes tu libro siempre a mano, con sus videos y tu plan de 30 días.
                 </span>
                 <a href={"/crear-cuenta"} style={{ alignSelf: "stretch", display: "flex", alignItems: "center", justifyContent: "center", height: "52px", padding: "0 26px", borderRadius: "999px", background: "#4A111D", color: "#FBF6F4", textDecoration: "none", fontWeight: "600", fontSize: "16px", marginTop: "6px" }}>
                   Crear mi cuenta
