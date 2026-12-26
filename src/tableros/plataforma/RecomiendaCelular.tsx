@@ -244,7 +244,7 @@ export default function RecomiendaCelular() {
                   </span>
                 </span>
                 <span style={{ display: "flex", flexDirection: "column", alignItems: "flex-end", gap: "4px" }}>
-                  <span style={{ fontFamily: "Inter, Helvetica, sans-serif", fontSize: "11px", fontWeight: "600", background: a.estado === "Compró" ? "#E7F1EA" : "#FFF4DF", color: a.estado === "Compró" ? "#2E6B45" : "#8A5A00", borderRadius: "999px", padding: "3px 9px" }}>
+                  <span style={{ fontFamily: "Inter, Helvetica, sans-serif", fontSize: "11px", fontWeight: "600", background: (a.estado === "Disponible" || a.estado === "Pagado") ? "#E7F1EA" : "#FFF4DF", color: (a.estado === "Disponible" || a.estado === "Pagado") ? "#2E6B45" : "#8A5A00", borderRadius: "999px", padding: "3px 9px" }}>
                     {a.estado}
                   </span>
                   <span style={{ fontFamily: "Inter, Helvetica, sans-serif", fontSize: "14px", fontWeight: "600", color: "#4A111D" }}>

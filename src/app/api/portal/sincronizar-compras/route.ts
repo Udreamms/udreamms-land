@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { sesionDe } from "@/backend/portal/acceso";
 import { db } from "@/backend/firebase/admin";
 import { getStripeClient, resolveItemIdsFromCheckoutSessionAsync } from "@/backend/payments/stripe";
+import { registrarCompraAfiliado } from "@/backend/afiliados/comisiones";
 import { PURCHASE_FIELD_BY_ITEM, unlockPurchasesByUserId } from "@/backend/payments/unlock-purchase";
 
 export const runtime = "nodejs";
@@ -23,7 +24,19 @@ export async function POST(req: NextRequest) {
     const aplicados = new Set<string>();
     for (const sesion of lista.data) {
       if (sesion.payment_status !== "paid") continue;
-      const items = (await resolveItemIdsFromCheckoutSessionAsync(sesion)).filter(
+      const todos = await resolveItemIdsFromCheckoutSessionAsync(sesion);
+      // Comisión de afiliado (no se duplica si el webhook ya la registró).
+      await registrarCompraAfiliado({
+        stripeSession: sesion.id,
+        paymentIntent: typeof sesion.payment_intent === "string" ? sesion.payment_intent : undefined,
+        userId: s.uid,
+        email: s.email,
+        itemIds: todos,
+        codigoEnPago: sesion.metadata?.referido,
+        fecha: sesion.created * 1000,
+        prueba: !sesion.livemode,
+      }).catch((e) => console.error("[Sincronizar compras] afiliado", e?.message || e));
+      const items = todos.filter(
         (i) => PURCHASE_FIELD_BY_ITEM[i] && !perfil[PURCHASE_FIELD_BY_ITEM[i]] && !aplicados.has(i),
       );
       if (!items.length) continue;

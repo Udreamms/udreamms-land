@@ -10,7 +10,7 @@ export type Amigo = { nombre: string; donde: string; estado: string; ganas: numb
 type Datos = {
   codigo: string;
   amigos: Amigo[];
-  resumen: { invitados: number; enProceso: number; compraron: number; ganado: number; disponible: number; hazloTu: number };
+  resumen: { invitados: number; enProceso: number; compraron: number; ganado: number; enEspera?: number; disponible: number; pagado?: number; hazloTu: number };
 };
 
 const VACIO: Datos = { codigo: "", amigos: [], resumen: { invitados: 0, enProceso: 0, compraron: 0, ganado: 0, disponible: 0, hazloTu: 0 } };
@@ -33,7 +33,7 @@ export function useRecomienda() {
     return () => { vivo = false; };
   }, [usuario, demo]);
 
-  const enlaceVisible = datos.codigo ? `udreamms.com/?ref=${datos.codigo}` : "udreamms.com/?ref=…";
+  const enlaceVisible = datos.codigo ? `udreamms.com/r/${datos.codigo.toLowerCase()}` : "udreamms.com/r/…";
   const enlaceCompleto = `https://${enlaceVisible}`;
   const mensaje = `Estoy usando Udreamms para mi visa de estudiante. Con mi enlace tienes descuento: $10 en el programa Hazlo tú o $50 en los planes Esencial y Llegada: ${enlaceCompleto}`;
 
@@ -55,11 +55,23 @@ export function useRecomienda() {
   };
 
   const pedirPago = (e: React.MouseEvent) => {
-    if (!metodo || datos.resumen.disponible <= 0) {
+    if (!metodo || datos.resumen.disponible <= 0 || demo || !usuario) {
       e.preventDefault();
       return;
     }
-    // Se pide por WhatsApp al equipo (el pago lo hace el equipo, por PayPal o transferencia).
+    // La solicitud queda en el panel del equipo y además se avisa por WhatsApp.
+    // El pago lo hace el equipo, por PayPal o transferencia: aquí no se envía dinero.
+    usuario
+      .getIdToken()
+      .then((t) =>
+        fetch("/api/portal/recomienda", {
+          method: "POST",
+          headers: { Authorization: `Bearer ${t}`, "Content-Type": "application/json" },
+          body: JSON.stringify({ metodo }),
+          keepalive: true,
+        }),
+      )
+      .catch(() => {});
   };
   const enlacePago = `${ENLACES.whatsapp}?text=${encodeURIComponent(
     `Hola, quiero cobrar mis ganancias de Recomienda y gana ($${datos.resumen.disponible}). Código: ${datos.codigo}. Método: ${metodo}.`,
