@@ -6,6 +6,9 @@ import { ENLACES, enlace } from "@/config/enlaces";
 import { medio } from "@/config/medios";
 import "./GraciasLibro.css";
 
+/** Mientras el correo al comprador no esté activo (NEXT_PUBLIC_CORREO_LIBRO=1), la página no dice que ya se envió. */
+const CORREO_LIBRO = process.env.NEXT_PUBLIC_CORREO_LIBRO === "1";
+
 export default function GraciasLibro() {
   return (
     <div className="dc-GraciasLibro">
@@ -39,7 +42,7 @@ export default function GraciasLibro() {
               </em>
             </h1>
             <p style={{ margin: "0", fontSize: "19px", lineHeight: "1.55", color: "#F6E6E3" }}>
-              Te enviamos tu libro y tu plan de 30 días imprimible a tu correo. También puedes descargarlos aquí ahora mismo.
+              {CORREO_LIBRO ? "Te enviamos tu libro y tu plan de 30 días imprimible a tu correo. También puedes descargarlos aquí ahora mismo." : "Puedes descargar tu libro y tu plan de 30 días imprimible aquí ahora mismo."}
             </p>
           </div>
         </section>

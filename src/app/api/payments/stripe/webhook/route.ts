@@ -58,6 +58,17 @@ export async function POST(request: NextRequest) {
       } else if (!userId) {
         console.warn(`[Stripe Webhook] Could not unlock: email=${email}, itemIds=${JSON.stringify(itemIds)}`);
       }
+
+      // Libro 2027: correo con el enlace para crear la cuenta o entrar y abrir Mi libro digital.
+      if (email && itemIds.includes('libro-2027')) {
+        const { enviarCorreoLibro } = await import('@/backend/correo/libro');
+        await enviarCorreoLibro({
+          para: email,
+          origen: request.nextUrl.origin,
+          idPago: session.id,
+          conSimulaciones: itemIds.includes('simulaciones-libro'),
+        });
+      }
     }
 
     return NextResponse.json({ received: true });
