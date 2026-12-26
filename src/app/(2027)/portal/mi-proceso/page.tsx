@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import ConBarra from "@/ui2027/portal/ConBarra";
 import MiProcesoVivo from "@/tableros/plataforma/MiProcesoVivo";
+import MiProceso from "@/tableros/plataforma/MiProceso";
+import PuertaPlan from "@/ui2027/portal/PuertaPlan";
 
 export const metadata: Metadata = { title: "Mi proceso · Udreamms", robots: { index: false } };
 
@@ -12,7 +14,9 @@ export const metadata: Metadata = { title: "Mi proceso · Udreamms", robots: { i
 export default function Pagina() {
   return (
     <ConBarra activa="proceso">
-      <MiProcesoVivo />
+      <PuertaPlan seccion="proceso" vistaPrevia={<MiProceso />}>
+        <MiProcesoVivo />
+      </PuertaPlan>
     </ConBarra>
   );
 }

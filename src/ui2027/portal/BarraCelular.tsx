@@ -1,5 +1,6 @@
 "use client";
 
+import SiguienteNivelPronto from "@/ui2027/portal/SiguienteNivelPronto";
 import { rutaVisible } from "@/config/interruptores";
 import { Inicial } from "@/ui2027/portal/Sesion";
 
@@ -51,14 +52,14 @@ export function BarraCelular({ activa }: { activa: Seccion }) {
             </svg>
             Programas
           </a>
-          {rutaVisible("/portal/siguiente-nivel") && (
+          {rutaVisible("/portal/siguiente-nivel") ? (
             <a href={"/portal/siguiente-nivel"} aria-label="Siguiente nivel" aria-current={activa === "siguiente" ? "page" : undefined} style={{ flex: "1", display: "flex", flexDirection: "column", alignItems: "center", gap: "4px", padding: "10px 2px 8px", color: activa === "siguiente" ? "#F8CCD7" : "rgba(251,246,244,0.65)", fontFamily: "Inter, Helvetica, sans-serif", fontSize: "10px", fontWeight: activa === "siguiente" ? "700" : "500", textAlign: "center", lineHeight: "1.1" }}>
               <svg viewBox="0 0 24 24" aria-hidden="true" style={{ width: "22px", height: "22px" }} fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5 6.7 19.4l1.2-6L3.4 9.3l6-.7z" />
               </svg>
               Siguiente nivel
             </a>
-          )}
+          ) : <SiguienteNivelPronto style={{ flex: "1", display: "flex", flexDirection: "column", alignItems: "center", gap: "4px", padding: "10px 2px 8px", color: activa === "siguiente" ? "#F8CCD7" : "rgba(251,246,244,0.65)", fontFamily: "Inter, Helvetica, sans-serif", fontSize: "10px", fontWeight: activa === "siguiente" ? "700" : "500", textAlign: "center", lineHeight: "1.1" }} />}
         </nav>
   );
 }

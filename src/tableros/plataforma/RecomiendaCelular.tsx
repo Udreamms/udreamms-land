@@ -1,5 +1,6 @@
 "use client";
 
+import SiguienteNivelPronto from "@/ui2027/portal/SiguienteNivelPronto";
 import { Inicial } from "@/ui2027/portal/Sesion";
 import { rutaVisible } from "@/config/interruptores";
 import { dinero, useRecomienda } from "@/ui2027/portal/recomienda";
@@ -361,14 +362,14 @@ export default function RecomiendaCelular() {
             </svg>
             Programas
           </a>
-          {rutaVisible("/portal/siguiente-nivel") && (
+          {rutaVisible("/portal/siguiente-nivel") ? (
             <a href={"/portal/siguiente-nivel"} aria-label="Siguiente nivel" style={{ flex: "1", display: "flex", flexDirection: "column", alignItems: "center", gap: "4px", padding: "10px 2px 8px", color: "rgba(251,246,244,0.65)", fontFamily: "Inter, Helvetica, sans-serif", fontSize: "10px", fontWeight: "500", textAlign: "center", lineHeight: "1.1" }}>
               <svg viewBox="0 0 24 24" aria-hidden="true" style={{ width: "22px", height: "22px" }} fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5 6.7 19.4l1.2-6L3.4 9.3l6-.7z" />
               </svg>
               Siguiente nivel
             </a>
-          )}
+          ) : <SiguienteNivelPronto style={{ flex: "1", display: "flex", flexDirection: "column", alignItems: "center", gap: "4px", padding: "10px 2px 8px", color: "rgba(251,246,244,0.65)", fontFamily: "Inter, Helvetica, sans-serif", fontSize: "10px", fontWeight: "500", textAlign: "center", lineHeight: "1.1" }} />}
         </nav>
       </div>
     </div>

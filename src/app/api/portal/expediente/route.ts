@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { admin, db } from "@/backend/firebase/admin";
+import { accesoDe } from "@/backend/portal/acceso";
 
 /**
  * Expediente del estudiante para la plataforma 2027 (Mi proceso).
@@ -57,6 +58,7 @@ export async function GET(req: NextRequest) {
   const s = await sesion(req);
   if (!s) return NextResponse.json({ error: "Sin sesión" }, { status: 401 });
   if (!db) return NextResponse.json({ error: "Sin base de datos" }, { status: 503 });
+  if (!(await accesoDe(s.uid, s.email)).proceso) return NextResponse.json({ error: "Tu plan no incluye Mi proceso" }, { status: 403 });
   const persona = limpiaPersona(new URL(req.url).searchParams.get("persona"));
 
   const [snap, porCorreo] = await Promise.all([
@@ -74,6 +76,7 @@ export async function POST(req: NextRequest) {
   const s = await sesion(req);
   if (!s) return NextResponse.json({ error: "Sin sesión" }, { status: 401 });
   if (!db) return NextResponse.json({ error: "Sin base de datos" }, { status: 503 });
+  if (!(await accesoDe(s.uid, s.email)).proceso) return NextResponse.json({ error: "Tu plan no incluye Mi proceso" }, { status: 403 });
 
   const body = await req.json().catch(() => null);
   if (!body || typeof body !== "object") return NextResponse.json({ error: "Petición inválida" }, { status: 400 });

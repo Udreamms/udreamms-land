@@ -1,19 +1,9 @@
 "use client";
 
-import { useEffect, type ReactNode } from "react";
-import { useRouter } from "next/navigation";
-import { useSesion } from "./Sesion";
-import { tieneLibro } from "./accesoLibro";
+import type { ReactNode } from "react";
+import PuertaPlan from "./PuertaPlan";
 
-/** Muestra Mi libro digital solo a quien lo compró; a los demás los lleva a la página del libro. */
+/** Mi libro digital: solo para quien compró el libro (o Hazlo tú). Los demás ven el aviso para comprarlo. */
 export default function AccesoLibro({ children }: { children: ReactNode }) {
-  const { perfil, demo } = useSesion();
-  const router = useRouter();
-  const permitido = demo || tieneLibro(perfil);
-  const cargado = demo || perfil !== null;
-  useEffect(() => {
-    if (cargado && !permitido) router.replace("/libro");
-  }, [cargado, permitido, router]);
-  if (!cargado || !permitido) return null;
-  return <>{children}</>;
+  return <PuertaPlan seccion="libro">{children}</PuertaPlan>;
 }
