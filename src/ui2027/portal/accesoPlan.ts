@@ -4,7 +4,7 @@ import { tienePrograma } from "./accesoVideos";
 /**
  * Qué abre cada plan en el portal (lo mismo se revisa en el servidor).
  *  - Prepárate (libro): Mi libro digital.
- *  - Hazlo tú: Mi proceso, Mis programas (Proceso de visa) y Mi libro digital.
+ *  - Hazlo tú: Mi proceso y Mis programas (Proceso de visa). Es otro producto: no incluye el libro.
  *  - Esencial y Llegada: Mi proceso y Mis programas.
  * Los estudiantes de la plataforma anterior conservan Mi proceso: planes viejos,
  * trámites comprados sueltos, o un expediente que ya existe (eso lo revisa el servidor).

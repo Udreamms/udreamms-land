@@ -1,4 +1,4 @@
-/** Quién puede abrir Mi libro digital: quien compró el libro (Prepárate) o el plan Hazlo tú, que lo trae de regalo. */
+/** Quién puede abrir Mi libro digital (PDF, plan de 30 días y videos del libro): solo quien compró el libro. Hazlo tú es otro producto y no lo incluye. */
 export function tieneLibro(perfil: Record<string, any> | null | undefined): boolean {
-  return Boolean(perfil?.purchased_libro_estudiante || perfil?.purchased_plan_hazlo_tu);
+  return Boolean(perfil?.purchased_libro_estudiante);
 }
