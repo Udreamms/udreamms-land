@@ -59,6 +59,22 @@ export async function POST(request: NextRequest) {
         console.warn(`[Stripe Webhook] Could not unlock: email=${email}, itemIds=${JSON.stringify(itemIds)}`);
       }
 
+      // Afiliados: si la compra llegó con un enlace, queda la comisión "en espera". Nunca corta el webhook.
+      try {
+        const { registrarCompraAfiliado } = await import('@/backend/afiliados/comisiones');
+        await registrarCompraAfiliado({
+          stripeSession: session.id,
+          paymentIntent: typeof session.payment_intent === 'string' ? session.payment_intent : undefined,
+          userId,
+          email,
+          itemIds,
+          codigoEnPago: session.metadata?.referido,
+          fecha: session.created * 1000,
+        });
+      } catch (e) {
+        console.error('[Stripe Webhook] Afiliados:', e);
+      }
+
       // Libro 2027: correo con el enlace para crear la cuenta o entrar y abrir Mi libro digital.
       if (email && itemIds.includes('libro-2027')) {
         const { enviarCorreoLibro } = await import('@/backend/correo/libro');
@@ -68,6 +84,20 @@ export async function POST(request: NextRequest) {
           idPago: session.id,
           conSimulaciones: itemIds.includes('simulaciones-libro'),
         });
+      }
+    }
+
+    // Afiliados: un reembolso total cancela la comisión (o la deja "a descontar" si ya se pagó). Nunca corta el webhook.
+    if (event.type === 'charge.refunded') {
+      try {
+        const charge = event.data.object;
+        const { registrarReembolsoAfiliado } = await import('@/backend/afiliados/comisiones');
+        await registrarReembolsoAfiliado({
+          paymentIntent: typeof charge.payment_intent === 'string' ? charge.payment_intent : undefined,
+          total: Boolean(charge.refunded),
+        });
+      } catch (e) {
+        console.error('[Stripe Webhook] Afiliados (reembolso):', e);
       }
     }
 
