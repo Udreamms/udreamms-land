@@ -1,5 +1,7 @@
 "use client";
 
+import VideoConPortada from "@/ui2027/VideoConPortada";
+import { VIDEO_LIBRO, urlVideoPublico } from "@/config/medios";
 import RedesSociales from "@/ui2027/RedesSociales";
 import { BotonLibro, CasillaSimulaciones } from "@/ui2027/CompraLibro";
 import { medio } from "@/config/medios";
@@ -44,21 +46,21 @@ export default function Libro() {
               El proceso de la visa F-1 paso a paso, con los enlaces oficiales de cada trámite y un plan de 30 días imprimible de regalo. Para que avances a tu ritmo, sin perderte.
             </p>
             <div style={{ width: "100%", marginTop: "18px" }}>
-              <div style={{ position: "relative", width: "100%", aspectRatio: "16 / 9", borderRadius: "28px", overflow: "hidden", background: "linear-gradient(135deg, #4A111D 0%, #6A1E2D 100%)", display: "flex", alignItems: "center", justifyContent: "center", boxShadow: "0 24px 60px rgba(74,17,29,0.18)" }}>
+              <VideoConPortada src={urlVideoPublico(VIDEO_LIBRO.video)} portada={VIDEO_LIBRO.portada} titulo="Mira el libro por dentro" style={{ position: "relative", width: "100%", aspectRatio: "16 / 9", borderRadius: "28px", overflow: "hidden", background: "linear-gradient(135deg, #4A111D 0%, #6A1E2D 100%)", display: "flex", alignItems: "center", justifyContent: "center", boxShadow: "0 24px 60px rgba(74,17,29,0.18)" }}>
                 <div data-picture-slot style={{ position: "absolute", inset: "0" }}></div>
-                <span style={{ position: "absolute", top: "16px", left: "16px", display: "inline-flex", alignItems: "center", gap: "6px", background: "#FFFFFF", color: "#2A1418", fontSize: "12px", fontWeight: "600", padding: "6px 10px", borderRadius: "999px" }}>
-                  <span style={{ width: "7px", height: "7px", borderRadius: "50%", background: "#F8CCD7" }}></span>
+                <span style={{ zIndex: 1, pointerEvents: "none", position: "absolute", top: "16px", left: "16px", display: "inline-flex", alignItems: "center", gap: "6px", background: "#FFFFFF", color: "#2A1418", fontSize: "12px", fontWeight: "600", padding: "6px 10px", borderRadius: "999px" }}>
+                  <span style={{ zIndex: 1, pointerEvents: "none", width: "7px", height: "7px", borderRadius: "50%", background: "#F8CCD7" }}></span>
                   Video de Uli
                 </span>
-                <div style={{ position: "relative", width: "76px", height: "76px", borderRadius: "50%", background: "rgba(255,255,255,0.95)", display: "flex", alignItems: "center", justifyContent: "center", boxShadow: "0 10px 30px rgba(10,2,4,0.35)" }}>
+                <div style={{ zIndex: 1, pointerEvents: "none", position: "relative", width: "76px", height: "76px", borderRadius: "50%", background: "rgba(255,255,255,0.95)", display: "flex", alignItems: "center", justifyContent: "center", boxShadow: "0 10px 30px rgba(10,2,4,0.35)" }}>
                   <svg width="22" height="22" viewBox="0 0 24 24" fill="#4A111D" aria-hidden="true">
                     <path d="M8 5l11 7-11 7z" />
                   </svg>
                 </div>
-                <span style={{ position: "absolute", left: "20px", right: "20px", bottom: "16px", textAlign: "left", color: "#FBF6F4", fontSize: "16px", fontWeight: "600" }}>
+                <span style={{ zIndex: 1, pointerEvents: "none", background: "rgba(74,17,29,0.9)", padding: "6px 12px", borderRadius: "999px", position: "absolute", left: "20px", bottom: "16px", textAlign: "left", color: "#FBF6F4", fontSize: "16px", fontWeight: "600" }}>
                   Mira el libro por dentro
                 </span>
-              </div>
+              </VideoConPortada>
             </div>
             <div style={{ marginTop: "22px", display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "center", gap: "28px", background: "#FFFFFF", border: "1px solid #EBD9D6", borderRadius: "24px", padding: "20px 28px 20px 20px", boxShadow: "0 16px 40px rgba(74,17,29,0.08)" }}>
               {" "}
