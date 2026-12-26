@@ -3,7 +3,8 @@
 import { ENLACES, enlace } from "@/config/enlaces";
 import { medio } from "@/config/medios";
 import VideoYouTube from "@/ui2027/VideoYouTube";
-import { TESTIMONIOS, VIDEO_DIRECTORES } from "@/config/videos";
+import { HistoriasEscritorio } from "@/ui2027/HistoriasReales";
+import { VIDEO_DIRECTORES } from "@/config/videos";
 import "./HomeReferido.css";
 import FormularioV6 from "./FormularioV6";
 
@@ -890,80 +891,7 @@ export default function HomeReferido() {
                 </em>
               </h2>
             </div>
-            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: "24px" }}>
-              <div style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
-                <div style={{ aspectRatio: "9 / 14", borderRadius: "22px", background: "#6A1E2D", position: "relative", overflow: "hidden", display: "flex", alignItems: "center", justifyContent: "center" }}>
-                  <VideoYouTube id={TESTIMONIOS[0]} titulo="Historia de un estudiante de Udreamms" />
-                  <div style={{ position: "relative", zIndex: "1", width: "64px", height: "64px", borderRadius: "50%", background: "rgba(255,255,255,0.95)", display: "flex", alignItems: "center", justifyContent: "center" }}>
-                    <svg width="22" height="22" viewBox="0 0 24 24" fill="#2A1418" aria-hidden="true">
-                      <path d="M8 5l11 7-11 7z" />
-                    </svg>
-                  </div>
-                  {" "}
-                  <span style={{ position: "absolute", top: "16px", left: "16px", background: "#FFFFFF", color: "#2A1418", fontSize: "12px", fontWeight: "600", padding: "6px 10px", borderRadius: "999px", display: "inline-flex", alignItems: "center", gap: "6px" }}>
-                    <span style={{ width: "7px", height: "7px", borderRadius: "50%", background: "#F8CCD7" }}></span>
-                    Visa aprobada
-                  </span>
-                  {" "}
-                </div>
-                <div style={{ display: "flex", flexDirection: "column", gap: "4px" }}>
-                  <span style={{ fontFamily: "'Cormorant Garamond', Georgia, serif", fontStyle: "italic", fontWeight: "500", fontSize: "22px", lineHeight: "1.25", color: "#FBF6F4" }}>
-                    “Siempre estuve tranquilo.”
-                  </span>
-                  <span style={{ fontSize: "14px", color: "#F1DFD1" }}>
-                    Diego, Colombia · Hoy estudia en Utah
-                  </span>
-                </div>
-              </div>
-              <div style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
-                <div style={{ aspectRatio: "9 / 14", borderRadius: "22px", background: "#6A1E2D", position: "relative", overflow: "hidden", display: "flex", alignItems: "center", justifyContent: "center" }}>
-                  <VideoYouTube id={TESTIMONIOS[1]} titulo="Historia de un estudiante de Udreamms" />
-                  <div style={{ position: "relative", zIndex: "1", width: "64px", height: "64px", borderRadius: "50%", background: "rgba(255,255,255,0.95)", display: "flex", alignItems: "center", justifyContent: "center" }}>
-                    <svg width="22" height="22" viewBox="0 0 24 24" fill="#2A1418" aria-hidden="true">
-                      <path d="M8 5l11 7-11 7z" />
-                    </svg>
-                  </div>
-                  {" "}
-                  <span style={{ position: "absolute", top: "16px", left: "16px", background: "#FFFFFF", color: "#2A1418", fontSize: "12px", fontWeight: "600", padding: "6px 10px", borderRadius: "999px", display: "inline-flex", alignItems: "center", gap: "6px" }}>
-                    <span style={{ width: "7px", height: "7px", borderRadius: "50%", background: "#F8CCD7" }}></span>
-                    Visa aprobada
-                  </span>
-                  {" "}
-                </div>
-                <div style={{ display: "flex", flexDirection: "column", gap: "4px" }}>
-                  <span style={{ fontFamily: "'Cormorant Garamond', Georgia, serif", fontStyle: "italic", fontWeight: "500", fontSize: "22px", lineHeight: "1.25", color: "#FBF6F4" }}>
-                    “Gracias a ustedes pude sacar mi visa.”
-                  </span>
-                  <span style={{ fontSize: "14px", color: "#F1DFD1" }}>
-                    Nicole, Ecuador · Hoy estudia en New Jersey
-                  </span>
-                </div>
-              </div>
-              <div style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
-                <div style={{ aspectRatio: "9 / 14", borderRadius: "22px", background: "#6A1E2D", position: "relative", overflow: "hidden", display: "flex", alignItems: "center", justifyContent: "center" }}>
-                  <VideoYouTube id={TESTIMONIOS[2]} titulo="Historia de un estudiante de Udreamms" />
-                  <div style={{ position: "relative", zIndex: "1", width: "64px", height: "64px", borderRadius: "50%", background: "rgba(255,255,255,0.95)", display: "flex", alignItems: "center", justifyContent: "center" }}>
-                    <svg width="22" height="22" viewBox="0 0 24 24" fill="#2A1418" aria-hidden="true">
-                      <path d="M8 5l11 7-11 7z" />
-                    </svg>
-                  </div>
-                  {" "}
-                  <span style={{ position: "absolute", top: "16px", left: "16px", background: "#FFFFFF", color: "#2A1418", fontSize: "12px", fontWeight: "600", padding: "6px 10px", borderRadius: "999px", display: "inline-flex", alignItems: "center", gap: "6px" }}>
-                    <span style={{ width: "7px", height: "7px", borderRadius: "50%", background: "#F8CCD7" }}></span>
-                    Visa aprobada
-                  </span>
-                  {" "}
-                </div>
-                <div style={{ display: "flex", flexDirection: "column", gap: "4px" }}>
-                  <span style={{ fontFamily: "'Cormorant Garamond', Georgia, serif", fontStyle: "italic", fontWeight: "500", fontSize: "22px", lineHeight: "1.25", color: "#FBF6F4" }}>
-                    “Estuvieron al pendiente incluso después de mi entrevista.”
-                  </span>
-                  <span style={{ fontSize: "14px", color: "#F1DFD1" }}>
-                    Noelia · Hoy estudia en Utah
-                  </span>
-                </div>
-              </div>
-            </div>
+            <HistoriasEscritorio />
             {" "}
             <a href={"#entrevista"} id="entrevista" style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "28px", background: "#FFFFFF", border: "none", borderRadius: "24px", padding: "16px", textDecoration: "none", color: "#2A1418" }}>
               <div style={{ flex: "0 1 360px", width: "100%", aspectRatio: "16 / 9", borderRadius: "16px", background: "#6A1E2D", position: "relative", overflow: "hidden", display: "flex", alignItems: "center", justifyContent: "center" }}>

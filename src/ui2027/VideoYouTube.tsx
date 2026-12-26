@@ -7,7 +7,7 @@ import { useState } from "react";
  * lo reproduce ahí mismo. Lo que el tablero pone encima (botón de play, etiquetas) se mantiene
  * hasta que empieza el video.
  */
-export default function VideoYouTube({ id, desde = 0, titulo }: { id: string; desde?: number; titulo: string }) {
+export default function VideoYouTube({ id, desde = 0, titulo, foto }: { id: string; desde?: number; titulo: string; foto?: string }) {
   const [activo, setActivo] = useState(false);
   const cubre: React.CSSProperties = { position: "absolute", inset: 0, width: "100%", height: "100%", border: 0 };
 
@@ -26,7 +26,7 @@ export default function VideoYouTube({ id, desde = 0, titulo }: { id: string; de
   }
   return (
     <>
-      <img src={`https://i.ytimg.com/vi/${id}/hqdefault.jpg`} alt="" loading="lazy" style={{ ...cubre, objectFit: "cover" }} />
+      <img src={foto || `https://i.ytimg.com/vi/${id}/hqdefault.jpg`} alt="" loading="lazy" style={{ ...cubre, objectFit: "cover" }} />
       <button
         type="button"
         aria-label={`Ver video: ${titulo}`}
