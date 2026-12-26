@@ -6,6 +6,8 @@ export const dynamic = "force-dynamic";
 
 /** Estado de las conexiones del servidor, sin mostrar ninguna clave. Sirve para comprobar las variables de Vercel. */
 export async function GET() {
+  // Solo en la vista previa: en producción no se muestra.
+  if (process.env.VERCEL_ENV === "production") return NextResponse.json({ error: "No encontrado" }, { status: 404 });
   const k = stripeSecretKey() || "";
   return NextResponse.json(
     {

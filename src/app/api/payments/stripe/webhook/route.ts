@@ -40,6 +40,13 @@ export async function POST(request: NextRequest) {
       const itemIds = await resolveItemIdsFromCheckoutSessionAsync(session);
       const userId = session.metadata?.user_id || '';
 
+      // Vista previa: solo se aplican compras de prueba a los correos de PRUEBA_CORREOS (nunca a cuentas de clientes).
+      const { compraPermitida } = await import('@/backend/payments/pruebas');
+      if (!compraPermitida(email)) {
+        console.warn(`[Stripe Webhook] Vista previa: compra de ${email || 'sin correo'} no aplicada (no está en PRUEBA_CORREOS)`);
+        return NextResponse.json({ received: true, aplicada: false });
+      }
+
       console.log(`[Stripe Webhook] Received checkout.session.completed: userId=${userId}, email=${email}, session=${session.id}, items=${itemIds.join(',')}`);
 
       if (userId && itemIds.length > 0) {

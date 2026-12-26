@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { sesionDe } from "@/backend/portal/acceso";
+import { compraPermitida } from "@/backend/payments/pruebas";
 import { db } from "@/backend/firebase/admin";
 import { getStripeClient, resolveItemIdsFromCheckoutSessionAsync } from "@/backend/payments/stripe";
 import { registrarCompraAfiliado } from "@/backend/afiliados/comisiones";
@@ -17,7 +18,7 @@ export async function POST(req: NextRequest) {
   const s = await sesionDe(req);
   if (!s?.email) return NextResponse.json({ error: "Sin sesión" }, { status: 401 });
   const stripe = getStripeClient();
-  if (!stripe) return NextResponse.json({ aplicados: [] });
+  if (!stripe || !compraPermitida(s.email)) return NextResponse.json({ aplicados: [] });
   try {
     const lista = await stripe.checkout.sessions.list({ customer_details: { email: s.email }, status: "complete", limit: 20 });
     const perfil = (await db?.collection("users").doc(s.uid).get())?.data() || {};
