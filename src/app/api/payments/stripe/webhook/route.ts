@@ -70,6 +70,7 @@ export async function POST(request: NextRequest) {
           itemIds,
           codigoEnPago: session.metadata?.referido,
           fecha: session.created * 1000,
+          prueba: !session.livemode,
         });
       } catch (e) {
         console.error('[Stripe Webhook] Afiliados:', e);
@@ -95,6 +96,7 @@ export async function POST(request: NextRequest) {
         await registrarReembolsoAfiliado({
           paymentIntent: typeof charge.payment_intent === 'string' ? charge.payment_intent : undefined,
           total: Boolean(charge.refunded),
+          prueba: !charge.livemode,
         });
       } catch (e) {
         console.error('[Stripe Webhook] Afiliados (reembolso):', e);

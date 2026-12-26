@@ -34,6 +34,7 @@ export async function POST(req: NextRequest) {
         itemIds: todos,
         codigoEnPago: sesion.metadata?.referido,
         fecha: sesion.created * 1000,
+        prueba: !sesion.livemode,
       }).catch((e) => console.error("[Sincronizar compras] afiliado", e?.message || e));
       const items = todos.filter(
         (i) => PURCHASE_FIELD_BY_ITEM[i] && !perfil[PURCHASE_FIELD_BY_ITEM[i]] && !aplicados.has(i),

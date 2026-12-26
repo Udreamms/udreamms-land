@@ -19,6 +19,14 @@ import { PURCHASE_FIELD_BY_ITEM } from "@/backend/payments/unlock-purchase";
 
 export const DIAS_ESPERA = 7;
 
+/**
+ * Firestore es el mismo para udreamms.com y la vista previa. Para que las ventas de prueba no se mezclen con las reales,
+ * fuera de producción (y para todo pago de prueba de Stripe) se usan las mismas colecciones con "_prueba" al final.
+ */
+export const enPrueba = () => process.env.VERCEL_ENV !== "production";
+type Coleccion = "comisiones" | "afiliados" | "pagos_afiliados" | "solicitudes_pago_afiliados";
+export const COL = (nombre: Coleccion, prueba = enPrueba()) => (prueba ? `${nombre}_prueba` : nombre);
+
 /** Lo que gana quien recomienda, por plan comprado (campo purchased_* que abre la compra). El libro no da comisión. */
 export const REGLAS: { campo: string; clave: "hazlo_tu" | "esencial" | "llegada"; plan: string; monto: number }[] = [
   { campo: "purchased_plan_llegada", clave: "llegada", plan: "Plan Llegada", monto: 50 },
@@ -90,7 +98,10 @@ export async function registrarCompraAfiliado(p: {
   codigoEnPago?: string;
   /** Fecha del pago (ms); por defecto, ahora. */
   fecha?: number;
+  /** true si es un pago de prueba de Stripe (livemode false). */
+  prueba?: boolean;
 }): Promise<Comision | null> {
+  const prueba = p.prueba ?? enPrueba();
   if (!db || !p.stripeSession) return null;
   const campos = new Set(p.itemIds.map((i) => PURCHASE_FIELD_BY_ITEM[i] || i));
   const regla = REGLAS.find((r) => campos.has(r.campo));
@@ -108,7 +119,7 @@ export async function registrarCompraAfiliado(p: {
   if (afiliadoUid === comprador?.uid) return null;
   if (email && String(afiliado.email || "").toLowerCase() === email) return null;
 
-  const control = (await db.collection("afiliados").doc(afiliadoUid).get()).data() || {};
+  const control = (await db.collection(COL("afiliados", prueba)).doc(afiliadoUid).get()).data() || {};
   if (control.pausado) return null;
   // Un socio puede tener otro monto (comisión especial, la pone el equipo).
   const especial = control.comisionEspecial?.[regla.clave];
@@ -133,7 +144,7 @@ export async function registrarCompraAfiliado(p: {
     ...(p.paymentIntent ? { paymentIntent: p.paymentIntent } : {}),
   };
   try {
-    await db.collection("comisiones").doc(id).create(c);
+    await db.collection(COL("comisiones", prueba)).doc(id).create(c);
   } catch {
     return null; // ya estaba registrada
   }
@@ -145,15 +156,16 @@ export async function registrarCompraAfiliado(p: {
  * Si la comisión no se había pagado, se cancela. Si ya se pagó, se crea un ajuste "a descontar" del próximo pago.
  * Un reembolso parcial no cambia nada solo: lo decide el equipo con un ajuste.
  */
-export async function registrarReembolsoAfiliado(p: { paymentIntent?: string; stripeSession?: string; total: boolean }) {
+export async function registrarReembolsoAfiliado(p: { paymentIntent?: string; stripeSession?: string; total: boolean; prueba?: boolean }) {
   if (!db || !p.total) return null;
+  const prueba = p.prueba ?? enPrueba();
   let doc: FirebaseFirestore.DocumentSnapshot | null = null;
   if (p.stripeSession) {
-    const d = await db.collection("comisiones").doc(`venta_${p.stripeSession}`).get();
+    const d = await db.collection(COL("comisiones", prueba)).doc(`venta_${p.stripeSession}`).get();
     if (d.exists) doc = d;
   }
   if (!doc && p.paymentIntent) {
-    const q = await db.collection("comisiones").where("paymentIntent", "==", p.paymentIntent).limit(1).get();
+    const q = await db.collection(COL("comisiones", prueba)).where("paymentIntent", "==", p.paymentIntent).limit(1).get();
     if (!q.empty) doc = q.docs[0];
   }
   if (!doc) return null;
@@ -162,7 +174,7 @@ export async function registrarReembolsoAfiliado(p: { paymentIntent?: string; st
   const ahora = iso();
   if (c.estado === "pagada") {
     await doc.ref.update({ reembolsadaEn: ahora });
-    await db.collection("comisiones").doc(`descuento_${doc.id}`).set({
+    await db.collection(COL("comisiones", prueba)).doc(`descuento_${doc.id}`).set({
       id: `descuento_${doc.id}`,
       tipo: "ajuste",
       afiliadoUid: c.afiliadoUid,
@@ -196,8 +208,8 @@ export function resumir(lista: Comision[], ahora = Date.now()) {
   return r;
 }
 
-export async function comisionesDe(afiliadoUid: string): Promise<Comision[]> {
+export async function comisionesDe(afiliadoUid: string, prueba = enPrueba()): Promise<Comision[]> {
   if (!db) return [];
-  const q = await db.collection("comisiones").where("afiliadoUid", "==", afiliadoUid).limit(500).get();
+  const q = await db.collection(COL("comisiones", prueba)).where("afiliadoUid", "==", afiliadoUid).limit(500).get();
   return q.docs.map((d) => d.data() as Comision).sort((a, b) => b.creadaEn.localeCompare(a.creadaEn));
 }

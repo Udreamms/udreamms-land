@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { admin, db } from "@/backend/firebase/admin";
 import { sesionDe } from "@/backend/portal/acceso";
-import { comisionesDe, estadoVisible, resumir, type EstadoVisible } from "@/backend/afiliados/comisiones";
+import { COL, comisionesDe, estadoVisible, resumir, type EstadoVisible } from "@/backend/afiliados/comisiones";
 
 /**
  * Recomienda y gana (plataforma 2027).
@@ -104,15 +104,15 @@ export async function POST(req: NextRequest) {
   const r = resumir(await comisionesDe(s.uid));
   if (r.disponible <= 0) return NextResponse.json({ error: "Aún no tienes dinero disponible" }, { status: 400 });
   const abiertas = await db
-    .collection("solicitudes_pago_afiliados")
+    .collection(COL("solicitudes_pago_afiliados"))
     .where("afiliadoUid", "==", s.uid)
     .where("estado", "==", "pendiente")
     .limit(1)
     .get();
   const ahora = new Date().toISOString();
   const solicitud = { afiliadoUid: s.uid, email: s.email, monto: r.disponible, metodo, datos, estado: "pendiente", creadaEn: ahora };
-  if (abiertas.empty) await db.collection("solicitudes_pago_afiliados").add(solicitud);
+  if (abiertas.empty) await db.collection(COL("solicitudes_pago_afiliados")).add(solicitud);
   else await abiertas.docs[0].ref.update({ monto: r.disponible, metodo, datos, actualizadaEn: ahora });
-  await db.collection("afiliados").doc(s.uid).set({ metodoPago: metodo, datosPago: datos }, { merge: true });
+  await db.collection(COL("afiliados")).doc(s.uid).set({ metodoPago: metodo, datosPago: datos }, { merge: true });
   return NextResponse.json({ ok: true, monto: r.disponible });
 }

@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { db } from "@/backend/firebase/admin";
 import { esEquipo, quienDe } from "@/backend/staff/autorizar";
-import { comisionesDe, estadoVisible, resumir, type Comision } from "@/backend/afiliados/comisiones";
+import { COL, comisionesDe, estadoVisible, resumir, type Comision } from "@/backend/afiliados/comisiones";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -30,9 +30,9 @@ export async function GET(req: NextRequest) {
 
   const [codigos, comisiones, controles, solicitudes, invitados] = await Promise.all([
     db.collection("referral_codes").limit(5000).get(),
-    db.collection("comisiones").limit(10000).get(),
-    db.collection("afiliados").limit(5000).get(),
-    db.collection("solicitudes_pago_afiliados").where("estado", "==", "pendiente").limit(1000).get(),
+    db.collection(COL("comisiones")).limit(10000).get(),
+    db.collection(COL("afiliados")).limit(5000).get(),
+    db.collection(COL("solicitudes_pago_afiliados")).where("estado", "==", "pendiente").limit(1000).get(),
     db.collection("users").where("referredBy", ">=", "").limit(10000).select("referredBy").get(),
   ]);
 
@@ -101,11 +101,11 @@ async function detalle(uid: string) {
   const base = db!;
   const [u, c, comisiones, pagos, solicitudes, historial] = await Promise.all([
     base.collection("users").doc(uid).get(),
-    base.collection("afiliados").doc(uid).get(),
+    base.collection(COL("afiliados")).doc(uid).get(),
     comisionesDe(uid),
-    base.collection("pagos_afiliados").where("afiliadoUid", "==", uid).limit(200).get(),
-    base.collection("solicitudes_pago_afiliados").where("afiliadoUid", "==", uid).limit(200).get(),
-    base.collection("afiliados").doc(uid).collection("historial").limit(200).get(),
+    base.collection(COL("pagos_afiliados")).where("afiliadoUid", "==", uid).limit(200).get(),
+    base.collection(COL("solicitudes_pago_afiliados")).where("afiliadoUid", "==", uid).limit(200).get(),
+    base.collection(COL("afiliados")).doc(uid).collection("historial").limit(200).get(),
   ]);
   const user = u.data() || {};
   const ahora = Date.now();
@@ -135,7 +135,7 @@ export async function POST(req: NextRequest) {
   if (!uid) return NextResponse.json({ error: "Falta uid" }, { status: 400 });
   const quien = quienDe(req);
   const ahora = new Date().toISOString();
-  const ref = base.collection("afiliados").doc(uid);
+  const ref = base.collection(COL("afiliados")).doc(uid);
   const anotar = (accion: string, detalle: Record<string, unknown>) =>
     ref.collection("historial").add({ accion, ...detalle, hechoPor: quien, fecha: ahora });
 
@@ -145,11 +145,11 @@ export async function POST(req: NextRequest) {
       const referencia = String(body.referencia || "").slice(0, 120);
       if (!metodo) return NextResponse.json({ error: "Falta el método" }, { status: 400 });
       const resultado = await base.runTransaction(async (tx) => {
-        const q = await tx.get(base.collection("comisiones").where("afiliadoUid", "==", uid).where("estado", "==", "en_espera"));
+        const q = await tx.get(base.collection(COL("comisiones")).where("afiliadoUid", "==", uid).where("estado", "==", "en_espera"));
         const listas = q.docs.filter((d) => estadoVisible(d.data() as Comision) === "disponible");
         const monto = listas.reduce((t, d) => t + Number(d.get("monto") || 0), 0);
         if (monto <= 0) return { monto: 0, pagoId: "" };
-        const pago = base.collection("pagos_afiliados").doc();
+        const pago = base.collection(COL("pagos_afiliados")).doc();
         tx.set(pago, {
           afiliadoUid: uid,
           monto,
@@ -165,7 +165,7 @@ export async function POST(req: NextRequest) {
         return { monto, pagoId: pago.id };
       });
       if (!resultado.monto) return NextResponse.json({ error: "No hay nada disponible para pagar" }, { status: 400 });
-      const abiertas = await base.collection("solicitudes_pago_afiliados").where("afiliadoUid", "==", uid).where("estado", "==", "pendiente").get();
+      const abiertas = await base.collection(COL("solicitudes_pago_afiliados")).where("afiliadoUid", "==", uid).where("estado", "==", "pendiente").get();
       await Promise.all(abiertas.docs.map((d) => d.ref.update({ estado: "atendida", pagoId: resultado.pagoId, atendidaEn: ahora })));
       await anotar("pagar", { monto: resultado.monto, metodo, referencia, pagoId: resultado.pagoId });
       return NextResponse.json({ ok: true, ...resultado });
@@ -181,7 +181,7 @@ export async function POST(req: NextRequest) {
       const nota = String(body.nota || "").slice(0, 300);
       if (!Number.isFinite(monto) || monto === 0 || !nota) return NextResponse.json({ error: "Falta el monto o la nota" }, { status: 400 });
       const user = (await base.collection("users").doc(uid).get()).data() || {};
-      const doc = base.collection("comisiones").doc();
+      const doc = base.collection(COL("comisiones")).doc();
       await doc.set({
         id: doc.id,
         tipo: "ajuste",
