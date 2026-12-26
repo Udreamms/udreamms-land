@@ -1,5 +1,6 @@
 "use client";
 
+import { DirectoresCelular } from "@/ui2027/BloqueHistorias";
 import { ENLACES, enlace } from "@/config/enlaces";
 import { medio } from "@/config/medios";
 import { HistoriasCelular } from "@/ui2027/HistoriasReales";
@@ -226,6 +227,7 @@ export default function HomeReferidoCelular() {
           <p style={{ margin: "0", fontSize: "13px", color: "#F1DFD1" }}>
             Desliza para ver más →
           </p>
+          <DirectoresCelular />
           <div style={{ paddingRight: "20px" }}>
             <a href={"#evaluacion"} style={{ display: "flex", alignItems: "center", justifyContent: "center", height: "54px", borderRadius: "999px", background: "#F8CCD7", color: "#4A111D", fontSize: "16px", fontWeight: "600", textDecoration: "none" }}>
               Agenda tu asesoría gratis

@@ -1,5 +1,6 @@
 "use client";
 
+import { SeccionHistoriasEscritorio } from "@/ui2027/BloqueHistorias";
 import { Fragment } from "react";
 import { medio } from "@/config/medios";
 import { DCLogic, css, useDC } from "@/ui2027/dc";
@@ -429,6 +430,7 @@ export default function Visa() {
             </div>
           </div>
         </section>
+        <SeccionHistoriasEscritorio agendar="/#evaluacion" />
         <section id="ingles" style={{ background: "#FFFFFF", padding: "112px 24px" }}>
           <div style={{ maxWidth: "1240px", margin: "0 auto", display: "flex", flexWrap: "wrap", gap: "64px", alignItems: "center" }}>
             <div style={{ flex: "1 1 460px", display: "flex", flexDirection: "column", gap: "20px" }}>

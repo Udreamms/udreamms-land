@@ -1,5 +1,6 @@
 "use client";
 
+import { SeccionHistoriasCelular } from "@/ui2027/BloqueHistorias";
 import { Fragment } from "react";
 import { medio } from "@/config/medios";
 import { DCLogic, css, useDC } from "@/ui2027/dc";
@@ -380,6 +381,7 @@ export default function VisaCelular() {
             Crea tu cuenta en el portal
           </a>
         </section>
+        <SeccionHistoriasCelular agendar="/#evaluacion" />
         <section id="ingles" style={{ background: "#FFFFFF", padding: "48px 20px", display: "flex", flexDirection: "column", gap: "16px" }}>
           <p style={{ margin: "0", fontSize: "12px", fontWeight: "600", letterSpacing: "1.3px", textTransform: "uppercase" }}>
             Inglés online
