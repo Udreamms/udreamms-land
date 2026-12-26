@@ -8,7 +8,11 @@
  * La lista se armó a partir de los tableros de los dos lienzos.
  */
 
-const BASE_VIDEOS = (process.env.NEXT_PUBLIC_MEDIOS_VIDEOS || "/medios").replace(/\/$/, "");
+/** Videos: en desarrollo salen de public/medios; publicados, de Firebase Storage (carpeta medios-2027, lectura pública).
+ *  NEXT_PUBLIC_MEDIOS_VIDEOS cambia el origen si hace falta. */
+const FIREBASE_VIDEOS = "https://firebasestorage.googleapis.com/v0/b/udreamms-platform-1.firebasestorage.app/o/medios-2027%2F";
+const BASE_VIDEOS = (process.env.NEXT_PUBLIC_MEDIOS_VIDEOS || (process.env.NODE_ENV === "development" ? "/medios" : "firebase")).replace(/\/$/, "");
+const urlVideo = (id: string) => (BASE_VIDEOS === "firebase" ? `${FIREBASE_VIDEOS}${id}.mp4?alt=media` : `${BASE_VIDEOS}/${id}.mp4`);
 
 type Medio = { tipo: "video" | "imagen" | "pdf"; tableros: string[] };
 
@@ -211,7 +215,7 @@ export const MEDIOS: Record<string, Medio> = {
 
 export function medio(id: string): string {
   const m = MEDIOS[id];
-  if (m?.tipo === "video") return `${BASE_VIDEOS}/${id}.mp4`;
+  if (m?.tipo === "video") return urlVideo(id);
   if (m?.tipo === "pdf") return `/medios/${id}.pdf`;
   return `/medios/${id}.jpg`;
 }
