@@ -132,12 +132,20 @@ export default function LibroDigital() {
               </p>
             </div>
             {" "}
+            <span style={{ display: "inline-flex", flexWrap: "wrap", gap: "10px" }}>
             <DescargarLibro style={{ display: "inline-flex", alignItems: "center", gap: "10px", fontFamily: "Inter, Helvetica, sans-serif", fontSize: "16px", fontWeight: "600", color: "#FBF6F4", background: "#4A111D", borderRadius: "999px", padding: "14px 22px" }}>
               <svg viewBox="0 0 24 24" aria-hidden="true" style={{ width: "18px", height: "18px" }} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M12 4v11M7 10l5 5 5-5M5 20h14" />
               </svg>
               Descargar PDF
             </DescargarLibro>
+            <DescargarLibro archivo="plan" style={{ display: "inline-flex", alignItems: "center", gap: "10px", fontFamily: "Inter, Helvetica, sans-serif", fontSize: "16px", fontWeight: "600", color: "#4A111D", background: "transparent", boxShadow: "inset 0 0 0 1.5px #4A111D", borderRadius: "999px", padding: "14px 22px" }}>
+              <svg viewBox="0 0 24 24" aria-hidden="true" style={{ width: "18px", height: "18px" }} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M12 4v11M7 10l5 5 5-5M5 20h14" />
+              </svg>
+              Descargar plan de 30 días
+            </DescargarLibro>
+            </span>
             {" "}
           </div>
           <div style={{ display: "flex", flexDirection: "column", gap: "28px", maxWidth: "760px", width: "100%", margin: "0 auto" }}>

@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { readFile } from "fs/promises";
 import path from "path";
 import { getStripeClient } from "@/backend/payments/stripe";
+import { ARCHIVOS } from "@/backend/libro/archivos";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -18,11 +19,12 @@ export async function GET(req: NextRequest) {
   } catch {
     return NextResponse.json({ error: "Pago no encontrado" }, { status: 403 });
   }
-  const pdf = await readFile(path.join(process.cwd(), "privado", "libro-visa-de-estudiante.pdf"));
+  const a = ARCHIVOS[req.nextUrl.searchParams.get("archivo") === "plan" ? "plan" : "libro"];
+  const pdf = await readFile(path.join(process.cwd(), "privado", a.ruta));
   return new NextResponse(new Uint8Array(pdf), {
     headers: {
       "Content-Type": "application/pdf",
-      "Content-Disposition": 'attachment; filename="Udreamms-libro-visa-de-estudiante.pdf"',
+      "Content-Disposition": `attachment; filename="${a.nombre}"`,
       "Cache-Control": "private, no-store",
     },
   });

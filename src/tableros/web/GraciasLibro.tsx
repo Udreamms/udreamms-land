@@ -94,9 +94,9 @@ export default function GraciasLibro() {
                     Qué hacer cada semana, una lista para marcar cada trámite y los errores que debes evitar.
                   </span>
                   {" "}
-                  <a href={enlace(ENLACES.descargaLibro, "#descarga")} style={{ alignSelf: "flex-start", display: "flex", alignItems: "center", justifyContent: "center", gap: "8px", height: "50px", padding: "0 22px", borderRadius: "999px", background: "#4A111D", color: "#FBF6F4", textDecoration: "none", fontWeight: "600", fontSize: "15px", marginTop: "4px" }}>
+                  <DescargaTrasPago archivo="plan" style={{ alignSelf: "flex-start", display: "flex", alignItems: "center", justifyContent: "center", gap: "8px", height: "50px", padding: "0 22px", borderRadius: "999px", background: "#4A111D", color: "#FBF6F4", textDecoration: "none", fontWeight: "600", fontSize: "15px", marginTop: "4px" }}>
                     Descargar mi plan de 30 días
-                  </a>
+                  </DescargaTrasPago>
                   {" "}
                 </div>
               </div>
