@@ -76,6 +76,12 @@ export async function POST(request: NextRequest) {
         console.error('[Stripe Webhook] Afiliados:', e);
       }
 
+      // Hazlo tú 2027: correo con el enlace para entrar al portal.
+      if (email && itemIds.includes('plan-hazlo-tu')) {
+        const { enviarCorreoHazloTu } = await import('@/backend/correo/hazloTu');
+        await enviarCorreoHazloTu({ para: email, origen: request.nextUrl.origin, idPago: session.id });
+      }
+
       // Libro 2027: correo con el enlace para crear la cuenta o entrar y abrir Mi libro digital.
       if (email && itemIds.includes('libro-2027')) {
         const { enviarCorreoLibro } = await import('@/backend/correo/libro');

@@ -187,6 +187,13 @@ export const PRODUCT_CATALOG: Record<string, ProductCatalogEntry> = {
     cryptoPriceUsd: null,
     stripePaymentLink: null,
   },
+  // Rediseño 2027: Hazlo tú ($47; $37 con enlace de referido). Trae el libro digital de regalo.
+  'plan-hazlo-tu': {
+    name: 'Hazlo tú: todo el proceso de tu visa F-1 en video',
+    cardPriceUsd: 47,
+    cryptoPriceUsd: null,
+    stripePaymentLink: null,
+  },
   'curso-turista': {
     name: 'Master class express - Visa de Turista B-2',
     cardPriceUsd: 99.99,

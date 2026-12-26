@@ -1,5 +1,6 @@
 "use client";
 
+import BotonHazloTu from "@/ui2027/BotonHazloTu";
 import RedesSociales from "@/ui2027/RedesSociales";
 import { DirectoresCelular } from "@/ui2027/BloqueHistorias";
 import { ENLACES, enlace } from "@/config/enlaces";
@@ -478,9 +479,9 @@ export default function HomeReferidoCelular() {
                 {" el libro digital, plan de 30 días imprimible."}
               </div>
               {" "}
-              <a href={enlace(ENLACES.stripeHazloTu, "#planes")} style={{ marginTop: "auto", display: "flex", alignItems: "center", justifyContent: "center", height: "52px", borderRadius: "999px", background: "#F8CCD7", color: "#4A111D", textDecoration: "none", fontWeight: "600", fontSize: "16px" }}>
+              <BotonHazloTu href={enlace(ENLACES.stripeHazloTu, "#planes")} style={{ marginTop: "auto", display: "flex", alignItems: "center", justifyContent: "center", height: "52px", borderRadius: "999px", background: "#F8CCD7", color: "#4A111D", textDecoration: "none", fontWeight: "600", fontSize: "16px" }}>
                 Empieza hoy →
-              </a>
+              </BotonHazloTu>
               {" "}
             </div>
             <div style={{ flex: "0 0 280px", boxSizing: "border-box", background: "#FBF6F4", color: "#2A1418", border: "1px solid #EBD9D6", borderRadius: "20px", padding: "22px", display: "flex", flexDirection: "column", gap: "12px" }}>

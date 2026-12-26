@@ -27,6 +27,8 @@ export const PURCHASE_FIELD_BY_ITEM: Record<string, string> = {
   'libro-estudiante': 'purchased_libro_estudiante',
   'libro-2027': 'purchased_libro_estudiante',
   'simulaciones-libro': 'purchased_simulaciones_libro',
+  'plan-hazlo-tu': 'purchased_plan_hazlo_tu',
+  'purchased_plan_hazlo_tu': 'purchased_plan_hazlo_tu',
   'purchased_simulaciones_libro': 'purchased_simulaciones_libro',
   'recursos-estudiante': 'purchased_recursos_estudiante',
   'curso-turista': 'purchased_curso_turista',

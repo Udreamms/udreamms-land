@@ -1,5 +1,6 @@
 "use client";
 
+import BotonHazloTu from "@/ui2027/BotonHazloTu";
 import RedesSociales from "@/ui2027/RedesSociales";
 import { ENLACES as ENLACES_REDES } from "@/config/enlaces";
 import { ENLACES, enlace } from "@/config/enlaces";
@@ -648,12 +649,12 @@ export default function HomeReferido() {
                   </span>
                 </div>
                 {" "}
-                <a href={enlace(ENLACES.stripeHazloTu, "#planes")} style={{ marginTop: "auto", display: "flex", alignItems: "center", justifyContent: "center", gap: "10px", height: "56px", borderRadius: "999px", background: "#F8CCD7", color: "#4A111D", textDecoration: "none", fontWeight: "600", fontSize: "17px" }}>
+                <BotonHazloTu href={enlace(ENLACES.stripeHazloTu, "#planes")} style={{ marginTop: "auto", display: "flex", alignItems: "center", justifyContent: "center", gap: "10px", height: "56px", borderRadius: "999px", background: "#F8CCD7", color: "#4A111D", textDecoration: "none", fontWeight: "600", fontSize: "17px" }}>
                   Empieza hoy
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4A111D" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                     <path d="M5 12h14M13 6l6 6-6 6" />
                   </svg>
-                </a>
+                </BotonHazloTu>
                 <span style={{ alignSelf: "center", fontSize: "13px", color: "#F6E6E3" }}>
                   Pago seguro · Acceso inmediato
                 </span>
