@@ -3,10 +3,11 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { useSesion } from "./Sesion";
 import { accesoPorPerfil, type Acceso } from "./accesoPlan";
+import { Felicidades, useMarcarVisa } from "./VisaAprobada";
 
 type Seccion = keyof Acceso;
 
-const TEXTOS: Record<Seccion, { titulo: string; texto: string; boton: string; enlace: string }> = {
+const TEXTOS: Record<Seccion, { titulo: string; texto: string; boton: string; enlace: string; marcaVisa?: boolean }> = {
   proceso: {
     titulo: "Mi proceso no está en tu plan",
     texto: "Con el plan Esencial, un agente de Udreamms hace el trámite contigo y tú sigues cada etapa desde aquí.",
@@ -24,6 +25,19 @@ const TEXTOS: Record<Seccion, { titulo: string; texto: string; boton: string; en
     texto: "Compra el libro y tenlo aquí, con los videos de cada capítulo y el plan de 30 días imprimible. Si ya lo compraste, entra con el mismo correo de tu compra.",
     boton: "Comprar el libro · $9.99",
     enlace: "/libro#comprar",
+  },
+  vida: {
+    titulo: "Vida de estudiante se abre con tu visa aprobada",
+    texto: "Cuéntanos y abre gratis el comienzo de Vida de estudiante.",
+    boton: "¡Me aprobaron la visa!",
+    enlace: "",
+    marcaVisa: true,
+  },
+  vidaCompleta: {
+    titulo: "Esta lección es del plan Llegada",
+    texto: "Con Llegada te ayudamos con tu vivienda, tu banco y tu licencia, y tienes mentoría 1 a 1 tu primer mes.",
+    boton: "Conocer el plan Llegada",
+    enlace: "/#planes",
   },
 };
 
@@ -43,6 +57,7 @@ export default function PuertaPlan({ seccion, children, vistaPrevia }: { seccion
   }, [demo]);
   const porPerfil = (demo && !verBloqueo) || (perfil !== null && accesoPorPerfil(perfil)[seccion]);
   const [servidor, setServidor] = useState<"revisando" | "si" | "no">("revisando");
+  const visa = useMarcarVisa();
 
   useEffect(() => {
     if (demo || porPerfil || perfil === null || !usuario) return;
@@ -66,6 +81,13 @@ export default function PuertaPlan({ seccion, children, vistaPrevia }: { seccion
     };
   }, [demo, porPerfil, perfil, usuario, seccion]);
 
+  if (visa.estado === "listo")
+    return (
+      <>
+        {children}
+        <Felicidades irAVida={false} alCerrar={visa.cerrar} />
+      </>
+    );
   if (porPerfil || servidor === "si") return <>{children}</>;
   if (!verBloqueo && (perfil === null || servidor === "revisando"))
     return <div style={{ minHeight: "100vh", background: "#FBF6F4" }} aria-busy="true" />;
@@ -83,7 +105,14 @@ export default function PuertaPlan({ seccion, children, vistaPrevia }: { seccion
           </div>
           <h2 id="puerta-plan-titulo" style={{ margin: 0, fontFamily: "Jost, Helvetica, sans-serif", fontWeight: 500, fontSize: "28px", lineHeight: 1.15 }}>{t.titulo}</h2>
           <p style={{ margin: 0, fontSize: "15px", lineHeight: 1.55, color: "#5A4448" }}>{t.texto}</p>
-          <a href={t.enlace} style={{ height: "54px", borderRadius: "999px", background: "#4A111D", color: "#FBF6F4", fontSize: "16px", fontWeight: 600, display: "flex", alignItems: "center", justifyContent: "center", textDecoration: "none" }}>{t.boton}</a>
+          {t.marcaVisa ? (
+            <button type="button" onClick={visa.marcar} disabled={visa.estado === "enviando"} style={{ height: "54px", border: "none", borderRadius: "999px", background: "#4A111D", color: "#FBF6F4", fontSize: "16px", fontWeight: 600, fontFamily: "inherit", cursor: "pointer", opacity: visa.estado === "enviando" ? 0.7 : 1 }}>
+              {t.boton}
+            </button>
+          ) : (
+            <a href={t.enlace} style={{ height: "54px", borderRadius: "999px", background: "#4A111D", color: "#FBF6F4", fontSize: "16px", fontWeight: 600, display: "flex", alignItems: "center", justifyContent: "center", textDecoration: "none" }}>{t.boton}</a>
+          )}
+          {visa.estado === "error" && <p style={{ margin: 0, fontSize: "14px", color: "#A0182F" }}>No pudimos completar esto. Inténtalo de nuevo.</p>}
           <a href="/portal" style={{ fontSize: "14px", fontWeight: 600, color: "#4A111D", textDecoration: "none", textAlign: "center" }}>Volver al inicio</a>
         </div>
       </div>

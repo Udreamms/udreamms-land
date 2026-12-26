@@ -16,7 +16,7 @@ export async function sesionDe(req: NextRequest): Promise<{ uid: string; email: 
 
 /** Lo que el plan del estudiante le abre. Mi proceso sigue abierto si ya tenía un expediente. */
 export async function accesoDe(uid: string, email: string): Promise<Acceso> {
-  if (!db) return { proceso: false, programa: false, libro: false };
+  if (!db) return { proceso: false, programa: false, libro: false, vida: false, vidaCompleta: false };
   const perfil = (await db.collection("users").doc(uid).get()).data();
   const acceso = accesoPorPerfil(perfil);
   if (!acceso.proceso && email) {

@@ -1,5 +1,6 @@
 "use client";
 
+import BotonVisaAprobada from "@/ui2027/portal/BotonVisaAprobada";
 import { rutaClase, useProgreso } from "@/ui2027/portal/progreso";
 import { Nombre, Inicial } from "@/ui2027/portal/Sesion";
 import { medio } from "@/config/medios";
@@ -227,6 +228,7 @@ export default function Main() {
               </div>
             </>)}
           </section>
+          <BotonVisaAprobada />
           <section style={{ display: "flex", flexDirection: "column", gap: "20px" }}>
             <h2 style={{ margin: "0", fontSize: "26px", fontWeight: "500" }}>
               Mis programas

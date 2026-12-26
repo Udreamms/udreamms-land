@@ -25,8 +25,28 @@ export function tieneMiProceso(perfil: Record<string, any> | null | undefined): 
   return CAMPOS_PROCESO.some((c) => Boolean(perfil?.[c]));
 }
 
-export type Acceso = { proceso: boolean; programa: boolean; libro: boolean };
+/**
+ * Vida en Estados Unidos (decidido por la persona, 2026-12-26):
+ *  - Al marcar "¡Me aprobaron la visa!" se abre gratis el comienzo: Bienvenida y las 6 de "Cuida tu estatus".
+ *  - Las lecciones 1 a 8 (licencia, banco, crédito, ITIN, impuestos, vivienda, transporte, vida diaria) son del plan Llegada.
+ *  - Esencial recibe solo la parte gratis.
+ */
+export function tieneVidaCompleta(perfil: Record<string, any> | null | undefined): boolean {
+  return Boolean(perfil?.purchased_plan_llegada || perfil?.purchased_plan_allinclusive);
+}
+
+export function tieneVidaInicio(perfil: Record<string, any> | null | undefined): boolean {
+  return Boolean(perfil?.visaAprobada) || tieneVidaCompleta(perfil);
+}
+
+export type Acceso = { proceso: boolean; programa: boolean; libro: boolean; vida: boolean; vidaCompleta: boolean };
 
 export function accesoPorPerfil(perfil: Record<string, any> | null | undefined): Acceso {
-  return { proceso: tieneMiProceso(perfil), programa: tienePrograma(perfil), libro: tieneLibro(perfil) };
+  return {
+    proceso: tieneMiProceso(perfil),
+    programa: tienePrograma(perfil),
+    libro: tieneLibro(perfil),
+    vida: tieneVidaInicio(perfil),
+    vidaCompleta: tieneVidaCompleta(perfil),
+  };
 }
