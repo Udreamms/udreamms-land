@@ -6,6 +6,10 @@ import {
   sendPasswordResetEmail,
   verifyPasswordResetCode,
   signInWithEmailAndPassword,
+  signInWithPopup,
+  signInWithRedirect,
+  getRedirectResult,
+  GoogleAuthProvider,
   updateProfile,
   type User,
 } from "firebase/auth";
@@ -31,6 +35,9 @@ const MENSAJES: Record<string, string> = {
   "auth/expired-action-code": "Este enlace ya venció. Pide uno nuevo.",
   "auth/invalid-action-code": "Este enlace ya se usó o no es válido. Pide uno nuevo.",
   "auth/network-request-failed": "No hay conexión. Revisa tu internet.",
+  "auth/account-exists-with-different-credential": "Este correo ya tiene una cuenta con otro método. Entra con tu correo y contraseña.",
+  "auth/unauthorized-domain": "Entrar con Google todavía no está activo en esta página. Usa tu correo y contraseña.",
+  "auth/operation-not-allowed": "Entrar con Google todavía no está activo. Usa tu correo y contraseña.",
 };
 
 export function mensajeError(e: any): string {
@@ -75,6 +82,35 @@ export async function entrar(correo: string, clave: string) {
   const { auth } = await firebase();
   const cred = await signInWithEmailAndPassword(auth, correo.trim(), clave);
   await sincronizarPerfil(cred.user);
+}
+
+/** Entrar o crear cuenta con Google: es la misma cuenta de Firebase que usaba la web anterior (mismo uid, compras y trámite). */
+export async function entrarConGoogle(): Promise<boolean> {
+  const { auth } = await firebase();
+  const proveedor = new GoogleAuthProvider();
+  proveedor.setCustomParameters({ prompt: "select_account" });
+  try {
+    const cred = await signInWithPopup(auth, proveedor);
+    await sincronizarPerfil(cred.user);
+    return true;
+  } catch (e: any) {
+    if (e?.code === "auth/popup-closed-by-user" || e?.code === "auth/cancelled-popup-request") return false;
+    // Algunos celulares bloquean la ventana emergente: entonces se entra en la misma pestaña.
+    if (e?.code === "auth/popup-blocked" || e?.code === "auth/operation-not-supported-in-this-environment") {
+      await signInWithRedirect(auth, proveedor);
+      return false;
+    }
+    throw e;
+  }
+}
+
+/** Al volver de entrar con Google en la misma pestaña. */
+export async function resultadoGoogle(): Promise<boolean> {
+  const { auth } = await firebase();
+  const cred = await getRedirectResult(auth);
+  if (!cred) return false;
+  await sincronizarPerfil(cred.user);
+  return true;
 }
 
 export async function recuperarClave(correo: string) {

@@ -4,6 +4,7 @@ import AvisoFlotante from "@/ui2027/AvisoFlotante";
 import { DCLogic, css, useDC } from "@/ui2027/dc";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
+import BotonGoogle from "@/ui2027/BotonGoogle";
 import { avisar, camposDe, crearCuenta, destinoTrasEntrar, entrar, mensajeError } from "@/ui2027/cuenta";
 import "./PortalAccesoCelular.css";
 
@@ -176,6 +177,7 @@ export default function PortalAccesoCelular() {
                 <button type="button" onClick={alCrear} disabled={ocupado} style={{ height: "54px", border: "none", borderRadius: "999px", background: "#4A111D", color: "#FBF6F4", fontSize: "16px", fontWeight: "600", fontFamily: "inherit", cursor: "pointer" }}>
                   Crear mi cuenta
                 </button>
+                <BotonGoogle />
                 <p style={{ fontSize: "13px", lineHeight: "1.5", color: "#5A4448", textAlign: "center" }}>
                   {"Al crear tu cuenta aceptas nuestra "}
                   <a href={"/privacidad"}>
@@ -211,6 +213,7 @@ export default function PortalAccesoCelular() {
                 <button type="button" onClick={alEntrar} disabled={ocupado} style={{ height: "54px", border: "none", borderRadius: "999px", background: "#4A111D", color: "#FBF6F4", fontSize: "16px", fontWeight: "600", fontFamily: "inherit", cursor: "pointer" }}>
                   Entrar a mi portal
                 </button>
+                <BotonGoogle />
               </div>
             </>)}
             <div style={{ borderTop: "1px solid #EBD9D6", paddingTop: "18px", fontSize: "14px", lineHeight: "1.5", color: "#5A4448", textAlign: "center" }}>
