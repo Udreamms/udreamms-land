@@ -1,4 +1,5 @@
 "use client";
+import { PAGOS_ACTIVOS } from "@/config/lanzamiento";
 
 import { medir } from "./medicion";
 import AvisoFlotante from "./AvisoFlotante";
@@ -34,7 +35,7 @@ export function CasillaSimulaciones({ style, tam, radio, children }: { style: CS
   );
 }
 
-const ACTIVO = process.env.NEXT_PUBLIC_PAGOS_LIBRO === "1";
+const ACTIVO = PAGOS_ACTIVOS;
 
 /** "Quiero mi libro · $9.99": abre el pago de Stripe (con las simulaciones si se marcó la casilla).
  *  Mientras el pago no esté activo, lleva a la sección de compra como hasta ahora. */

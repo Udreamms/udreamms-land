@@ -2,7 +2,11 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   // Entorno de Vercel también en el navegador (preview / production), para encender secciones solo en la vista previa.
-  env: { NEXT_PUBLIC_VERCEL_ENV: process.env.NEXT_PUBLIC_VERCEL_ENV || process.env.VERCEL_ENV || "" },
+  env: {
+    NEXT_PUBLIC_VERCEL_ENV: process.env.NEXT_PUBLIC_VERCEL_ENV || process.env.VERCEL_ENV || "",
+    // Solo dice si el correo de Resend está configurado (sí/no); la clave nunca llega al navegador.
+    NEXT_PUBLIC_CORREO_ACTIVO: process.env.RESEND_API_KEY ? "1" : "",
+  },
   // El PDF de Mi libro digital no es público: lo sirve /api/portal/libro-pdf.
   outputFileTracingIncludes: { '/api/portal/libro-pdf': ['./privado/**'], '/api/pagos/libro/pdf': ['./privado/**'] },
   images: {

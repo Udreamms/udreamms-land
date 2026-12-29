@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { CORREO_ACTIVO, PAGOS_ACTIVOS } from "@/config/lanzamiento";
 import { admin } from "@/backend/firebase/admin";
 import { stripeSecretKey } from "@/backend/payments/stripe";
 
@@ -18,7 +19,8 @@ export async function GET() {
       correosDePrueba: (process.env.PRUEBA_CORREOS || "").split(",").filter((c) => c.trim()).length,
       stripe: k.startsWith("sk_test_") ? "prueba" : k.startsWith("sk_live_") || k.startsWith("rk_live_") ? "real" : k ? "otra" : "falta",
       webhookStripe: Boolean(process.env.VERCEL_ENV === "production" ? process.env.STRIPE_WEBHOOK_SECRET : process.env.STRIPE_WEBHOOK_SECRET_PRUEBA),
-      pagosEncendidos: process.env.NEXT_PUBLIC_PAGOS_LIBRO === "1",
+      pagosEncendidos: PAGOS_ACTIVOS,
+      correoPrometido: CORREO_ACTIVO,
       correoResend: Boolean(process.env.RESEND_API_KEY),
       metaServidor: Boolean(process.env.META_CAPI_ACCESS_TOKEN),
     },

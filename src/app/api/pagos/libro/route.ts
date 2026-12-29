@@ -1,3 +1,4 @@
+import { PAGOS_ACTIVOS } from "@/config/lanzamiento";
 import { NextRequest, NextResponse } from "next/server";
 import { getStripeClient } from "@/backend/payments/stripe";
 
@@ -22,8 +23,8 @@ import { getProductEntry } from "@/lib/payments/product-catalog";
  * Solo funciona con NEXT_PUBLIC_PAGOS_LIBRO=1 y la clave de Stripe (en vista previa, STRIPE_SECRET_KEY_PRUEBA con sk_test_).
  */
 export async function POST(req: NextRequest) {
-  if (process.env.NEXT_PUBLIC_PAGOS_LIBRO !== "1") {
-    return falla("NEXT_PUBLIC_PAGOS_LIBRO no está en 1 en este despliegue", 503);
+  if (!PAGOS_ACTIVOS) {
+    return falla("Los pagos están apagados en este despliegue", 503);
   }
   const stripe = getStripeClient();
   if (!stripe) return falla(causaSinClave(), 503);

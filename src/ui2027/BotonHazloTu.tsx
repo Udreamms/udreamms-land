@@ -1,11 +1,12 @@
 "use client";
+import { PAGOS_ACTIVOS } from "@/config/lanzamiento";
 
 import { useState, type CSSProperties, type ReactNode } from "react";
 import AvisoFlotante from "./AvisoFlotante";
 import { codigoReferido } from "./embudo";
 import { medir } from "./medicion";
 
-const ACTIVO = process.env.NEXT_PUBLIC_PAGOS_LIBRO === "1";
+const ACTIVO = PAGOS_ACTIVOS;
 
 /** "Empieza hoy" de Hazlo tú: abre el pago de Stripe. Mientras los pagos estén apagados, lleva a los planes como antes. */
 export default function BotonHazloTu({ style, children, href }: { style: CSSProperties; children: ReactNode; href: string }) {

@@ -1,4 +1,5 @@
 "use client";
+import { CORREO_ACTIVO } from "@/config/lanzamiento";
 
 import DescargaTrasPago from "@/ui2027/DescargaTrasPago";
 import RedesSociales from "@/ui2027/RedesSociales";
@@ -6,8 +7,8 @@ import { ENLACES, enlace } from "@/config/enlaces";
 import { medio } from "@/config/medios";
 import "./GraciasLibro.css";
 
-/** Mientras el correo al comprador no esté activo (NEXT_PUBLIC_CORREO_LIBRO=1), la página no dice que ya se envió. */
-const CORREO_LIBRO = process.env.NEXT_PUBLIC_CORREO_LIBRO === "1";
+/** Mientras el correo al comprador no esté activo (RESEND_API_KEY en el despliegue), la página no dice que ya se envió. */
+const CORREO_LIBRO = CORREO_ACTIVO;
 
 export default function GraciasLibro() {
   return (

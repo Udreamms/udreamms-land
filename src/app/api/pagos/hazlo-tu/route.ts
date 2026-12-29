@@ -1,3 +1,4 @@
+import { PAGOS_ACTIVOS } from "@/config/lanzamiento";
 import { NextRequest, NextResponse } from "next/server";
 import { getStripeClient } from "@/backend/payments/stripe";
 import { db } from "@/backend/firebase/admin";
@@ -16,7 +17,7 @@ const DESCUENTO_REFERIDO = 10;
  * Se enciende con NEXT_PUBLIC_PAGOS_LIBRO=1, igual que el libro (en la vista previa, solo con clave sk_test_).
  */
 export async function POST(req: NextRequest) {
-  if (process.env.NEXT_PUBLIC_PAGOS_LIBRO !== "1") return falla("NEXT_PUBLIC_PAGOS_LIBRO no está en 1 en este despliegue", 503);
+  if (!PAGOS_ACTIVOS) return falla("Los pagos están apagados en este despliegue", 503);
   const stripe = getStripeClient();
   if (!stripe) return falla("Falta la clave de Stripe en este despliegue", 503);
 
