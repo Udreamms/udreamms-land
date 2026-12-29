@@ -10,6 +10,10 @@ export async function POST(request: NextRequest) {
       ? body.itemIds.filter((id: unknown): id is string => typeof id === 'string')
       : [];
 
+    // Vista previa: nunca se abren planes en cuentas reales de clientes.
+    if (!(await import('@/backend/payments/pruebas')).compraPermitida(email)) {
+      return NextResponse.json({ error: 'Compra de prueba no aplicada' }, { status: 403 });
+    }
     if (!email.includes('@')) {
       return NextResponse.json({ error: 'Valid email is required' }, { status: 400 });
     }

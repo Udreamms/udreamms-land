@@ -1,0 +1,6 @@
+.dc-MiProceso {margin:0;background:#FBF6F4}
+.dc-MiProceso summary::-webkit-details-marker {display:none}
+.dc-MiProceso summary {list-style:none}
+.dc-MiProceso input:focus, .dc-MiProceso select:focus, .dc-MiProceso textarea:focus {outline:2px solid #F8CCD7;border-color:#4A111D}
+.dc-MiProceso a {color:#4A111D;text-decoration:none}
+.dc-MiProceso a:hover {color:#99182A}

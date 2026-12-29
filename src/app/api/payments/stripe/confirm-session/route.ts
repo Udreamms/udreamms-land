@@ -29,6 +29,10 @@ export async function POST(request: NextRequest) {
       session.customer_email ||
       '';
 
+    // Vista previa: nunca se abren planes en cuentas reales de clientes.
+    if (!(await import('@/backend/payments/pruebas')).compraPermitida(email)) {
+      return NextResponse.json({ error: 'Compra de prueba no aplicada' }, { status: 403 });
+    }
     if (!email.includes('@')) {
       return NextResponse.json({ error: 'No se encontró correo en la sesión de Stripe' }, { status: 400 });
     }

@@ -1,0 +1,27 @@
+/**
+ * Videos de YouTube de la web 2027 (los mismos de la web anterior).
+ * Testimonios: un Short por tarjeta de "Historias reales", en el orden de las tarjetas (Diego, Nicole, Noelia).
+ */
+export const TESTIMONIOS = ["BMUmTjVBqxI", "4VLdkd8Slko", "YqSJmu3Au0k"];
+
+/**
+ * Tarjetas de "Historias reales" de la Home (escritorio: 3 por fila).
+ * foto: imagen en public/medios/testimonios/ que se ve antes de darle play
+ * (si falta, se usa la miniatura de YouTube).
+ */
+export type Historia = { nombre: string; detalle: string; frase?: string; video?: string; foto?: string };
+/** Orden de la persona: arriba Diego, Marianys y Carlos; abajo Felipe, Nicole y Noelia.
+ *  Cada video va con su persona, confirmado por ella el 2026-12-26. */
+const F = "/medios/testimonios/";
+export const HISTORIAS: Historia[] = [
+  { nombre: "Diego Arana", detalle: "Colombia", foto: F + "diego-arana.jpg", video: "STuxOnpOe3s" },
+  { nombre: "Marianys Saenz", detalle: "Panamá", foto: F + "marianys-saenz.jpg", video: "BMUmTjVBqxI" },
+  { nombre: "Carlos Saldana", detalle: "Perú", foto: F + "carlos-saldana.jpg", video: "AKEiWDozscw" },
+  { nombre: "Felipe Pan", detalle: "Bolivia", foto: F + "felipe-pan.jpg", video: "2UI_aMQTUco" },
+  { nombre: "Nicole Vaca", detalle: "Ecuador", foto: F + "nicole-vaca.jpg", video: "_YjuuYRG08c" },
+  { nombre: "Noelia Barriga", detalle: "Ecuador", foto: F + "noelia-barriga.jpg", video: "YqSJmu3Au0k" },
+];
+export const TESTIMONIO_EXTRA = "_YjuuYRG08c";
+
+/** Video de directores: entrevista completa, desde el minuto 1:12. */
+export const VIDEO_DIRECTORES = { id: "t-tP6hhtCO4", desde: 72 };

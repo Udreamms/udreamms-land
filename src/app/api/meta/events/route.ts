@@ -5,7 +5,11 @@ export async function POST(req: Request) {
     const body = await req.json();
     const { eventName, eventData, eventId, eventSourceUrl, clientIp, userAgent, fbp, fbc, email, phone, testEventCode } = body;
 
-    const PIXEL_ID = process.env.NEXT_PUBLIC_META_PIXEL_ID;
+    // IP y navegador de quien visita (Meta los usa para emparejar el evento); el navegador no los manda.
+    const ip = clientIp || (req.headers.get('x-forwarded-for') || '').split(',')[0].trim() || undefined;
+    const ua = userAgent || req.headers.get('user-agent') || undefined;
+
+    const PIXEL_ID = process.env.NEXT_PUBLIC_META_PIXEL_ID || '27649530617988251';
     const ACCESS_TOKEN = process.env.META_CAPI_ACCESS_TOKEN;
 
     if (!PIXEL_ID || !ACCESS_TOKEN) {
@@ -25,8 +29,8 @@ export async function POST(req: Request) {
           action_source: 'website',
           event_source_url: eventSourceUrl,
           user_data: {
-            client_ip_address: clientIp,
-            client_user_agent: userAgent,
+            client_ip_address: ip,
+            client_user_agent: ua,
             fbp: fbp, // Cookie de pixel
             fbc: fbc, // Cookie de click de fb
           } as any,

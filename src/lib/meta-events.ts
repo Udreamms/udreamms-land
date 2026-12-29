@@ -9,9 +9,11 @@ export const sendMetaEvent = async (
   eventName: string,
   eventData: any = {},
   userData: { email?: string; phone?: string } = {},
-  testEventCode?: string
+  testEventCode?: string,
+  /** Opcional: id fijo (por ejemplo, el id del pago) para no contar dos veces la misma compra. */
+  idFijo?: string
 ) => {
-  const eventId = generateEventId();
+  const eventId = idFijo || generateEventId();
 
   // 1. Enviar evento al Píxel (Cliente)
   if (typeof window !== 'undefined' && (window as any).fbq) {

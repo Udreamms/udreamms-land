@@ -7,8 +7,25 @@ import {
 
 let stripeClient: Stripe | null = null;
 
+/**
+ * En producción (VERCEL_ENV=production) se usan STRIPE_SECRET_KEY y STRIPE_WEBHOOK_SECRET de siempre.
+ * En la vista previa y en local solo se usan STRIPE_SECRET_KEY_PRUEBA y STRIPE_WEBHOOK_SECRET_PRUEBA,
+ * y la clave tiene que ser de modo de prueba (sk_test_). Si falta, Stripe queda apagado: nunca se cobra de verdad fuera de producción.
+ */
+const PRODUCCION = process.env.VERCEL_ENV === 'production';
+
+export function stripeSecretKey(): string | null {
+  if (PRODUCCION) return process.env.STRIPE_SECRET_KEY || null;
+  const k = process.env.STRIPE_SECRET_KEY_PRUEBA || '';
+  return k.startsWith('sk_test_') ? k : null;
+}
+
+export function stripeWebhookSecret(): string | null {
+  return (PRODUCCION ? process.env.STRIPE_WEBHOOK_SECRET : process.env.STRIPE_WEBHOOK_SECRET_PRUEBA) || null;
+}
+
 export function getStripeClient() {
-  const secretKey = process.env.STRIPE_SECRET_KEY;
+  const secretKey = stripeSecretKey();
   if (!secretKey) {
     return null;
   }
@@ -79,11 +96,29 @@ export function matchItemFromDescriptionOrAmount(description: string, amountCent
   return null;
 }
 
+/**
+ * La cuenta de Stripe es compartida con otros negocios (Casa Muladhara, itsroosevelt.com, Por Mí...).
+ * Solo se procesan pagos de Udreamms: los que crea nuestro código (traen item_id/item_ids) o los de
+ * enlaces de pago que vuelven a udreamms.com. Si vuelven a otro dominio, son de otro negocio.
+ */
+export function esSesionDeUdreamms(session: Stripe.Checkout.Session): boolean {
+  if (session.metadata?.item_ids || session.metadata?.item_id) return true;
+  const destino = session.success_url || session.return_url || '';
+  if (!destino) return true; // enlaces de pago viejos de Udreamms con página de confirmación de Stripe
+  try {
+    const host = new URL(destino.replace('{CHECKOUT_SESSION_ID}', 'x')).hostname.toLowerCase();
+    return host.includes('udreamms') || host === 'localhost';
+  } catch {
+    return false;
+  }
+}
+
 export async function resolveItemIdsFromCheckoutSessionAsync(
   session: Stripe.Checkout.Session,
   preferredItemId?: string
 ): Promise<string[]> {
   const results = new Set<string>();
+  if (!esSesionDeUdreamms(session)) return [];
 
   // 1. Try metadata
   const metaItem = resolveItemIdFromStripeMetadata(session.metadata || undefined);
@@ -97,9 +132,11 @@ export async function resolveItemIdsFromCheckoutSessionAsync(
     });
   }
 
-  // 2. Try line items inspection (essential for Stripe Payment Links)
+  // 2. Try line items inspection (essential for Stripe Payment Links).
+  // Las sesiones que crea nuestro código ya traen item_ids: ahí no se adivina por descripción,
+  // porque "3 simulaciones de entrevista" se confundiría con la cita de la embajada.
   const stripe = getStripeClient();
-  if (stripe && session.id) {
+  if (stripe && session.id && !session.metadata?.item_ids) {
     try {
       const lineItems = await stripe.checkout.sessions.listLineItems(session.id, { limit: 20 });
       for (const item of lineItems.data) {

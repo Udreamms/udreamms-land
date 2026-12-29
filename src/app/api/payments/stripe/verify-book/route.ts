@@ -10,6 +10,10 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: 'Valid email is required' }, { status: 400 });
     }
 
+    // Vista previa: nunca se abren planes en cuentas reales de clientes.
+    if (!(await import('@/backend/payments/pruebas')).compraPermitida(email)) {
+      return NextResponse.json({ error: 'Compra de prueba no aplicada' }, { status: 403 });
+    }
     const session = await findPaidSessionForItem(email, 'libro-estudiante');
     if (!session) {
       return NextResponse.json(

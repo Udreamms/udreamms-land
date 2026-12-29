@@ -1,0 +1,6 @@
+.dc-LeccionCelular {margin:0;background:#FBF6F4}
+.dc-LeccionCelular a {color:inherit;text-decoration:none}
+.dc-LeccionCelular summary::-webkit-details-marker {display:none}
+.dc-LeccionCelular summary {list-style:none}
+.dc-LeccionCelular .hs {scrollbar-width:none}
+.dc-LeccionCelular .hs::-webkit-scrollbar {display:none}

@@ -10,15 +10,18 @@ if (!admin.apps.length) {
         // Note: In Next.js Edge Runtime this might have issues, but we are using Node.js runtime for api routes by default.
 
         // 1. Try to load from Vercel Environment Variables first
-        if (process.env.FIREBASE_PRIVATE_KEY && process.env.FIREBASE_PROJECT_ID && process.env.FIREBASE_CLIENT_EMAIL) {
+        // Fuera de producción (vistas previas) se usan solo las variables _PRUEBA; en producción, solo las de siempre.
+        const esProduccion = process.env.VERCEL_ENV === 'production';
+        const PROJECT_ID = esProduccion ? process.env.FIREBASE_PROJECT_ID : (process.env.FIREBASE_PROJECT_ID_PRUEBA || (process.env.VERCEL_ENV ? undefined : process.env.FIREBASE_PROJECT_ID));
+        const CLIENT_EMAIL = esProduccion ? process.env.FIREBASE_CLIENT_EMAIL : (process.env.FIREBASE_CLIENT_EMAIL_PRUEBA || (process.env.VERCEL_ENV ? undefined : process.env.FIREBASE_CLIENT_EMAIL));
+        const PRIVATE_KEY = esProduccion ? process.env.FIREBASE_PRIVATE_KEY : (process.env.FIREBASE_PRIVATE_KEY_PRUEBA || (process.env.VERCEL_ENV ? undefined : process.env.FIREBASE_PRIVATE_KEY));
+        if (PRIVATE_KEY && PROJECT_ID && CLIENT_EMAIL) {
             admin.initializeApp({
                 credential: admin.credential.cert({
-                    projectId: process.env.FIREBASE_PROJECT_ID,
-                    clientEmail: process.env.FIREBASE_CLIENT_EMAIL,
+                    projectId: PROJECT_ID,
+                    clientEmail: CLIENT_EMAIL,
                     // Vercel or .env files might include wrapping quotes or escaped newlines
-                    privateKey: process.env.FIREBASE_PRIVATE_KEY
-                        ? process.env.FIREBASE_PRIVATE_KEY.replace(/^"(.*)"$/, '$1').replace(/\\n/g, '\n')
-                        : undefined,
+                    privateKey: PRIVATE_KEY.trim().replace(/^"([\s\S]*)"$/, '$1').replace(/\\n/g, '\n'),
                 }),
             });
             console.log('Firebase Admin initialized with Environment Variables (Vercel Ready)');
