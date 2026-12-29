@@ -96,11 +96,29 @@ export function matchItemFromDescriptionOrAmount(description: string, amountCent
   return null;
 }
 
+/**
+ * La cuenta de Stripe es compartida con otros negocios (Casa Muladhara, itsroosevelt.com, Por Mí...).
+ * Solo se procesan pagos de Udreamms: los que crea nuestro código (traen item_id/item_ids) o los de
+ * enlaces de pago que vuelven a udreamms.com. Si vuelven a otro dominio, son de otro negocio.
+ */
+export function esSesionDeUdreamms(session: Stripe.Checkout.Session): boolean {
+  if (session.metadata?.item_ids || session.metadata?.item_id) return true;
+  const destino = session.success_url || session.return_url || '';
+  if (!destino) return true; // enlaces de pago viejos de Udreamms con página de confirmación de Stripe
+  try {
+    const host = new URL(destino.replace('{CHECKOUT_SESSION_ID}', 'x')).hostname.toLowerCase();
+    return host.includes('udreamms') || host === 'localhost';
+  } catch {
+    return false;
+  }
+}
+
 export async function resolveItemIdsFromCheckoutSessionAsync(
   session: Stripe.Checkout.Session,
   preferredItemId?: string
 ): Promise<string[]> {
   const results = new Set<string>();
+  if (!esSesionDeUdreamms(session)) return [];
 
   // 1. Try metadata
   const metaItem = resolveItemIdFromStripeMetadata(session.metadata || undefined);

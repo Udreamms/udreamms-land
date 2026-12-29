@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { getStripeClient, resolveItemIdsFromCheckoutSessionAsync, stripeWebhookSecret } from '@/backend/payments/stripe';
+import { esSesionDeUdreamms, getStripeClient, resolveItemIdsFromCheckoutSessionAsync, stripeWebhookSecret } from '@/backend/payments/stripe';
 import { unlockPurchasesByEmail } from '@/backend/payments/unlock-purchase';
 import { PRODUCT_CATALOG } from '@/lib/payments/product-catalog';
 
@@ -36,6 +36,11 @@ export async function POST(request: NextRequest) {
         session.metadata?.billing_email ||
         session.customer_email ||
         '';
+
+      // La cuenta de Stripe es compartida con otros negocios: sus pagos no se tocan aquí.
+      if (!esSesionDeUdreamms(session)) {
+        return NextResponse.json({ received: true, otroNegocio: true });
+      }
 
       const itemIds = await resolveItemIdsFromCheckoutSessionAsync(session);
       const userId = session.metadata?.user_id || '';
