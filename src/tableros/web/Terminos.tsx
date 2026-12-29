@@ -71,10 +71,10 @@ export default function Terminos() {
             </h2>
             <ul>
               <li>
-                Precio: $14.99 USD, pago único. El plan de 30 días imprimible va de regalo.
+                Precio: $9.99 USD, pago único. El plan de 30 días imprimible va de regalo.
               </li>
               <li>
-                Recibes la descarga al instante y por correo.
+                Recibes la descarga al instante y por correo. También lo tienes siempre en tu portal Udreamms, con sus videos: crea tu cuenta con el mismo correo de tu compra.
               </li>
               <li>
                 Es para tu uso personal: no puedes revenderlo, copiarlo ni compartirlo.
@@ -84,11 +84,31 @@ export default function Terminos() {
               </li>
             </ul>
             <h2>
-              6. Simulaciones de entrevista 1 a 1
+              6. Hazlo tú
             </h2>
             <ul>
               <li>
-                Precio: $7 USD por 3 simulaciones en vivo, 1 a 1 con un agente oficial, por videollamada.
+                Precio: $47 USD, pago único ($37 USD si llegas con el código de un estudiante que te recomendó).
+              </li>
+              <li>
+                Incluye el programa Proceso de visa en tu portal Udreamms: clases en video, paso a paso, para hacer tu trámite por tu cuenta. De regalo: el libro digital, con su plan de 30 días.
+              </li>
+              <li>
+                Entras a tu portal creando tu cuenta con el mismo correo de tu compra.
+              </li>
+              <li>
+                No incluye un agente que haga el trámite contigo. Para eso están los planes Esencial y Llegada.
+              </li>
+              <li>
+                Es para tu uso personal: no puedes compartir tu acceso ni copiar los videos.
+              </li>
+            </ul>
+            <h2>
+              7. Simulaciones de entrevista 1 a 1
+            </h2>
+            <ul>
+              <li>
+                Precio: $7 USD por 3 simulaciones en vivo, 1 a 1 con un agente oficial, por videollamada. Es un extra opcional que agregas al comprar tu libro digital.
               </li>
               <li>
                 {"Te escribimos por WhatsApp para coordinarlas. Úsalas dentro de los "}
@@ -102,7 +122,7 @@ export default function Terminos() {
               </li>
             </ul>
             <h2>
-              7. Política de reembolsos
+              8. Política de reembolsos
             </h2>
             <ul>
               <li>
@@ -110,6 +130,12 @@ export default function Terminos() {
                   Libro digital:
                 </strong>
                 {" como es un producto digital de descarga inmediata, no tiene reembolso una vez entregado. Si tuviste un problema con la descarga o el archivo, escríbenos y lo resolvemos."}
+              </li>
+              <li>
+                <strong>
+                  Hazlo tú:
+                </strong>
+                {" como es un programa digital con acceso inmediato, no tiene reembolso una vez que tienes acceso. Si un problema técnico no te deja usarlo, escríbenos y lo resolvemos."}
               </li>
               <li>
                 <strong>
@@ -132,13 +158,13 @@ export default function Terminos() {
               {" con tu nombre y el correo de tu compra."}
             </p>
             <h2>
-              8. Contenido de la web
+              9. Contenido de la web
             </h2>
             <p>
               Los textos, videos, imágenes y materiales de Udreamms son de nuestra propiedad. No puedes usarlos sin nuestra autorización.
             </p>
             <h2>
-              9. Cambios a estos términos
+              10. Cambios a estos términos
             </h2>
             <p>
               Si cambiamos estos términos, publicaremos la nueva versión en esta página con su fecha de actualización.

@@ -75,7 +75,7 @@ export default function Privacidad() {
                 <strong>
                   Datos de navegación:
                 </strong>
-                {" usamos cookies y herramientas de medición, como el píxel de Meta, para saber cómo llegas a nuestra web y mejorar nuestros anuncios."}
+                {" usamos cookies y herramientas de medición, como el píxel de Meta y Google Analytics, para saber cómo llegas a nuestra web y mejorar nuestros anuncios."}
               </li>
             </ul>
             <h2>
@@ -109,7 +109,7 @@ export default function Privacidad() {
                 Con la escuela a la que decides aplicar, cuando nos pides ayuda con tu aplicación.
               </li>
               <li>
-                Con proveedores que nos ayudan a operar: pagos (Stripe), mensajería, correo, alojamiento web y medición de anuncios (Meta).
+                Con proveedores que nos ayudan a operar: pagos (Stripe), mensajería, correo, alojamiento web y cuentas (Vercel y Google Firebase) y medición (Meta y Google Analytics).
               </li>
               <li>
                 Cuando la ley nos lo exige.
