@@ -4,6 +4,7 @@ import RedesSociales from "@/ui2027/RedesSociales";
 import { SeccionHistoriasEscritorio } from "@/ui2027/BloqueHistorias";
 import { Fragment } from "react";
 import { medio } from "@/config/medios";
+import { enviarClaseIngles } from "@/ui2027/ingles";
 import { DCLogic, css, useDC } from "@/ui2027/dc";
 import "./Visa.css";
 
@@ -26,6 +27,7 @@ tabSchools: s.tab === 1,
 tabResources: s.tab === 2,
 levels: L.map((label, i) => ({ label, style: lvl(s.level === i), pick: () => this.setState({ level: i }) })),
 send: () => this.setState({ sent: true }),
+nivel: s.level === null ? "" : L[s.level],
 sent: s.sent,
 notSent: !s.sent
 };
@@ -487,15 +489,15 @@ export default function Visa() {
                   </h3>
                   <label style={{ display: "flex", flexDirection: "column", gap: "6px", fontSize: "14px", fontWeight: "600" }}>
                     Nombre
-                    <input type="text" placeholder="Tu nombre" style={{ height: "50px", border: "1.5px solid #EBD9D6", borderRadius: "12px", padding: "0 14px", fontSize: "16px", fontFamily: "inherit", background: "#FFFFFF", color: "#2A1418" }} />
+                    <input type="text" name="nombre" autoComplete="name" required minLength={2} placeholder="Tu nombre" style={{ height: "50px", border: "1.5px solid #EBD9D6", borderRadius: "12px", padding: "0 14px", fontSize: "16px", fontFamily: "inherit", background: "#FFFFFF", color: "#2A1418" }} />
                   </label>
                   <label style={{ display: "flex", flexDirection: "column", gap: "6px", fontSize: "14px", fontWeight: "600" }}>
                     WhatsApp
-                    <input type="tel" placeholder={"+57 300 000 0000"} style={{ height: "50px", border: "1.5px solid #EBD9D6", borderRadius: "12px", padding: "0 14px", fontSize: "16px", fontFamily: "inherit", background: "#FFFFFF", color: "#2A1418" }} />
+                    <input type="tel" name="whatsapp" autoComplete="tel" inputMode="tel" required placeholder={"+57 300 000 0000"} style={{ height: "50px", border: "1.5px solid #EBD9D6", borderRadius: "12px", padding: "0 14px", fontSize: "16px", fontFamily: "inherit", background: "#FFFFFF", color: "#2A1418" }} />
                   </label>
                   <label style={{ display: "flex", flexDirection: "column", gap: "6px", fontSize: "14px", fontWeight: "600" }}>
                     Correo
-                    <input type="email" placeholder="tu@correo.com" style={{ height: "50px", border: "1.5px solid #EBD9D6", borderRadius: "12px", padding: "0 14px", fontSize: "16px", fontFamily: "inherit", background: "#FFFFFF", color: "#2A1418" }} />
+                    <input type="email" name="correo" autoComplete="email" required placeholder="tu@correo.com" style={{ height: "50px", border: "1.5px solid #EBD9D6", borderRadius: "12px", padding: "0 14px", fontSize: "16px", fontFamily: "inherit", background: "#FFFFFF", color: "#2A1418" }} />
                   </label>
                   {" "}
                   <span style={{ fontSize: "14px", fontWeight: "600" }}>
@@ -509,7 +511,7 @@ export default function Visa() {
                       </button>
                     </Fragment>))}
                   </div>
-                  <button type="button" onClick={v.send} style={{ height: "54px", border: "none", borderRadius: "999px", background: "#4A111D", color: "#FBF6F4", fontSize: "16px", fontWeight: "600", fontFamily: "inherit", cursor: "pointer" }}>
+                  <button type="button" onClick={(e) => enviarClaseIngles(e, v.nivel, v.send)} style={{ height: "54px", border: "none", borderRadius: "999px", background: "#4A111D", color: "#FBF6F4", fontSize: "16px", fontWeight: "600", fontFamily: "inherit", cursor: "pointer" }}>
                     Quiero mi primera clase gratis
                   </button>
                 </div>
