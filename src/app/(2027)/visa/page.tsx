@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
-import Responsive from "@/ui2027/Responsive";
-import Visa from "@/tableros/web/Visa";
-import VisaCelular from "@/tableros/web/VisaCelular";
+import Visa2027 from "@/ui2027/web2027/Visa2027";
 
 export const metadata: Metadata = { title: "Visa de estudiante F-1 · Udreamms" };
 
+/** Visa de estudiante (diseño aprobado el 2027-01-01). */
 export default function Pagina() {
-  return <Responsive escritorio={<Visa />} celular={<VisaCelular />} />;
+  return <Visa2027 />;
 }

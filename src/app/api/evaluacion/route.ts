@@ -106,6 +106,64 @@ export async function POST(req: Request) {
       return NextResponse.json({ ok: true });
     }
 
+    if (paso === "ingles") {
+      // Clase de inglés gratis (/visa#ingles). Va en su propia tarjeta para no
+      // mezclarse con la de la asesoría de la misma persona.
+      const nombre = limpio(body?.nombre, 100);
+      const correo = limpio(body?.correo, 150).toLowerCase();
+      const whatsapp = limpio(body?.whatsapp, 30);
+      const digitos = whatsapp.replace(/\D/g, "");
+      const nivel = ["Básico", "Intermedio", "Avanzado"].includes(body?.nivel) ? body.nivel : "";
+      if (!nombre || !/^\S+@\S+\.\S+$/.test(correo) || digitos.length < 8 || digitos.length > 15) {
+        return NextResponse.json({ error: "Datos de contacto inválidos" }, { status: 400 });
+      }
+      const ref = await tarjeta(sessionId + "-ingles");
+      await ref!.set(
+        {
+          contactName: nombre,
+          contactEmail: correo,
+          contactNumber: whatsapp,
+          contactNumberClean: digitos,
+          source: "ingles-web-2027",
+          leadStatus: "clase-ingles",
+          nivelIngles: nivel,
+          sessionId,
+          utm,
+          messages: [],
+          lastMessage: "",
+          createdAt: ahora,
+          updatedAt: ahora,
+        },
+        { merge: true }
+      );
+      return NextResponse.json({ ok: true });
+    }
+
+    if (paso === "lista") {
+      // "¿Ya estás en Estados Unidos?" de Inicio: solo el correo, en su propia tarjeta.
+      const correo = limpio(body?.correo, 150).toLowerCase();
+      if (!/^\S+@\S+\.\S+$/.test(correo)) {
+        return NextResponse.json({ error: "Correo inválido" }, { status: 400 });
+      }
+      const ref = await tarjeta(sessionId + "-lista");
+      await ref!.set(
+        {
+          contactName: correo,
+          contactEmail: correo,
+          source: "lista-eeuu-web-2027",
+          leadStatus: "lista-eeuu",
+          sessionId,
+          utm,
+          messages: [],
+          lastMessage: "",
+          createdAt: ahora,
+          updatedAt: ahora,
+        },
+        { merge: true }
+      );
+      return NextResponse.json({ ok: true });
+    }
+
     return NextResponse.json({ error: "Paso desconocido" }, { status: 400 });
   } catch (e: any) {
     console.error("[evaluacion] Error guardando:", e?.message);

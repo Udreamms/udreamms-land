@@ -9,7 +9,7 @@ import { medir } from "./medicion";
 const ACTIVO = PAGOS_ACTIVOS;
 
 /** "Empieza hoy" de Hazlo tú: abre el pago de Stripe. Mientras los pagos estén apagados, lleva a los planes como antes. */
-export default function BotonHazloTu({ style, children, href }: { style: CSSProperties; children: ReactNode; href: string }) {
+export default function BotonHazloTu({ style, className, children, href }: { style?: CSSProperties; className?: string; children: ReactNode; href: string }) {
   const [ocupado, setOcupado] = useState(false);
   async function comprar(e: React.MouseEvent) {
     if (!ACTIVO) return;
@@ -33,7 +33,7 @@ export default function BotonHazloTu({ style, children, href }: { style: CSSProp
   }
   return (
     <>
-      <a href={href} onClick={comprar} aria-busy={ocupado} style={{ ...style, opacity: ocupado ? 0.7 : 1 }}>
+      <a href={href} className={className} onClick={comprar} aria-busy={ocupado} style={{ ...style, opacity: ocupado ? 0.7 : 1 }}>
         {children}
       </a>
       <AvisoFlotante texto={ocupado ? "Te estamos llevando al pago seguro. Espera unos segundos…" : ""} alCerrar={() => {}} />
