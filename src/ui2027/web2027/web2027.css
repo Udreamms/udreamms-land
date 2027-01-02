@@ -474,3 +474,7 @@ html:has(.w27){scroll-behavior:auto}
 .w27 .form .enviar-error{font-size:14px;color:var(--rojo)}
 .w27 .bandera{display:inline-block;width:18px;height:13px;border-radius:2px;object-fit:cover;vertical-align:-1px;margin-right:6px}
 .w27 .hero{min-height:100svh}
+/* 2027-01-02, pedido de la persona: los mismos colores del libro. Fondo crema #FBF6F4 y burdeo de la marca #4A111D en el pie y la tarjeta oscura de planes (la regla de la muestra se perdió al copiarla). */
+.w27{--crema:#FBF6F4;--marca:#4A111D;--vino:#4A111D}
+.w27 footer,.w27 .plan.top{background:#4A111D}
+.w27 footer{border-top:1px solid #6A1E2D;color:#F6E6E3}
