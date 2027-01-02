@@ -139,6 +139,31 @@ export async function POST(req: Request) {
       return NextResponse.json({ ok: true });
     }
 
+    if (paso === "lista") {
+      // "¿Ya estás en Estados Unidos?" de Inicio: solo el correo, en su propia tarjeta.
+      const correo = limpio(body?.correo, 150).toLowerCase();
+      if (!/^\S+@\S+\.\S+$/.test(correo)) {
+        return NextResponse.json({ error: "Correo inválido" }, { status: 400 });
+      }
+      const ref = await tarjeta(sessionId + "-lista");
+      await ref!.set(
+        {
+          contactName: correo,
+          contactEmail: correo,
+          source: "lista-eeuu-web-2027",
+          leadStatus: "lista-eeuu",
+          sessionId,
+          utm,
+          messages: [],
+          lastMessage: "",
+          createdAt: ahora,
+          updatedAt: ahora,
+        },
+        { merge: true }
+      );
+      return NextResponse.json({ ok: true });
+    }
+
     return NextResponse.json({ error: "Paso desconocido" }, { status: 400 });
   } catch (e: any) {
     console.error("[evaluacion] Error guardando:", e?.message);
